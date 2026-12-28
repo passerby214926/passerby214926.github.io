@@ -6,6 +6,9 @@ export function makeVapour(ctx){
   const vent=new T.Vector3(...ctx.meta.animatedParts.ac.pivot)
   const time={value:0},flow={value:new T.Vector3()},cool={value:0},incense={value:0}
   function add(node){
+    // The scene can render while room-fx awaits partsReady. Only update()
+    // knows the effect's active interval, world position and final size.
+    node.visible=false
     node.frustumCulled=false;node.raycast=()=>{};node.renderOrder=9
     parts.push(node);scene.add(node);return node
   }
