@@ -35,6 +35,7 @@ async function build(){
    .replace(/(boot\/main.js\?v=)[\w.-]+/g,'$1'+digest(entry))
    .replace(/<style id="room-style">[\s\S]*?<\/style>/,()=>'<style id="room-style">'+css+'</style>')
    .replace(/(opening.pack\?v=)[\w.-]+/g,'$1'+digest(pack))
+   .replace(/id="openingPack"(?: data-bytes="\d+")?/, 'id="openingPack" data-bytes="'+pack.length+'"')
  fs.mkdirSync(boot,{recursive:true})
  write('data/256/opening.pack',pack)
  for(const [name,source] of modules)write('boot/'+name,source)
