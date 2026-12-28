@@ -36,7 +36,9 @@ import {install as cinema} from './cinema-addon.js?v=8.7b19'
 import {install as photo} from './photo-mode-addon.js?v=8.7b16'
 import {install as ramune} from './ramune-addon.js?v=8.7b17'
 import {install as orgel} from './orgel-addon.js?v=8.7b19.144'
+import {install as visitors} from './visitors.js'
 export function install(room){
+  try{visitors(room)}catch{/* Statistics must never block room setup. */}
   cinema(room)
   photo(room)
   probe(room)

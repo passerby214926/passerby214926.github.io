@@ -77,6 +77,7 @@ export function install(room){
     if(!switching)prior=document.activeElement
     input.show(held)
     try{item.onOpen?.({id,root})}catch(error){restore();throw error}
+    room.visits?.held(id)
     ctx.wake()
     return true
   }

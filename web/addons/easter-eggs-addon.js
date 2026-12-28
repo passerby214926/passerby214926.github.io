@@ -41,7 +41,7 @@ export function install(room){
   let sequence=0,bottleAt=-Infinity,bubbleUntil=0,priorTitle='',lastHash='#home',routeBack=false
   let teaRounds=0,returnView=null,clock=0,lastMessage='',messageUntil=0
   try{teaRounds=clamp(parseInt(sessionStorage.getItem('natsu.teaRounds')||0,10)||0,0,3)}catch{}
-  const emit=(k)=>{counts[k]=(counts[k]||0)+1}
+  const emit=(k)=>{counts[k]=(counts[k]||0)+1;room.visits?.note('egg:'+k)}
   const note=text=>{lastMessage=text;messageUntil=clock+2.4;ctx.notify(text)}
   const play=(name,volume=.65,pan=0)=>room.sfxAPI?.play(name,volume,pan)
   const available=()=>!room.puzzleAPI?.active&&!room.inspectAPI?.active&&!room.interaction?.blocked&&

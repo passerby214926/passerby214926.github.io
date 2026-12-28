@@ -115,6 +115,7 @@ export function install(room){
       hud.show(true)
       canvas.focus({preventScroll:true})
     }
+    room.visits?.note('item:start')
     active=true;phase=flight?'lifting':'opening'
     room.drawerAPI.close('desk03')
     room.drawerAPI.open(drawer)
@@ -150,6 +151,7 @@ export function install(room){
       g.best=old>0?Math.min(old,g.ms):g.ms
       localStorage.setItem(best,String(g.best))
     }catch{}
+    room.visits?.note('item:finish')
     wonAt=clock;completion=0;edges=false
     sound('paperWin')
   }

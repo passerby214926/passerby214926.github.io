@@ -199,7 +199,7 @@ export function install(room){
   function start(){
     if(active||dead)return
     if(spare.month!==following(month)){queued=true;preload();return}
-    queued=false;quiet=low.matches;age=0;active=true;flips++
+    queued=false;quiet=low.matches;age=0;active=true;flips++;room.visits?.note('item:calendar')
     sheet.material.uniforms.printMap.value=current.texture
     pad.material.uniforms.printMap.value=spare.texture
     sheet.material.uniforms.opacity.value=1

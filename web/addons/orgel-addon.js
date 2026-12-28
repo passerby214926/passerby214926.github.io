@@ -98,6 +98,7 @@ export function install(room){
       if(!winding&&wanted){
         requested=true
         engine.start(index)
+        room.visits?.note('item:orgel')
       }
     }
     const sound=engine.status

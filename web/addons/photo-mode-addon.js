@@ -39,6 +39,7 @@ export function install(room){
     if(!pending)return
     const ticket=version
     pending=false
+    room.visits?.note('item:photo')
     room.sfxAPI?.play('shutter')
     if(!matchMedia('(prefers-reduced-motion:reduce)').matches)
       ctx.renderer.domElement.animate([{filter:'brightness(1)'},{filter:'brightness(1.36)',offset:.21},{filter:'brightness(1)'}],180)

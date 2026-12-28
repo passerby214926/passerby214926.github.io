@@ -112,6 +112,7 @@ export function install(room){
       await video.play()
       if(dead||request!==transport)return false
       step('playing')
+      if(!local&&loaded)room.visits?.note('item:'+loaded.row.id)
       if(video.readyState>=2)signal.film.value=texture
       signal.program.value=1
       return true

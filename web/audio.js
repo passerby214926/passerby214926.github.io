@@ -252,6 +252,8 @@ export function makePlayer(update,notify){
       }
       if(ticket!==token)return
       state.loading=false;state.paused=false;syncMix();update()
+      if(state.album&&(index===-2||index===state.album.fallback&&index>=0))
+        window.NatsukageRoom?.visits?.note('vinyl:'+state.album.id)
     }catch(e){
       if(ticket!==token)return
       songs.delete(index);stop();notify('播放失败，请尝试其他曲目或文件');update()
