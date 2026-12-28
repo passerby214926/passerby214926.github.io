@@ -27,19 +27,19 @@ export function install(room){
     day=calendar();sid=crypto.randomUUID().replaceAll('-','')
     events=Object.create(null);seq=0;visible=0;start=performance.now()
   }
-  function flush(){
+  function flush(leaving=false){
     clearTimeout(soon);soon=null
-    if(!enabled||(!active&&document.hidden))return
+    if(!enabled||(!active&&(document.hidden||leaving)))return
     if(day!==calendar())reset()
     const now=performance.now()
     if(active)visible+=Math.max(0,now-start)
     start=now
-    active=!document.hidden
+    active=!leaving&&!document.hidden
     const area=room.puzzleAPI?.active?'puzzle':document.body.classList.contains('in-album')?'album':document.body.dataset.channel||'home'
     const body=JSON.stringify({sid,seq:++seq,active,seconds:Math.floor(visible/1000),source:ref,room:area,events})
     // A later heartbeat includes the latest cumulative counts if a packet was lost.
     fetch(endpoint,{method:'POST',body,mode:'cors',cache:'no-store',credentials:'omit',redirect:'error',
-      referrerPolicy:'no-referrer',keepalive:true,priority:'low',signal}).catch(()=>{})
+      referrerPolicy:'no-referrer',keepalive:true,priority:'low',signal:active?signal:undefined}).catch(()=>{})
   }
   function note(key){
     if(!enabled||document.hidden||!key)return
@@ -76,11 +76,16 @@ export function install(room){
     try{localStorage.setItem(optOut,enabled?'1':'0');sync()}catch{choice.textContent='浏览器已停用本地存储'}
   }
   addEventListener('storage',sync,{signal})
-  document.addEventListener('visibilitychange',flush,{signal})
+  // Start before teardown where supported. Mobile navigation relies on
+  // visibilitychange/pagehide. Dropped exits expire at the server.
+  addEventListener('beforeunload',()=>flush(true),{signal})
+  addEventListener('pagehide',()=>flush(true),{signal,capture:true})
+  document.addEventListener('visibilitychange',()=>flush(),{signal})
   addEventListener('pageshow',e=>{if(e.persisted)flush()},{signal})
   room.visits={note,held}
   sync()
   room.registerAddon('anonymous-visits',{dispose(){
+    if(active)flush(true)
     abort.abort();clearInterval(interval);clearTimeout(soon);block.remove();delete room.visits
   }})
 }
