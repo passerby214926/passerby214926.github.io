@@ -1,0 +1,226 @@
+[
+  {
+    "id": "TRINO-00",
+    "title": "Trinoline · TRI",
+    "catalog": "TRINO-00",
+    "sizeInch": 7,
+    "rpm": 45,
+    "model": "models/vinyls/TRINO-00_TRI.glb",
+    "thumb": "models/vinyls/TRINO-00.webp",
+    "slotIndex": 0,
+    "trackId": "1-G01",
+    "sleeveSize": [
+      0.182,
+      0.182,
+      0.0025
+    ],
+    "discThickness": 0.0015,
+    "rpmEstimated": false,
+    "note": "红底白色放射纹，鸟笼图案黑白盘标。店铺另列 SW-085，实物盘标印有 TRINO-00，按一款计。",
+    "fallbackIndex": 2
+  },
+  {
+    "id": "TRINO-01",
+    "title": "Trinoline · SHIRONE",
+    "catalog": "TRINO-01",
+    "sizeInch": 7,
+    "rpm": 45,
+    "model": "models/vinyls/TRINO-01_SHIRONE.glb",
+    "thumb": "models/vinyls/TRINO-01.webp",
+    "slotIndex": 1,
+    "trackId": "2-G01",
+    "sleeveSize": [
+      0.182,
+      0.182,
+      0.0025
+    ],
+    "discThickness": 0.0015,
+    "rpmEstimated": false,
+    "note": "2017 年特典盘，随トリノEDITION ボックス发行。《月虹》。上半张为红色，下半张为石板灰，盘标为白音的线稿。",
+    "fallbackIndex": 0
+  },
+  {
+    "id": "TRINO-02",
+    "title": "Trinoline · YUURI",
+    "catalog": "TRINO-02",
+    "sizeInch": 7,
+    "rpm": 45,
+    "model": "models/vinyls/TRINO-02_YUURI.glb",
+    "thumb": "models/vinyls/TRINO-02.webp",
+    "slotIndex": 2,
+    "trackId": "3-G01",
+    "sleeveSize": [
+      0.182,
+      0.182,
+      0.0025
+    ],
+    "discThickness": 0.0015,
+    "rpmEstimated": false,
+    "note": "2017 年特典盘，随トリノEDITION ボックス发行。《子猫のみちしるべ》。浅冰蓝色盘面，白色开窗纸套，盘标上的夕梨正在眨眼。",
+    "fallbackIndex": 1
+  },
+  {
+    "id": "TRINO-03",
+    "title": "Trinoline · SARA",
+    "catalog": "TRINO-03",
+    "sizeInch": 7,
+    "rpm": 45,
+    "model": "models/vinyls/TRINO-03_SARA.glb",
+    "thumb": "models/vinyls/TRINO-03.webp",
+    "slotIndex": 3,
+    "trackId": "4-G01",
+    "sleeveSize": [
+      0.182,
+      0.182,
+      0.0025
+    ],
+    "discThickness": 0.0015,
+    "rpmEstimated": false,
+    "note": "2017 年特典盘，随トリノEDITION ボックス发行。《空と海と。》。草绿色盘面上有淡黄和浅灰放射纹。",
+    "fallbackIndex": 3
+  },
+  {
+    "id": "KEMONO-01",
+    "title": "少女与野兽 · Limelight",
+    "catalog": "KEMONO-01",
+    "sizeInch": 7,
+    "rpm": 45,
+    "model": "models/vinyls/KEMONO-01_Limelight.glb",
+    "thumb": "models/vinyls/KEMONO-01.webp",
+    "slotIndex": 4,
+    "trackId": "6-A1",
+    "sleeveSize": [
+      0.182,
+      0.182,
+      0.0025
+    ],
+    "discThickness": 0.0015,
+    "rpmEstimated": false,
+    "note": "2019 年《その日の獣には、》けものEDITION BOX 附赠的酒红色 EP。盘标为黑白插画。另有一张 10 英寸唱片。",
+    "fallbackIndex": 2
+  },
+  {
+    "id": "KEMONO-02",
+    "title": "少女与野兽 · Curtain Call",
+    "catalog": "KEMONO-02",
+    "sizeInch": 10,
+    "rpm": 33.333333333333336,
+    "model": "models/vinyls/KEMONO-02_Curtain-Call.glb",
+    "thumb": "models/vinyls/KEMONO-02.webp",
+    "slotIndex": 5,
+    "trackId": "7-G01",
+    "sleeveSize": [
+      0.26,
+      0.26,
+      0.00292
+    ],
+    "discThickness": 0.00156,
+    "rpmEstimated": true,
+    "note": "同一套 2019 年限定盒中的另一张盘。鲜红与透明区域交融，配时钟盘标。图中展示 B 面，按店铺注明的 10 英寸建模。 资料未标转速，预览采用 33⅓ RPM。",
+    "fallbackIndex": 1
+  },
+  {
+    "id": "TRINO-04",
+    "title": "Trinoline: Genesis",
+    "catalog": "TRINO-04",
+    "sizeInch": 12,
+    "rpm": 33.333333333333336,
+    "model": "models/vinyls/TRINO-04_GENESIS.glb",
+    "thumb": "models/vinyls/TRINO-04.webp",
+    "slotIndex": 6,
+    "trackId": 0,
+    "sleeveSize": [
+      0.312,
+      0.312,
+      0.00292
+    ],
+    "discThickness": 0.00156,
+    "rpmEstimated": false,
+    "note": "2018 年ジェネシスEDITION 角色歌 LP。橙、酒红和浅透色三块拼接，带泼墨纹。蓝橙海景是唱片封套，白绿配色是游戏外盒。模型按 12 英寸估算。 暂无对应本地录音，使用内置试听。",
+    "fallbackIndex": 0
+  },
+  {
+    "id": "MAKURA-802-L",
+    "title": "樱之刻 · Vocal Collection",
+    "catalog": "MAKURA-802-L",
+    "sizeInch": 12,
+    "rpm": 33.333333333333336,
+    "model": "models/vinyls/MAKURA-802-L_Sakura-no-Toki.glb",
+    "thumb": "models/vinyls/MAKURA-802-L.webp",
+    "slotIndex": 7,
+    "trackId": 3,
+    "sleeveSize": [
+      0.312,
+      0.312,
+      0.00292
+    ],
+    "discThickness": 0.00156,
+    "rpmEstimated": true,
+    "note": "25 周年演唱会相关的 12 英寸人声选集，共 6 曲。角色图案覆盖盘面。活动页上的签名只作示意。 资料未标转速，预览采用 33⅓ RPM。 暂无对应本地录音，使用内置试听。",
+    "fallbackIndex": 3
+  },
+  {
+    "id": "FVS-SAKREC",
+    "title": "樱花，萌放。· 詩の記憶",
+    "catalog": "FVS-SAKREC",
+    "sizeInch": 12,
+    "rpm": 33.333333333333336,
+    "model": "models/vinyls/FVS-SAKREC_Sakura-Moyu.glb",
+    "thumb": "models/vinyls/FVS-SAKREC.webp",
+    "slotIndex": 8,
+    "trackId": "8-A1",
+    "sleeveSize": [
+      0.312,
+      0.312,
+      0.00292
+    ],
+    "discThickness": 0.00156,
+    "rpmEstimated": true,
+    "note": "2019 年版，黑色盘面配粉色樱花盘标，封套是小黑。按有无侧标保留两张图。模型按 12 英寸估算。 资料未标转速，预览采用 33⅓ RPM。",
+    "fallbackIndex": 0
+  },
+  {
+    "id": "LOCAL-SAKURA-UTA",
+    "title": "樱之诗 · Vocal Record",
+    "catalog": "LOCAL-SAKURA-UTA",
+    "sizeInch": 12,
+    "rpm": 33.333333333333336,
+    "model": "models/vinyls/LOCAL_Sakura-no-Uta.glb",
+    "thumb": "models/vinyls/LOCAL-SAKURA-UTA.webp",
+    "slotIndex": 7,
+    "trackId": "10-G01",
+    "sleeveSize": [
+      0.312,
+      0.312,
+      0.00292
+    ],
+    "discThickness": 0.00156,
+    "rpmEstimated": true,
+    "sizeEstimated": true,
+    "note": "采用本地 CD 封面制作的示意唱片，盘径和转速按 12 英寸、33⅓ RPM 估算。收录该作品配乐，非对实物盘曲序的复刻。",
+    "slotOffset": 0.0145,
+    "fallbackIndex": 2
+  },
+  {
+    "id": "LOCAL-MINORI",
+    "title": "minori ending vocal collection",
+    "catalog": "LOCAL-MINORI",
+    "sizeInch": 12,
+    "rpm": 33.333333333333336,
+    "model": "models/vinyls/LOCAL_minori-ending.glb",
+    "thumb": "models/vinyls/LOCAL-MINORI.webp",
+    "slotIndex": 8,
+    "trackId": "19-01",
+    "sleeveSize": [
+      0.312,
+      0.312,
+      0.00292
+    ],
+    "discThickness": 0.00156,
+    "rpmEstimated": true,
+    "sizeEstimated": true,
+    "note": "采用本地 CD 封面制作的示意唱片，盘径和转速按 12 英寸、33⅓ RPM 估算。采用本地 minori ending vocal collection 的精选曲目。",
+    "slotOffset": 0.0145,
+    "fallbackIndex": 1
+  }
+]

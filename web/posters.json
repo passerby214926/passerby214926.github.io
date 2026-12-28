@@ -1,0 +1,16 @@
+{
+  "works": [
+    {"id":"seaside","title":"夕阳与自行车","image":"gallery/posters/bicycle.jpg"},
+    {"id":"umbrella","title":"分你一半伞","image":"gallery/posters/rain-together.jpg"},
+    {"id":"petals","title":"樱树下的约定","image":"gallery/posters/petals.jpg"},
+    {"id":"school","title":"晚霞映在红砖上","image":"gallery/posters/school-wall.jpg"}
+  ],
+  "containers": {
+    "boxTapestry":{"label":"B2 挂画收藏","kind":"tapestry","works":["umbrella","seaside"]},
+    "boxLimited":{"label":"限定特典","kind":"tapestry","works":["petals"]},
+    "boxArtbooks":{"label":"画集附录","kind":"poster","works":["school"]},
+    "tube01":{"label":"海边的夏天","kind":"poster","works":["seaside"]},
+    "tube02":{"label":"放学之后","kind":"poster","works":["school","petals"]}
+  }
+}
+

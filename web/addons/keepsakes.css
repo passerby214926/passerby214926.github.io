@@ -1,0 +1,6 @@
+/* Let the frame fill the view until the next canvas tap or Back. */
+#room[data-keepsake] :is(.roomHeader,.roomFooter,#printHud,#wallExit,#tip,#quote,#detailBack,#browseBooks,#vinylPick){
+  opacity:0!important;
+  visibility:hidden;
+  pointer-events:none!important;
+}

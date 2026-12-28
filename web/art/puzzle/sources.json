@@ -1,0 +1,114 @@
+{
+  "defaultImage": "basket",
+  "images": [
+    {
+      "id": "basket",
+      "title": "祈莉 · 树下的白裙",
+      "file": "basket.webp",
+      "width": 2560,
+      "height": 3200,
+      "source": "用户上传 · その日の獣には、 · 深浜祈莉",
+      "reference": "https://www.bilibili.com/opus/693147574875455527",
+      "referenceImage": "https://i0.hdslb.com/bfs/article/e65cff529354e4a4ccb39ca4c5d2fc473de03fb2.jpg",
+      "originalSize": [
+        1280,
+        1600
+      ],
+      "originalSha256": "c40fac7be78c8721a40a04ec3ac8431dabf6c8503eab0f4ff826a235e7192103",
+      "superResolution": "Real-CUGAN Pro 2x conservative (-n 0), WebP q96",
+      "scaledSize": [
+        2560,
+        3200
+      ],
+      "sha256": "fa14cc5e3227256fb32faf26c7b0b7630410d901fc88809b8d2bb526f3419f8c"
+    },
+    {
+      "id": "picnic",
+      "title": "祈莉 · 夏日野餐",
+      "file": "picnic.webp",
+      "width": 2560,
+      "height": 1440,
+      "source": "用户上传 · その日の獣には、 · 深浜祈莉",
+      "reference": "https://www.bilibili.com/opus/693147574875455527",
+      "referenceImage": "https://i0.hdslb.com/bfs/article/0383e4b4cbb42c583b31166ec4766d115ecfc622.jpg",
+      "originalSize": [
+        1280,
+        720
+      ],
+      "originalSha256": "92154c2cb494159a34e72154e20f7d6fa72a2f8829c4fa10b0d85c9fb4ae673e",
+      "superResolution": "Real-CUGAN Pro 2x conservative (-n 0), WebP q96",
+      "scaledSize": [
+        2560,
+        1440
+      ],
+      "sha256": "db5c27144a681cbc58d7264102b1d98e408b996abed74d4dbda12f8b265db953"
+    },
+    {
+      "id": "stage",
+      "title": "排练后的夕阳",
+      "file": "stage.webp",
+      "width": 2304,
+      "height": 1296,
+      "source": "夏影 · 原创场景，使用 OpenAI ImageGen 绘制",
+      "originalSize": [
+        1672,
+        941
+      ],
+      "originalSha256": "bec6bea354da9d9cb1011e588e08a583940511b8b88e4a15037949b4645d36de",
+      "superResolution": "Real-CUGAN Pro 2x conservative (-n 0), Lanczos, WebP q94",
+      "scaledSize": [
+        3344,
+        1882
+      ],
+      "sha256": "77cf976218561f01070d2445193c449524a8c99800fd87969f6fabcd4727a5b2"
+    },
+    {
+      "id": "seaside",
+      "title": "海风经过的车站",
+      "file": "seaside.webp",
+      "width": 2304,
+      "height": 1296,
+      "source": "夏影 · 原创场景，使用 OpenAI ImageGen 绘制",
+      "originalSize": [
+        1672,
+        941
+      ],
+      "originalSha256": "372373136b3dfa9a1bef4b7b720c3337479b72428f0a90cefa929fc8dcfa7542",
+      "superResolution": "Real-CUGAN Pro 2x conservative (-n 0), Lanczos, WebP q94",
+      "scaledSize": [
+        3344,
+        1882
+      ],
+      "sha256": "e110a8525aa2ed9d1b044aa912fab1a357f00b69e72a9592b140489eeccc491d"
+    },
+    {
+      "id": "hanabi",
+      "title": "八月的花火",
+      "file": "hanabi.webp",
+      "width": 2304,
+      "height": 1296,
+      "source": "夏影 · 原创场景，使用 OpenAI ImageGen 绘制",
+      "originalSize": [
+        1672,
+        941
+      ],
+      "originalSha256": "edc02028f1981396d1064ccf0c01ab6999c5953d8ae8d08b251a51bbb3ee9792",
+      "superResolution": "Real-CUGAN Pro 2x conservative (-n 0), Lanczos, WebP q94",
+      "scaledSize": [
+        3344,
+        1882
+      ],
+      "sha256": "65e562583343c027338104bf30ddcab4bf14e4edd6432960702234c58331073c"
+    }
+  ],
+  "themeReference": {
+    "title": "その日の獣には、",
+    "collection": "v23458",
+    "character": "深浜 祈莉",
+    "reading": "みはま いのり",
+    "keyword": "inori",
+    "reference": "https://www.entergram.co.jp/sonokemo/character/",
+    "story": "https://www.entergram.co.jp/sonokemo/story/",
+    "note": "两幅白裙插画来自用户上传的原图，均按原比例超分。另保留三幅夏影原创场景。"
+  }
+}

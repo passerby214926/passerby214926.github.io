@@ -1,0 +1,6 @@
+# Keep the GitHub Pages repository clean: publish only the static web/ build and deploy workflow.
+/*
+!/.gitignore
+!/README.md
+!/.github/
+!/web/

@@ -1,0 +1,31 @@
+// Distinguish the five physical PC boxes from the four soundtrack editions.
+// Exact source locations and translation credits are included in QA.md.
+export const lines=[
+  {keyword:'moyu',id:'v22313',title:'樱花，萌放。',speaker:'小黑 · クロ',
+   jp:'……大丈夫。絶対、ぜったい。君をひとりぼっちになんて、させないよ。',zh:'……没事的哦。绝对、绝对不会让你孤身一人',
+   source:'https://www.famitsu.com/news/202211/20283401.html',translation:'月幕 Galgame · 小黑'},
+  {keyword:'sakura',id:'v562',title:'樱之诗',speaker:'长山香奈',
+   jp:'才能は凡人を裏切りますが、技術は凡人を裏切らない',zh:'虽然才能会背叛凡人，但是技术不会',
+   source:'https://hosinokyouka7.hatenablog.com/entry/2024/06/09/171245',translation:'《樱之诗》全线简评引文'},
+  {keyword:'yuki',id:'v12984',title:'星辰恋曲的白色永恒',speaker:'雪雪 · 雪々',
+   jp:'春が来るまでは、どこにだっていけるんだから',zh:'在春天到来之前，不论何处，我们都可以去哦',
+   source:'https://dramaticcreate.com/WhiteEternity/chara.html',translation:'萌娘百科 · 雪雪'},
+  {keyword:'tsuki',id:'v24803',title:'在月之彼岸邂逅',speaker:'新谷灯华',
+   jp:'私がお月様の彼方にいっちゃったら――追いかけてきてくれる？',zh:'如果我去到月亮的那端…你会追过来吗？',
+   source:'https://www.famitsu.com/news/202202/03250080.html',translation:'巴哈姆特 · danny800727，繁转简'},
+  {keyword:'manosaba',id:'v50283',title:'魔法少女的魔女审判',speaker:'故事序言',
+   jp:'この中に、魔女になった少女がいる',zh:'我们之中混入了一名魔女。',
+   source:'https://store.steampowered.com/app/3101040/Magical_Girl_Witch_Trials/?l=japanese',translation:'Steam 简体中文官方介绍'},
+  {keyword:'clannad',id:'ost04',ost:true,title:'CLANNAD',speaker:'古河渚',
+   jp:'この学校は、好きですか',zh:'你喜欢这所学校吗？',
+   source:'https://als.sakura.ne.jp/ko-ji/game/key/clannad/index.html',translation:'维基语录 · CLANNAD'},
+  {keyword:'air',id:'ost08',ost:true,title:'AIR',speaker:'神尾观铃',
+   jp:'…もうゴール、していいよね',zh:'……我已经可以到终点了吧？',
+   source:'https://www.famitsu.com/article/202509/51432?page=1',translation:'按原句译，沿用「终点」译法'},
+  {keyword:'wa2',id:'ost05',ost:true,title:'WHITE ALBUM2',speaker:'冬马和纱',
+   jp:'あたしが、先だった…　先だったんだ',zh:'是我先的……明明是我先来的。',
+   source:'https://snowwhitelilies.hatenablog.com/entry/2019/05/06/203147',translation:'按原句译，沿用中文名场面通行译法'},
+  {keyword:'steins',id:'ost07',ost:true,title:'STEINS;GATE',speaker:'冈部伦太郎',
+   jp:'最初のお前を騙せ、世界を騙せ',zh:'去欺骗最初的你，欺骗世界。',
+   source:'https://note.com/yomogi_midoriya/n/ncf4dddd481d4',translation:'Steam 社区中文引文'}
+]

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>夏影 · 夕照风铃</title>
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#743b2a"/>
+      <stop offset="1" stop-color="#301b23"/>
+    </linearGradient>
+    <linearGradient id="sky" x2=".25" y2="1">
+      <stop stop-color="#975052"/>
+      <stop offset=".65" stop-color="#f28a4a"/>
+      <stop offset="1" stop-color="#ffcc72"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#wood)"/>
+  <path d="M27 0v10" stroke="#ffcd80" stroke-width="4"/>
+  <path d="M11 35C5 22 12 10 27 10s22 13 16 25q-16 6-32 0Z" fill="url(#sky)"/>
+  <circle cx="32" cy="29" r="7.5" fill="#fff3b1"/>
+  <path d="M11 35q16-7 32 0-16 6-32 0Z" fill="#a4412f"/>
+  <g fill="none" stroke="#ffefd0" stroke-width="4">
+    <path d="M11 35C5 22 12 10 27 10s22 13 16 25q-16 6-32 0Z"/>
+    <path d="M16 24q1-5 6-7" stroke-linecap="round"/>
+    <path d="M27 33q0 8 8 13"/>
+  </g>
+  <path d="m30 45 8-6q5 6 18 8l-4 11Q38 56 30 45Z" fill="#ffdda1"/>
+  <path d="M47 45q4 1 9 2l-4 11-9-2Z" fill="#ff7752"/>
+</svg>

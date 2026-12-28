@@ -1,0 +1,80 @@
+/* Controls occupy only their own bounds. Do not put a layer over #view. */
+body[data-puzzle=open] :is(.tools,#mixer,#status,#room>:not(#view)){
+  visibility:hidden!important;pointer-events:none!important
+}
+#summerPuzzle {
+  --pz-bottom:max(12px,env(safe-area-inset-bottom),2.15vh);
+  --pz-key:clamp(29px,8.2vw,36px);
+  position:fixed;z-index:128;left:0;top:0;width:0;height:0;
+  pointer-events:none;color:#fff4dc;white-space:nowrap;-webkit-tap-highlight-color:transparent
+}
+#summerPuzzle .pz-label {
+  position:fixed;left:max(20px,3vw,env(safe-area-inset-left));top:max(17px,2.65vh,env(safe-area-inset-top));
+  display:flex;gap:13px;align-items:baseline;max-width:92vw;opacity:.91;
+  font:500 clamp(15px,1.05vw,21px)/1.5 var(--serif);letter-spacing:.055em;
+  text-shadow:0 2px 6px #231109d6,0 0 12px #2d180fb3,0 1px 2px #24120b
+}
+#summerPuzzle .pz-label span{min-width:0;text-overflow:ellipsis;overflow:hidden}
+#summerPuzzle .pz-label small,#summerPuzzle time {
+  font:400 clamp(11px,.8vw,14px)/1.2 system-ui;letter-spacing:.055em;
+  color:#ffe7c8;font-variant-numeric:tabular-nums
+}
+#summerPuzzle .pz-peek,#summerPuzzle .pz-tools {
+  position:fixed;left:50%;bottom:var(--pz-bottom);transform:translateX(-50%);border:0;
+  transition:opacity .25s ease,transform .25s ease
+}
+#summerPuzzle .pz-peek{
+  opacity:.62;pointer-events:auto;width:58px;height:35px;border-radius:22px;touch-action:manipulation
+}
+#summerPuzzle .pz-peek i{
+  width:4px;height:4px;border-radius:50%;background:#fff3d6;
+  box-shadow:-9px 0 #fff3d6,9px 0 #fff3d6;filter:drop-shadow(0 1px 3px #241210)
+}
+#summerPuzzle .pz-tools {
+  display:flex;align-items:center;padding:3px;transform:translate(-50%,6px);
+  box-shadow:0 2px 12px #1b0d092a;border:1px solid #fae5c82e;border-radius:30px;
+  background:linear-gradient(128deg,#2f1b16a6,#281a1ba6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  opacity:0;pointer-events:none
+}
+#summerPuzzle.pz-shown .pz-tools{pointer-events:auto;opacity:1;transform:translate(-50%,0)}
+#summerPuzzle.pz-shown .pz-peek{pointer-events:none;opacity:0}
+#summerPuzzle .pz-tools div{display:flex;align-items:center}
+#summerPuzzle .pz-tools div::before,#summerPuzzle [data-do=back]::before{
+  content:"";width:1px;height:14px;background:#ffe6b338;margin:0 3px;pointer-events:none
+}
+#summerPuzzle [data-do=back]{position:relative;margin-left:5px}
+#summerPuzzle [data-do=back]::before{position:absolute;left:-6px}
+#summerPuzzle .pz-tools button {
+  font:500 14px/1.1 Georgia,serif;font-variant-numeric:tabular-nums;display:inline-flex;
+  flex-shrink:0;gap:4px;width:var(--pz-key);height:var(--pz-key);
+  border-radius:50%;touch-action:manipulation
+}
+#summerPuzzle .pz-tools button:focus-visible{outline-offset:-2px;outline:1px solid #fff2dc}
+#summerPuzzle .pz-tools button[aria-pressed=true]{color:#ffda98;background:#ffcf8829}
+#summerPuzzle .pz-tools svg{width:16px;height:16px;stroke-width:1.6;pointer-events:none}
+#summerPuzzle .pz-name,#summerPuzzle [data-do=replay] span{
+  font:500 13px/1.15 var(--serif);letter-spacing:.045em
+}
+#summerPuzzle .pz-name{max-width:7em;overflow:hidden;text-overflow:ellipsis}
+#summerPuzzle [data-do=replay]{width:calc(2 * var(--pz-key));border-radius:24px}
+@media (hover:hover){
+  #summerPuzzle .pz-tools button:hover{background:#fff6c91c;color:#fff5d6}
+}
+@media (max-width:480px){
+  #summerPuzzle .pz-label{left:16px;gap:9px}
+  #summerPuzzle .pz-name{max-width:2.4em;font-size:12px}
+  #summerPuzzle .pz-tools button{height:38px;border-radius:20px}
+  #summerPuzzle .pz-tools div::before{margin:0 1px}
+}
+@media (max-width:360px){
+  #summerPuzzle{--pz-key:8vw}
+  #summerPuzzle .pz-name{max-width:2.2em}
+  #summerPuzzle [data-do=replay] span{display:none}
+}
+@media (max-height:510px){
+  #summerPuzzle{--pz-bottom:max(5px,env(safe-area-inset-bottom));--pz-key:30px}
+  #summerPuzzle .pz-label{top:9px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  #summerPuzzle :is(.pz-tools,.pz-peek){transition:none}
+}

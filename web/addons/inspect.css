@@ -1,0 +1,29 @@
+/* Only canvas meshes accept object drags. This is a caption and two
+   edge affordances, never a full-screen hit target. */
+body[data-inspecting] :is(.tools,#mixer,#status,#room>:not(#view)){visibility:hidden!important;pointer-events:none!important}
+#roomInspect{pointer-events:none;position:fixed;inset:0;z-index:35;touch-action:none}
+#roomInspect[hidden]{display:none}
+#roomInspect .inspectHeading{
+ position:absolute;left:max(3.2vw,18px);top:max(3.5vh,env(safe-area-inset-top),19px);
+ color:#fff1d9;display:flex;align-items:baseline;max-width:92vw;gap:14px;
+ white-space:nowrap;text-shadow:0 2px 8px #22140e,0 1px 4px #160d0a8a;
+ font:500 clamp(15px,1.19vw,22px) var(--serif);letter-spacing:.05em;opacity:.85;
+ transition:opacity .22s
+}
+#inspectName{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#roomInspect small{font:400 clamp(10px,.86vw,15px) system-ui;color:#ffe8c9;letter-spacing:.045em;overflow:hidden;text-overflow:ellipsis;max-width:40vw;flex-shrink:0}
+#roomInspect[data-rotating] .inspectHeading{opacity:.25;transition-duration:.1s}
+#roomInspect[data-phase=returning] .inspectHeading{opacity:0}
+#roomInspect .inspectEdge{
+  position:absolute;width:60px;top:calc(50% - 56px);height:112px;color:#ffe9ce;display:grid;place-items:center;
+  background:transparent;font:300 38px Georgia;opacity:0;transition:opacity .17s;pointer-events:none;
+  text-shadow:0 1px 7px #110508;touch-action:none
+}
+#roomInspect .inspectEdge[hidden]{display:none}
+#roomInspect .inspectEdge:first-of-type{left:0}
+#roomInspect .inspectEdge:last-of-type{right:0}
+#roomInspect[data-edge=prev] button:first-of-type,#roomInspect[data-edge=next] button:last-of-type{
+  opacity:.88;pointer-events:auto
+}
+@media (max-width:600px){#roomInspect .inspectHeading{gap:9px;max-width:89vw}}
+@media (prefers-reduced-motion:reduce){#roomInspect *{transition:none!important}}

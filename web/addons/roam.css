@@ -1,0 +1,176 @@
+/* Dragging is handled by the room. Preserve native scrolling in lists, the
+   standalone gallery and the gallery layer, including drags begun on images. */
+body,body *{
+  user-select:none;-webkit-user-select:none;-webkit-user-drag:none
+}
+body :where(*):not(input,textarea,select,[contenteditable], [contenteditable] *){touch-action:none}
+body :is(input,textarea,select,[contenteditable]:not([contenteditable=false])),
+body [contenteditable]:not([contenteditable=false]) *{
+  touch-action:manipulation;user-select:text;-webkit-user-select:text
+}
+body :is(input[type=range],#view){touch-action:none}
+body.album,body.album *,body :is(dialog,.album,#mixer,#tuner,[role=listbox]),
+body :is(dialog,.album,#mixer,#tuner,[role=listbox]) *:not(input,textarea,select){
+  touch-action:pan-y pinch-zoom
+}
+
+/* Keep the same links, names, gestures, focus and channel shortcuts. */
+body:has(#room){
+  --hud-inset:clamp(15px,2.15vw,42px);
+  --hud-top:max(clamp(15px,2.55vh,32px),env(safe-area-inset-top));
+  --hud-bottom:max(clamp(15px,2.7vh,34px),env(safe-area-inset-bottom));
+  --hud-size:34px;--hud-step:30px;
+  --hud-pale:#fff3df;--hud-gold:#ffdb9f;
+  --hud-tint:linear-gradient(115deg,#26161a78,#22192166);
+  --hud-rule:1px solid #fff1d824;
+  --hud-shadow:0 1px 5px #18080580;
+}
+#room #shade{
+  background:linear-gradient(#140c1659,transparent 14%,transparent 85%,#140b185e)
+}
+#room :is(.roomHeader,.roomFooter){
+  left:max(var(--hud-inset),env(safe-area-inset-left));
+  right:max(var(--hud-inset),env(safe-area-inset-right))
+}
+#room .roomHeader{top:var(--hud-top)}
+#room #logo{gap:10px;color:var(--hud-pale);text-shadow:0 1px 7px #1d0b0ca6}
+#room #logo h1{font-size:clamp(25px,2vw,35px);font-weight:500;letter-spacing:.08em}
+#room #logo>span{padding:1px 0 1px 10px;border-color:#ffe6cc68;gap:1px}
+#room #latin{font:italic 11px/1.1 Georgia,serif;letter-spacing:.17em}
+#room #logo small{font:500 9px/1.2 system-ui;letter-spacing:.13em;opacity:.83}
+#room .roomFooter{bottom:var(--hud-bottom);flex-flow:row nowrap;gap:5px}
+body:not(.in-album)>.tools,#room :is(#quick,#channels,#wallExit,#vinylPick,#detailBack,#browseBooks){
+  padding:0 4px;border:var(--hud-rule);box-shadow:0 2px 10px #17070f14;
+  background:var(--hud-tint);color:var(--hud-pale);backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);border-radius:40px;text-shadow:var(--hud-shadow)
+}
+body:not(.in-album)>.tools{
+  top:var(--hud-top);right:max(var(--hud-inset),env(safe-area-inset-right));gap:0
+}
+body:not(.in-album)>.tools .icon,#room #quick button{
+  width:var(--hud-size);height:var(--hud-size);padding:0;flex-shrink:0
+}
+body:not(.in-album)>.tools svg,#room #quick svg{
+  display:block;width:16px;height:16px;stroke-width:1.6;filter:drop-shadow(0 1px 2px #18070763)
+}
+body:not(.in-album)>.tools #sound{
+  height:var(--hud-size);font:500 12px/1.3 system-ui;max-width:124px;margin:0 6px 0 2px;
+  text-shadow:var(--hud-shadow);letter-spacing:.025em
+}
+body:not(.in-album)>.tools #volume{margin:0 6px;width:62px;height:22px;accent-color:#ffe1b4}
+body:not(.in-album)>.tools #volume::-webkit-slider-runnable-track{height:3px}
+body:not(.in-album)>.tools #volume::-webkit-slider-thumb{margin-top:-6px}
+body:not(.in-album)>.tools #pages{
+  height:var(--hud-size);width:var(--hud-size);margin:0;padding:0;border:0
+}
+body:not(.in-album)>.tools #pages span{display:none}
+body:not(.in-album)>#mixer{top:calc(var(--hud-top) + var(--hud-size) + 10px);right:max(var(--hud-inset),env(safe-area-inset-right))}
+#room #quick{gap:0}
+#room #quick button{
+  position:relative;gap:0;font-size:0;line-height:0;
+  color:var(--hud-pale);background:none;border-radius:50%
+}
+#room #quick [aria-pressed=true]{color:var(--hud-gold)}
+#room #quick [aria-pressed=true]::after{
+  content:"";position:absolute;bottom:11%;height:2px;width:2px;
+  border-radius:50%;background:currentColor;box-shadow:0 0 4px #ffcc88aa
+}
+#room #quick button:is(:hover,:focus-visible),#room #channels button:hover{
+  background:#fff0d817;color:var(--hud-gold)
+}
+#room #channels{width:auto;max-width:none;gap:0}
+#room #channel{
+  padding:0 10px;gap:7px;height:var(--hud-size);background:none;border:none;
+  backdrop-filter:none;box-shadow:none;text-shadow:var(--hud-shadow);white-space:nowrap
+}
+#room #channel strong{font-size:12px;font-weight:500;letter-spacing:.08em}
+#room #channel small{font:italic 10px/1 Georgia;letter-spacing:.08em;color:var(--hud-gold)}
+#room #channel i{width:5px;height:5px;opacity:.8}
+#room #tuner{
+  left:auto;right:0;bottom:calc(100% + 9px);padding:4px;
+  max-height:calc(100dvh - var(--hud-bottom) - var(--hud-size) - 20px);overflow:auto
+}
+#room #tuner a{font-size:14px}
+#room #channels .step{
+  height:var(--hud-size);width:var(--hud-step);border-radius:18px;filter:none
+}
+#room #channels .step svg{width:14px;height:14px;stroke-width:1.65}
+#room #go,#room #leaveBoard{
+  transform:none;color:var(--hud-gold);background:none;
+  width:auto;height:var(--hud-size);padding:0 9px;border-radius:18px;
+  font:500 13px/1.2 'Microsoft YaHei',system-ui,sans-serif;
+  letter-spacing:.065em;white-space:nowrap;text-shadow:var(--hud-shadow)
+}
+#room #go::before{display:none}
+#room #go:is(:hover,:focus-visible){color:white;background:#ffedda18}
+#room #leaveBoard{color:var(--hud-pale);font-weight:400}
+#room #leaveBoard::before{font-size:16px}
+#room :is(#detailBack,#browseBooks,#wallExit){
+  height:var(--hud-size);padding:0 13px;font-size:13px;font-weight:500
+}
+#room :is(#detailBack,#browseBooks){top:calc(var(--hud-top) + var(--hud-size) + 13px)}
+#room #detailBack{left:max(var(--hud-inset),env(safe-area-inset-left))}
+#room #browseBooks{right:max(var(--hud-inset),env(safe-area-inset-right))}
+#room #vinylPick{top:calc(var(--hud-top) + var(--hud-size) + 13px);padding:4px 11px 4px 6px}
+#room #vinylPick .vp-disc{width:23px;height:23px}
+#room #vinylPick b,#room #vinylPick strong{font-size:12px;font-weight:500}
+#room #vinylPick small{display:none}
+#room #tip{
+  font:500 12px/1.5 system-ui;background:#22151c85;backdrop-filter:blur(7px);
+  padding:4px 11px;text-shadow:var(--hud-shadow);border:var(--hud-rule);box-shadow:none;
+  overflow:hidden;text-overflow:ellipsis
+}
+
+/* Idle is time based. Focusing an actual control always wins over the timer. */
+body:not(.in-album)>.tools,
+#room :is(.roomHeader,.roomFooter,#tip,#detailBack,#browseBooks,#vinylPick){
+  transition:opacity .23s ease
+}
+body[data-hud-quiet]:not(.in-album)>.tools:where(:not(:has(:focus-visible,+ #mixer:not([hidden])))),
+body[data-hud-quiet] #room:not([inert]) :is(.roomHeader,.roomFooter,#detailBack,#browseBooks,#vinylPick):where(:not(:focus-visible,:has(:focus-visible,#tuner:not([hidden])))){
+  opacity:.14;transition:opacity .86s ease
+}
+body[data-hud-quiet] #room #tip{opacity:0;transition:opacity .34s ease}
+@media(hover:hover){
+  body[data-hud-quiet]:not(.in-album)>.tools:hover,
+  body[data-hud-quiet] #room:not([inert]) :is(.roomHeader,.roomFooter,#detailBack,#browseBooks,#vinylPick):hover{
+    opacity:1;transition:opacity .23s ease
+  }
+}
+@media(pointer:coarse){
+  body:has(#room){--hud-size:40px;--hud-step:37px}
+}
+@media(max-width:760px){
+  body:has(#room){--hud-inset:12px;--hud-size:38px;--hud-step:33px}
+  #room #channel small,#room #wallExit kbd{display:none}
+  #room #channel{padding:0 6px}
+  #room #go,#room #leaveBoard{font-size:12px;padding:0 6px}
+  #room #quick,#room #channels{padding:0 2px}
+  #room #wallExit,#room #browseBooks,#room #detailBack{padding:0 9px;font-size:12px;white-space:nowrap}
+  #room #logo h1{font-size:25px}
+  body:not(.in-album)>.tools #sound{max-width:23vw}
+}
+@media(max-width:403px){
+  body:has(#room){--hud-inset:8px;--hud-size:34px;--hud-step:27px}
+  #room #channel{padding:0 4px}
+  #room #go{padding:0 3px;font-size:12px;letter-spacing:0}
+  #room #channel strong{letter-spacing:0}
+  body[data-channel=gallery]>.tools #sound span{display:none}
+  #room #detailBack:has(+ #browseBooks:not([hidden])),#room #browseBooks:not([hidden]){font-size:11px;padding:0 7px}
+}
+@media(max-width:338px){
+  body:has(#room){--hud-size:31px;--hud-step:25px}
+  #room #vinylPick{max-width:calc(100vw - 47px)}
+  #room #detailBack,#room #browseBooks{max-width:49vw;overflow:hidden}
+}
+@media(max-height:530px){
+  body:has(#room){--hud-top:max(9px,env(safe-area-inset-top));--hud-bottom:max(9px,env(safe-area-inset-bottom))}
+}
+/* The new paired wall light adds one glyph. Allow the two controls to
+   separate only when the current channel label would overflow the phone. */
+@media(max-width:460px){
+  body:not([data-print]):not([data-channel=gallery]) #room .roomFooter{
+    flex-wrap:wrap-reverse;row-gap:7px
+  }
+  #room #channels{margin-left:auto}
+}

@@ -1,0 +1,19 @@
+#filmWake{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 58% 38%,#ffeeb8e6,#ffbf755c 48%,#a0523022)}
+body[data-waking] #filmWake{animation:afterglow 1.5s both}
+body[data-waking] #view{animation:develop 1.5s both}
+body[data-waking][data-skip] :is(#view,#filmWake){animation-duration:.12s}
+@keyframes afterglow{0%{opacity:.92}100%{opacity:0}}
+@keyframes develop{0%{filter:blur(8px) saturate(.78)}100%{filter:none}}
+body:is([data-zen],[data-waking]) :is(#room .roomHeader,#room .roomFooter,#room #tip,#status,#room #quote,#room #wallExit,#room #printHud,#room #detailBack,#room #browseBooks,#room #vinylPick,#mixer,.tools,#inspectName,#inspectHud,#shade){
+  opacity:0!important;pointer-events:none!important;transition:opacity .38s!important}
+body[data-zen] :is(.roomHeader,.roomFooter,.tools) *{pointer-events:none!important}
+#cinemaControls{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}
+#cinemaControls button{display:flex;justify-content:center;flex:1 1 auto;border-radius:22px;padding:9px 12px;background:#fff3d40d;border:1px solid #ffe1b638;font-size:14px;gap:10px;color:#f6e8d4}
+#cinemaControls button:is(:hover,:focus-visible,[aria-pressed=true]){background:#e4964b38;border-color:#edac69b0}
+#cinemaControls kbd{font:italic 15px Georgia;color:#ffdba2}
+#instant{position:fixed;z-index:49;bottom:max(85px,11vh);right:3.4vw;transform:rotate(3deg);filter:drop-shadow(0 10px 22px #23150980);text-align:center}
+#instant:not([hidden]){animation:printFilm .42s cubic-bezier(.18,.78,.3,1)}
+#instant img{display:block;max-width:min(55vw,274px);max-height:41vh;border-radius:2px}
+#instant a{display:inline-block;margin-top:10px;padding:7px 17px;border-radius:30px;color:#ffeed2;background:#31221ed9;font-size:13px;text-decoration:none}
+@keyframes printFilm{from{opacity:0;transform:translateY(36px) rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){#instant:not([hidden]){animation:none}}

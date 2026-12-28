@@ -1,0 +1,177 @@
+[
+  {
+    "month": 1,
+    "game": "DeepOne-領界侵犯-",
+    "v": "v32797",
+    "theme": "正月围坐",
+    "character": "佑姫カスミ",
+    "source": "https://nameless.nexton-net.jp/game/d2/zoom/gallery_02.png",
+    "reference": "https://nameless.nexton-net.jp/game/d2/#character",
+    "focus": 0.4,
+    "src": "art/calendar/january.webp",
+    "pixels": [
+      1920,
+      1422
+    ],
+    "process": "Real-CUGAN Pro 2x / WebP"
+  },
+  {
+    "month": 2,
+    "game": "アストラエアの白き永遠 Finale -白き星の夢-",
+    "v": "v19294",
+    "theme": "新雪",
+    "source": "https://t.vndb.org/sf/22/101322.jpg",
+    "frame": [
+      0.08,
+      0,
+      0.84,
+      0.75
+    ],
+    "focus": 0.08,
+    "src": "art/calendar/february.webp",
+    "pixels": [
+      2048,
+      1280
+    ],
+    "process": "Real-CUGAN Pro 2x / WebP"
+  },
+  {
+    "month": 3,
+    "game": "キミのとなりで恋してる！",
+    "theme": "放学后的红砖墙",
+    "v": "v15870",
+    "src": "gallery/posters/school-wall.jpg",
+    "source": "https://w.wallhaven.cc/full/43/wallhaven-435goy.jpg",
+    "reference": "gallery/posters.json"
+  },
+  {
+    "month": 4,
+    "game": "その日の獣には、",
+    "v": "v23458",
+    "theme": "新学期的教室",
+    "source": "https://t.vndb.org/sf/47/141247.jpg",
+    "frame": [
+      0.105,
+      0,
+      0.79,
+      0.765
+    ],
+    "focus": 0.18,
+    "src": "art/calendar/april.webp",
+    "pixels": [
+      2560,
+      1440
+    ],
+    "process": "Real-CUGAN Pro 2x / WebP"
+  },
+  {
+    "month": 5,
+    "game": "キミのとなりで恋してる！",
+    "theme": "初夏的约定",
+    "v": "v15870",
+    "src": "gallery/posters/tonakoi-five.jpg",
+    "source": "https://www.otakulair.com/dir/uploads/Kimi-no-Tonari-de-Koishiteru-The-respective-happiness-promo.jpg",
+    "reference": "gallery/posters.json"
+  },
+  {
+    "month": 6,
+    "game": "キミのとなりで恋してる！",
+    "theme": "梅雨共伞",
+    "focus": 0.095,
+    "v": "v15870",
+    "src": "gallery/posters/rain-together.jpg",
+    "source": "https://w.wallhaven.cc/full/4y/wallhaven-4ygw7l.jpg",
+    "reference": "gallery/posters.json"
+  },
+  {
+    "month": 7,
+    "game": "LOVESICK PUPPIES -僕らは恋するために生まれてきた-",
+    "theme": "盛夏的面包车",
+    "frame": [
+      0,
+      0,
+      0.825,
+      0.825
+    ],
+    "v": "v11194",
+    "src": "gallery/posters/bakery.jpg",
+    "source": "https://static.zerochan.net/Shibasaki.Maruna.full.1456503.jpg",
+    "reference": "gallery/posters.json"
+  },
+  {
+    "month": 8,
+    "game": "その日の獣には、",
+    "v": "v23458",
+    "character": "深浜祈莉",
+    "theme": "八月野餐",
+    "src": "art/puzzle/picnic.webp",
+    "source": "用户提供的无字原图，沿用祈莉拼图原图",
+    "reference": "art/puzzle/sources.json"
+  },
+  {
+    "month": 9,
+    "game": "キミのとなりで恋してる！",
+    "v": "v15870",
+    "theme": "夕阳下的回眸",
+    "source": "https://t.vndb.org/sf/60/81360.jpg",
+    "frame": [
+      0.215,
+      0,
+      0.695,
+      0.709
+    ],
+    "focus": 0,
+    "src": "art/calendar/september.webp",
+    "pixels": [
+      2560,
+      1440
+    ],
+    "process": "Real-CUGAN Pro 2x / WebP"
+  },
+  {
+    "month": 10,
+    "game": "ディメンション凸ラバース！！",
+    "v": "v60663",
+    "character": "海漫華淡",
+    "theme": "绯色的夜",
+    "source": "https://crystalia.amusecraft.com/totsulover/img/gallery/gallery03.webp",
+    "reference": "https://crystalia.amusecraft.com/totsulover/#Gallery",
+    "frame": [
+      0.022,
+      0,
+      0.9,
+      0.9
+    ],
+    "src": "art/calendar/october.webp",
+    "pixels": [
+      2048,
+      1152
+    ],
+    "process": "Real-CUGAN Pro 2x / WebP"
+  },
+  {
+    "month": 11,
+    "game": "LOVESICK PUPPIES -僕らは恋するために生まれてきた-",
+    "theme": "木阁楼的余晖",
+    "v": "v11194",
+    "src": "gallery/posters/last-light.jpg",
+    "source": "https://static.zerochan.net/Karakouji.Orie.full.1456483.jpg",
+    "reference": "gallery/posters.json"
+  },
+  {
+    "month": 12,
+    "game": "DeepOne-領界侵犯-",
+    "v": "v32797",
+    "theme": "冬夜的城市",
+    "character": "佑姫カスミ",
+    "source": "https://nameless.nexton-net.jp/game/d2/zoom/gallery_01.png",
+    "reference": "https://nameless.nexton-net.jp/game/d2/#character",
+    "focus": 0.46,
+    "src": "art/calendar/december.webp",
+    "pixels": [
+      1920,
+      1422
+    ],
+    "process": "Real-CUGAN Pro 2x / WebP"
+  }
+]

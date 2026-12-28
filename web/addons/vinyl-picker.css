@@ -1,0 +1,98 @@
+/* Keep the deck and the crate visible. The button lives below the masthead. */
+#vinylPick,#vinylPicker{
+  --vp-top:max(92px,calc(3.6vh + clamp(30px,3.4vw,58px) + 19px),calc(env(safe-area-inset-top) + 64px));
+  --vp-left:max(var(--gutter),calc(env(safe-area-inset-left) + 8px));
+  position:fixed;inset:var(--vp-top) auto auto var(--vp-left);
+  color:var(--paper);border:1px solid #ffe8bc47;
+  background:linear-gradient(114deg,#2f1e1bf2,#211820de);
+  backdrop-filter:blur(18px);box-shadow:0 8px 32px #16080b24,inset 0 1px #ffdc9812;
+}
+#vinylPick{
+  display:none;align-items:center;justify-content:flex-start;
+  max-width:min(315px,calc(100vw - 2 * var(--gutter)));padding:6px 14px 6px 8px;
+  border-radius:28px;gap:9px;z-index:3;overflow:hidden;transition:background .2s,border-color .2s;
+}
+body[data-channel="vinyl"]:not(.in-album) #room:not([inert]) #detailBack[hidden]~#vinylPick{display:flex}
+body:has(#mixer:not([hidden])) #room #vinylPick,
+body:has(#tuner:not([hidden])) #room #vinylPick,
+body:has(#room dialog[open]) #room #vinylPick{visibility:hidden}
+#vinylPick:hover:not(:disabled),#vinylPick:focus-visible{background:#492c28ed;border-color:#ffce91a6}
+#vinylPick:disabled{cursor:default}
+#vinylPick>b{white-space:nowrap;font-size:14px;color:#ffd395;letter-spacing:.04em}
+#vinylPick>svg{margin-left:2px;width:14px;height:14px;color:#ffd395}
+:is(#vinylPick,#vinylPicker) .vp-meta{display:grid;min-width:0;flex:1;text-align:left;gap:2px}
+#vinylPick .vp-meta{border-left:1px solid #ffe2b534;padding-left:10px;line-height:1.24}
+#vinylPick strong{font-size:12px;font-weight:600}
+#vinylPick small{font:500 10px/1.3 system-ui;color:#f6dabf;letter-spacing:.035em}
+:is(#vinylPick,#vinylPicker) .vp-meta :is(strong,small){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+:is(#vinylPick,#vinylPicker) .vp-disc{
+  display:block;position:relative;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1px #f6d49857,0 3px 9px #120911b0;
+  background:radial-gradient(circle,#2d1714 5%,#ffdb9e 5.5% 9%,#d36945 10% 29%,#f5ba7d 30% 32%,transparent 33%),
+   repeating-radial-gradient(#0000 0 1px,#10081260 1.6px 2px),
+   conic-gradient(from 25deg,#19151c,#8c796b 14%,#29262a 24%,#19151c 37%,#19151c 51%,#a78e75 65%,#29252a 75%,#19151c 88%);
+}
+#vinylPick[data-playing="true"] .vp-disc{animation:vp-spin 4s linear infinite}
+#vinylPick .vp-progress{display:none;position:absolute;inset:auto 0 0;height:2px;background:#ffcb8b;transform:scaleX(var(--vp-progress,0));transform-origin:left;transition:transform .12s linear}
+#vinylPick:disabled .vp-progress{display:block}
+@keyframes vp-spin{to{transform:rotate(360deg)}}
+#vinylPicker{
+  --vp-bottom:calc(max(4.5vh,env(safe-area-inset-bottom)) + 73px);
+  margin:0;width:min(388px,calc(100vw - var(--vp-left) * 2));max-width:none;
+  max-height:calc(100dvh - var(--vp-top) - var(--vp-bottom));
+  flex-direction:column;overflow:hidden;padding:0;border-radius:19px;
+  background:linear-gradient(152deg,#432a22ef,#291b21ef 30%,#20171bf0 95%);
+  box-shadow:0 15px 60px #17060a63,inset 0 1px #ffe6bc1c;
+  opacity:0;transform:translateY(-6px);
+  transition:opacity .16s ease,transform .16s ease,display .16s allow-discrete,overlay .16s allow-discrete;
+}
+#vinylPicker[open]{display:flex;opacity:1;transform:none;animation:none}
+@starting-style{#vinylPicker[open]{opacity:0;transform:translateY(-6px)}}
+#vinylPicker::backdrop{background:#1007121a;backdrop-filter:none}
+#vinylPicker header{display:flex;gap:14px;align-items:center;padding:11px 13px 11px 20px;border-bottom:1px solid #f5dbb728}
+#vinylPicker h2{font:italic 600 21px/1.35 var(--serif);letter-spacing:.06em}
+#vinylPicker header small{display:inline-flex;gap:10px;align-items:center;color:#ebbd8c;font:italic 600 11px Georgia;letter-spacing:.16em}
+#vinylPicker header small span{border-left:1px solid #f3c18363;padding-left:10px;font:500 13px system-ui;letter-spacing:.07em}
+#vinylPicker .close{margin-left:auto;color:#ffe3bc;background:#ffe0ac0f}
+#vinylPicker .close:hover{background:#ffe0ac29}
+#vinylPicker .vp-list{overflow-y:auto;min-height:0;padding:7px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cca17082 transparent}
+#vinylPicker .vp-item{width:100%;min-height:63px;text-align:left;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:8px 11px;border-radius:11px}
+#vinylPicker .vp-item>.vp-state{font:500 11px/1.4 system-ui;color:var(--honey)}
+#vinylPicker .vp-state:empty{display:none}
+#vinylPicker .vp-item>svg{color:#ebc3a0b3;width:15px;height:15px}
+#vinylPicker .vp-item[aria-current=true]>svg{display:none}
+#vinylPicker .vp-item:hover,#vinylPicker .vp-item:focus-visible{background:#fff1d410;color:#ffdaab}
+#vinylPicker button:focus-visible{outline-offset:-2px}
+#vinylPicker .vp-item[aria-current=true]{background:linear-gradient(106deg,#fdac653b,#d6925814);box-shadow:inset 0 0 0 1px #ffe0ad25;color:#ffe2b7}
+#vinylPicker .vp-jacket{position:relative;width:55px;height:46px;flex:none;display:flex;align-items:center}
+#vinylPicker .vp-jacket .vp-disc{width:42px;height:42px;left:9px;transition:transform .25s}
+#vinylPicker .vp-item:is(:focus-visible,:hover,[aria-current=true]) .vp-disc{transform:translateX(5px) rotate(42deg)}
+#vinylPicker .vp-jacket img{position:absolute;inset:0;height:46px;width:46px;object-fit:cover;border-radius:2px;box-shadow:0 2px 7px #140c155e;pointer-events:none}
+#vinylPicker .vp-meta{gap:4px}
+#vinylPicker .vp-meta strong{font:600 14px/1.4 "Microsoft YaHei",system-ui,sans-serif}
+#vinylPicker .vp-meta small{font:500 11px/1.4 system-ui;letter-spacing:.035em;color:#e2c6af}
+@media(max-width:760px){
+  #vinylPick,#vinylPicker{--vp-top:calc(max(3.6vh,env(safe-area-inset-top)) + 54px)}
+  #vinylPicker{--vp-bottom:calc(max(17px,env(safe-area-inset-bottom)) + 117px)}
+  #vinylPick{max-width:min(298px,calc(100vw - 2 * var(--gutter)));gap:7px;padding:5px 12px 5px 7px}
+  #vinylPick>b{font-size:13px}
+  #vinylPick .vp-disc{height:29px;width:29px}
+  #vinylPicker .vp-item{padding:7px;gap:9px;min-height:59px}
+  #vinylPicker .vp-meta strong{font-size:13px}
+  #vinylPicker .vp-meta small{font-size:10.5px}
+}
+@media(max-height:530px){
+  #vinylPick,#vinylPicker{--vp-top:65px}
+  #vinylPicker{--vp-bottom:67px;width:min(342px,calc(100vw - 2 * var(--vp-left)))}
+  #vinylPicker header{padding:5px 12px 5px 15px}
+  #vinylPicker .vp-item{min-height:55px;padding:5px 9px}
+  #vinylPick{max-width:min(308px,calc(100vw - 2 * var(--vp-left)));padding:4px 11px 4px 6px}
+  #vinylPick .vp-disc{height:27px;width:27px}
+}
+@media(max-height:278px){
+  #vinylPicker{--vp-top:7px;--vp-bottom:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  #vinylPick *:is(.vp-progress,.vp-disc),#vinylPicker,#vinylPicker .vp-disc{animation:none;transition:none}
+}
+
+

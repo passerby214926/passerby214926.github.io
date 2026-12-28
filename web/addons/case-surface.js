@@ -1,0 +1,252 @@
+import {printURL} from './case-catalog.js?v=8.7b4'
+// The exported rectangles are TL, TR, BR, BL in the printed image's UV
+// space, including cartons on their side in the cabinet and horizontal books.
+function basis(T,quad){
+  const [a,b,c,d]=quad.map(p=>new T.Vector3(...p))
+  const x=b.clone().sub(a).normalize(),y=a.clone().sub(d).normalize()
+  const z=x.clone().cross(y).normalize()
+  y.crossVectors(z,x)
+  return {x,y,z,center:a.clone().lerp(c,.5),w:a.distanceTo(b),h:a.distanceTo(d)}
+}
+
+export function measure(T,entry){
+  const {row,box}=entry,rect=basis(T,entry.quad)
+  const {x,y,z,center}=rect
+  let w,h,d,wide=false,axisX,axisY,axisZ,mid
+  if(row.panels){
+    const front=basis(T,row.panels.front),back=basis(T,row.panels.back)
+    // Use the actual jacket coordinates rather than a desk yaw approximation.
+    wide=front.w>front.h
+    w=front.w;h=front.h;d=front.center.distanceTo(back.center)
+    mid=front.center.lerp(back.center,.5)
+    // The rounded book spine projects several mm beyond the printed face.
+    // Expand only towards that edge so its centre starts exactly on the UV.
+    const lip=center.clone().sub(mid).dot(z)-.5*(wide?h:w)
+    mid.addScaledVector(z,.5*lip)
+    if(wide)h+=lip
+    else w+=lip
+    axisX=front.x;axisY=front.y;axisZ=front.z
+  }else{
+    wide=box.ratio>1.18&&!box.lid
+    const r=wide?1/box.ratio:box.ratio
+    h=rect.h
+    w=row.front?rect.w:h*r
+    d=row.front?h*box.thickness:rect.w
+    const across=row.front?x:z.clone().negate()
+    axisZ=row.front?z:x
+    axisX=wide?y:across
+    axisY=wide?across.clone().negate():y
+    mid=center.clone().addScaledVector(z,-.5*(row.front?d:w))
+    if(wide)[w,h]=[h,w]
+  }
+  const home=new T.Matrix4().makeBasis(axisX,axisY,axisZ).setPosition(mid)
+  const run=row.front?d:wide?h:w
+  const exit=z.clone().multiplyScalar(run+.022)
+  // The two portrait volumes laid flat are bound on the opposite edge
+  // relative to their printed front. Read the actual normal, not a row index.
+  const spineRight=!!row.panels&&!wide&&axisX.dot(z)>.5
+  return {w,h,d,ratio:box.ratio||w/h,wide,spineRight,spineBelow:!!row.panels&&wide,home,exit}
+}
+
+// A separate UV island per physical side, with rounded lip normals and
+// denser rings at the edge. All six faces are raycastable at any angle.
+function jacketGeometry(T,shape){
+  const {w,h,d,wide}=shape,radius=Math.min(.00128,d*.041)
+  const geo=new T.BoxGeometry(w,h,d,8,8,8)
+  const {position:p,normal,uv}=geo.attributes
+  const half=[w/2,h/2,d/2]
+  const pt=new T.Vector3(),closest=pt.clone(),n=pt.clone()
+  const levels=[0,.45,.755,1]
+  for(let i=0;i<p.count;i++){
+    pt.fromBufferAttribute(p,i)
+    for(let j=0;j<3;j++){
+      const v=pt.getComponent(j),h=half[j],index=Math.round(4*Math.abs(v)/h)
+      const a=index?Math.sign(v)*(h-levels[4-index]*radius):0
+      pt.setComponent(j,a)
+      closest.setComponent(j,Math.max(radius-h,Math.min(h-radius,a)))
+    }
+    n.subVectors(pt,closest).normalize()
+    pt.copy(closest).addScaledVector(n,radius)
+    p.setXYZ(i,pt.x,pt.y,pt.z)
+    const group=Math.floor(i/81)
+    const a=pt.x/w,b=pt.y/h,c=pt.z/d
+    let u=group===0?-c:group===1?c:group===5?-a:a
+    let v=group===2?-c:group===3?c:b
+    if(wide&&(group===2||group===3))[u,v]=shape.spineBelow?[v,-u]:[-v,u]
+    if(shape.spineRight&&group===0)[u,v]=[-u,-v]
+    uv.setXY(i,.5+u,.5+v)
+    normal.setXYZ(i,n.x,n.y,n.z)
+  }
+  return geo
+}
+
+const vertexShader=`
+  varying vec2 st;
+  varying vec3 N,V;
+  void main(){
+    vec4 p=modelViewMatrix*vec4(position,1.);
+    st=uv;N=normalMatrix*normal;V=-p.xyz;
+    gl_Position=projectionMatrix*p;
+  }`
+const fragmentShader=`
+  varying vec2 st;
+  varying vec3 N,V;
+  uniform sampler2D ink;
+  uniform vec3 stock;
+  uniform vec2 span;
+  uniform float progress,night,lamp,gal,crt;
+  uniform float hasInk,folded,leaf,fore,glossy,jewel,cover,head,framing,frontFit;
+  float edge(float x,float w){
+    float fw=max(.00003,.70*fwidth(x));
+    return 1.-smoothstep(max(.0,w-fw),w+fw,abs(x));
+  }
+  void main(){
+    vec3 n=normalize(N),v=normalize(V);
+    vec3 r=reflect(-v,n);
+    vec2 d=min(st,1.-st)*span;
+    float mm=min(d.x,d.y);
+    // Unprinted carton flaps: a thin scoring line, paper grain and a
+    // restrained spine-colour strip. Do not invent labels or editions.
+    vec2 t=st;
+    if(folded>.5)t=span.x<span.y?st:vec2(st.y,st.x);
+    t.x=(t.x-.5)*framing+.5;
+    t.y=(t.y-.5)*frontFit+.5;
+    vec3 pigment=texture2D(ink,t).rgb;
+    // Preserve the printed aspect of a wide title band or a square
+    // promotional sheet on the original carton. Never stretch the artwork.
+    if(frontFit>1.){
+      float margin=max(0.,abs(t.y-.5)-.5);
+      pigment=mix(pigment,frontFit>2.?mix(pigment,stock,.48):vec3(.96,.95,.92),smoothstep(.0,.024,margin));
+    }
+    // Legacy portrait proofs on landscape boxes have unprinted margins.
+    // Never repeat a clamped row of the photo across the whole margin.
+    if(framing>1.&&abs(t.x-.5)>.5)pigment=stock*.87+vec3(.045,.04,.035);
+    vec3 base=mix(stock,pigment,hasInk);
+    if(folded>.5){
+      vec3 paper=stock*.87+vec3(.083,.071,.058);
+      float band=smoothstep(.0014,.0039,d.x)*smoothstep(.001,.0035,d.y);
+      base=mix(paper,pigment,.62*hasInk*band);
+      float score=edge(d.x-.0035,.00031)+edge(d.y-.002,.00028);
+      vec2 flap=span.x<span.y?d.yx:d;
+      float tab=edge(flap.x-.004-flap.y,.00033);
+      float join=edge(flap.y-min(span.x,span.y)*.499,.00024);
+      base*=1.-min(.49,.30*score+.29*tab+.07*join*(1.-head));
+      base+=.048*edge(flap.y-.0026,.00034);
+    }
+    if(leaf>.5){
+      // Along the cut edge, cloth covers project beyond the page block.
+      float v=fore>.5?st.x:st.y;
+      float line=v*98.;
+      float weave=cos(6.28318*line)*(1.-smoothstep(.13,.84,fwidth(line)));
+      float sig=cos(6.28318*line/7.)*(1.-smoothstep(.5,3.7,fwidth(line)));
+      vec3 paper=vec3(.87,.816,.681)*(.895+.055*weave+.06*sig+.065*cos(v*4.));
+      base=mix(stock,paper,smoothstep(.00185,.0022,mm));
+      base*=1.-.41*edge(mm-.0022,.00031);
+    }
+    if(cover>.5){
+      base*=1.-.22*edge(d.x-.006,.00046);
+      base+=.04*edge(d.x-.0067,.00039);
+    }
+    if(jewel>.5)base=mix(base,vec3(.16,.17,.21),.64*(1.-smoothstep(.001,.003,d.x)));
+    // The same room lights tint the book edges. In the hand a neutral key
+    // keeps the ink legible at night, without raising the room's exposure.
+    vec3 ambient=mix(vec3(.55,.32,.185),vec3(.058,.093,.205),night);
+    ambient+=lamp*vec3(.26,.131,.054)+gal*vec3(.19,.131,.083)+crt*vec3(.022,.041,.055);
+    float sky=max(0.,dot(n,normalize(vec3(-.32,.57,.95))));
+    float fill=.725+.26*sky+.04*n.y;
+    vec3 hand=vec3(fill)*mix(vec3(1.036,1.,.948),vec3(.918,.952,1.033),night);
+    vec3 lit=base*mix(ambient,hand,smoothstep(.035,.88,progress));
+    float fres=pow(1.-max(0.,dot(n,v)),3.);
+    float strip=pow(max(0.,1.-abs(dot(r,vec3(.844,.39,.20))+.24)*1.68),5.);
+    float glint=pow(max(0.,dot(r,normalize(vec3(.62,.54,.62)))),92.);
+    float rim=1.-smoothstep(.00012,.00104,mm);
+    float shine=(.056*strip+.145*glint+.072*fres+.021*rim)*(.56+.44*progress);
+    shine*=1.+.91*glossy+1.26*jewel-.81*leaf;
+    lit+=shine*mix(vec3(1.,.865,.725),vec3(.82,.92,1.),night);
+    gl_FragColor=vec4(lit,1.);
+    #include <colorspace_fragment>
+  }`
+
+export const jacketProgram={shader:{vertexShader,fragmentShader,toneMapped:false}}
+export function makeCase(ctx,room,entry,shape){
+  const {THREE:T,lightUniforms:l}=ctx
+  const {wide,w,h,d}=shape,{box,record,source,id}=entry
+  const book=source==='books'
+  const stock=new T.Color(record.color||'#d8c49c')
+  const u=value=>({value}),progress=u(0)
+  const loader=new T.TextureLoader(),loaded=new Map()
+  let disposed=false
+  // +X, -X, +Y, -Y, +Z, -Z. For a landscape release the long,
+  // printed edge is the upper edge (the lower edge on a flat artbook).
+  const sides=wide?(book?['foot','lid','other','spine','front','back']:
+                         ['lid','foot','spine','other','front','back']):
+    shape.spineRight?['spine','other','lid','foot','front','back']:
+                     ['other','spine','lid','foot','front','back']
+  const materials=sides.map((face,i)=>{
+    const end=face==='lid'||face==='foot'
+    const leaf=book&&(end||face==='other')
+    const fold=!book&&end&&!box[face]
+    const key=face==='other'&&!box.other?'spine':fold&&face==='lid'?'spine':face
+    const path=leaf?null:box[key]
+    const span=wide&&(i===2||i===3)?[d,w]:i<2?[d,h]:i<4?[w,d]:[w,h]
+    const uniforms={ink:u(null),stock:u(stock),progress,span:u(new T.Vector2(...span)),framing:u(1),frontFit:u(1),
+      lamp:l.lamp,night:l.night,gal:l.gal,crt:l.crt,
+      hasInk:u(0),folded:u(+fold),leaf:u(+leaf),fore:u(+(i<2)),
+      head:u(+(face==='lid')),jewel:u(+(box.structure==='jewel')),
+      glossy:u(+(box.structure==='spot')),cover:u(+(book&&i>=4))}
+    const material=new T.ShaderMaterial({vertexShader,fragmentShader,uniforms,toneMapped:false})
+    material.name=face
+    if(path){
+      // The shelf keeps its own texture alive while held. Borrow it only
+      // until the independently owned face texture has decoded.
+      const preview=!entry.alternate&&room.shelfHD?.texture(source,id,key)
+      if(preview){uniforms.ink.value=preview;uniforms.hasInk.value=1}
+      if(!loaded.has(path)){
+        loaded.set(path,loader.loadAsync(printURL(path)).then(map=>{
+          if(disposed){map.dispose();return null}
+          map.colorSpace=T.SRGBColorSpace
+          map.anisotropy=Math.min(16,ctx.renderer.capabilities.getMaxAnisotropy())
+          return map
+        },()=>{if(!disposed)ctx.notify('无法读取印刷面 · '+record.name);return null}))
+      }
+      loaded.get(path).then(map=>{
+        if(disposed||!map)return
+        uniforms.ink.value=map
+        uniforms.hasInk.value=1
+        if(i===4&&map.image.width>1.11*shape.ratio*map.image.height)
+          uniforms.frontFit.value=map.image.width/(shape.ratio*map.image.height)
+        // A few limited editions supply a narrower back scan than the lid.
+        // Centre it on the jacket without stretching the printing.
+        if(i===5&&shape.ratio*map.image.height>1.16*map.image.width)
+          uniforms.framing.value=shape.ratio*map.image.height/map.image.width
+        ctx.wake()
+      })
+    }
+    return material
+  })
+  const geometry=jacketGeometry(T,shape)
+  // The two D.C.5 top scans originate from opposite sides of an unfolded
+  // sheet. Their writing should face the reader as the lid tips forward.
+  if(id==='v36687'&&box.lid){
+    const uv=geometry.attributes.uv,start=81*sides.indexOf('lid')
+    for(let i=start;i<start+81;i++)uv.setXY(i,entry.alternate?1-uv.getX(i):uv.getX(i),1-uv.getY(i))
+  }
+  const mesh=new T.Mesh(geometry,materials)
+  mesh.name='Case · '+entry.key
+  mesh.userData.faces=sides
+  entry.root.add(mesh)
+  return {mesh,ready:Promise.all([...loaded.values()]),update(t){
+    progress.value=t
+    // At rest use the archived slot width exactly. The straight extraction
+    // finishes before an alternate edition can widen to its true cover ratio.
+    const u=Math.min(1,Math.max(0,(t-.26)/.62))
+    mesh.scale.x=1+(shape.ratio*h/w-1)*u*u*(3-2*u)
+  },dispose(){
+    disposed=true
+    mesh.removeFromParent()
+    mesh.geometry.dispose()
+    materials.forEach(m=>m.dispose())
+    for(const pending of loaded.values())pending.then(map=>map?.dispose())
+  }}
+}
+

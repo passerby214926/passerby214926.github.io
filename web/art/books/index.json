@@ -1,0 +1,406 @@
+{
+ "books": [
+  {
+   "no": 1,
+   "v": "dc1",
+   "name": "初音岛 P.S.",
+   "orig": "D.C.P.S. ～ダ・カーポ～ プラスシチュエーション 公式ビジュアルガイド 花咲ク桜ト恋",
+   "studio": "CIRCUS",
+   "year": "",
+   "color": "#fef0ec",
+   "file": "art/books/dc1-front.webp",
+   "box": {
+    "front": "art/books/dc1-front.webp",
+    "spine": "art/books/dc1-spine.webp",
+    "back": "art/books/dc1-back.webp",
+    "ratio": 0.7142857142857143,
+    "thickness": 0.089,
+    "edition": "VISUAL GUIDE · ISBN 9784047071407",
+    "note": "同版实物封面 · 书脊与封底推定",
+    "coverSource": "https://moyashi-japan.com/cdn/shop/products/IMG_9057.jpg?v=1671853777",
+    "source": "https://www.kadokawa.co.jp/product/200308000211/",
+    "sideSource": "https://www.kadokawa.co.jp/product/200308000211/"
+   }
+  },
+  {
+   "no": 2,
+   "v": "dc2",
+   "name": "初音岛 II P.S.",
+   "orig": "D.C.II P.S. ～ダ・カーポII～ プラスシチュエーション 公式ビジュアルガイド",
+   "studio": "CIRCUS",
+   "year": "",
+   "color": "#f3f7ff",
+   "file": "art/books/dc2-front.webp",
+   "box": {
+    "front": "art/books/dc2-front.webp",
+    "spine": "art/books/dc2-spine.webp",
+    "back": "art/books/dc2-back.webp",
+    "ratio": 0.717,
+    "thickness": 0.089,
+    "edition": "VISUAL GUIDE · ISBN 9784047072428",
+    "note": "真实书封 · 书脊与封底推定",
+    "source": "https://www.kadokawa.co.jp/product/200802000748/",
+    "sideSource": "https://www.kadokawa.co.jp/product/200802000748/"
+   }
+  },
+  {
+   "no": 3,
+   "v": "dc3",
+   "name": "初音岛 III",
+   "orig": "D.C.III ～ダ・カーポIII～ 公式パーフェクトビジュアルブック",
+   "studio": "CIRCUS",
+   "year": "",
+   "color": "#e9eefb",
+   "file": "art/books/dc3-front.webp",
+   "box": {
+    "front": "art/books/dc3-front.webp",
+    "spine": "art/books/dc3-spine.webp",
+    "back": "art/books/dc3-back.webp",
+    "ratio": 0.703125,
+    "thickness": 0.089,
+    "edition": "PERFECT VISUAL BOOK · ISBN 9784048869485",
+    "note": "同版高清书封 · 书脊与封底推定",
+    "coverSource": "https://images-na.ssl-images-amazon.com/images/P/4048869485.09.MAIN._SCRM_.jpg",
+    "source": "https://www.kadokawa.co.jp/product/311732600000/",
+    "sideSource": "https://www.kadokawa.co.jp/product/311732600000/"
+   }
+  },
+  {
+   "no": 4,
+   "v": "dearest",
+   "name": "初音岛 II · Dearest Marriage",
+   "orig": "D.C.II Dearest Marriage ～ダ・カーポII～ ディアレストマリッジ 公式ビジュアルファンブック",
+   "studio": "CIRCUS",
+   "year": "",
+   "color": "#fff9ed",
+   "file": "art/books/dearest-front.webp",
+   "box": {
+    "front": "art/books/dearest-front.webp",
+    "spine": "art/books/dearest-spine.webp",
+    "back": "art/books/dearest-back.webp",
+    "ratio": 0.704,
+    "thickness": 0.089,
+    "edition": "DEAREST MARRIAGE · ISBN 9784048953290",
+    "note": "真实书封 · 书脊与封底推定",
+    "source": "https://www.kadokawa.co.jp/product/301510000173/",
+    "sideSource": "https://www.kadokawa.co.jp/product/301510000173/"
+   }
+  },
+  {
+   "no": 5,
+   "v": "lime",
+   "name": "聚光灯下的青柠恋曲",
+   "orig": "ライムライト・レモネードジャム プレミアムイラスト集",
+   "studio": "ゆずソフト",
+   "year": "",
+   "color": "#25292d",
+   "file": "art/books/lime-front.webp",
+   "box": {
+    "front": "art/books/lime-front.webp",
+    "spine": "art/books/lime-spine.webp",
+    "back": "art/books/lime-back.webp",
+    "ratio": 0.707,
+    "thickness": 0.059,
+    "edition": "PREMIUM ILLUSTRATIONS",
+    "note": "真实书封 · 书脊与封底推定",
+    "source": "https://paypayfleamarket.yahoo.co.jp/item/x1208432784",
+    "sideSource": "https://www.yuzu-soft.com/products/lllj/premiam.html"
+   }
+  },
+  {
+   "no": 6,
+   "v": "stella",
+   "name": "星光咖啡馆与死神之蝶",
+   "orig": "喫茶ステラと死神の蝶 オフィシャルビジュアルファンブック",
+   "studio": "ゆずソフト",
+   "year": "",
+   "color": "#f4ebd3",
+   "file": "art/books/stella-front.webp",
+   "box": {
+    "front": "art/books/stella-front.webp",
+    "back": "art/books/stella-back.webp",
+    "spine": "art/books/stella-spine.webp",
+    "ratio": 0.707,
+    "thickness": 0.106,
+    "edition": "OFFICIAL VISUAL FANBOOK · 304 页",
+    "note": "同册封面与封底 · 书脊推定",
+    "source": "https://paypayfleamarket.yahoo.co.jp/item/z669205676",
+    "sideSource": "https://paypayfleamarket.yahoo.co.jp/item/z669205676"
+   }
+  },
+  {
+   "no": 7,
+   "v": "witch",
+   "name": "魔女的夜宴",
+   "orig": "サノバウィッチ オフィシャルビジュアルファンブック",
+   "studio": "ゆずソフト",
+   "year": "",
+   "color": "#292434",
+   "file": "art/books/witch-front.webp",
+   "box": {
+    "front": "art/books/witch-front.webp",
+    "spine": "art/books/witch-spine.webp",
+    "back": "art/books/witch-back.webp",
+    "ratio": 0.707,
+    "thickness": 0.106,
+    "edition": "OFFICIAL VISUAL FANBOOK · 300 页",
+    "note": "真实书封 · 书脊与封底推定",
+    "source": "https://paypayfleamarket.yahoo.co.jp/item/z350437882",
+    "sideSource": "https://www.yuzu-soft.com/products_book.html"
+   }
+  },
+  {
+   "no": 8,
+   "v": "senren",
+   "name": "千恋＊万花",
+   "orig": "千恋＊万花 オフィシャルビジュアルファンブック",
+   "studio": "ゆずソフト",
+   "year": "",
+   "color": "#ffece2",
+   "file": "art/books/senren-front.webp",
+   "box": {
+    "front": "art/books/senren-front.webp",
+    "spine": "art/books/senren-spine.webp",
+    "back": "art/books/senren-back.webp",
+    "ratio": 0.707,
+    "thickness": 0.106,
+    "edition": "OFFICIAL VISUAL FANBOOK · 312 页",
+    "note": "真实书封 · 书脊与封底推定",
+    "source": "https://paypayfleamarket.yahoo.co.jp/item/z431933844",
+    "sideSource": "https://www.yuzu-soft.com/products_book.html"
+   }
+  },
+  {
+   "no": 9,
+   "v": "angel",
+   "name": "天使☆骚骚 RE-BOOT!",
+   "orig": "天使☆騒々 RE-BOOT! オフィシャルビジュアルファンブック",
+   "studio": "ゆずソフト",
+   "year": "",
+   "color": "#f2faff",
+   "file": "art/books/angel-front.webp",
+   "box": {
+    "front": "art/books/angel-front.webp",
+    "back": "art/books/angel-back.webp",
+    "spine": "art/books/angel-spine.webp",
+    "ratio": 0.707,
+    "thickness": 0.106,
+    "edition": "OFFICIAL VISUAL FANBOOK · 360 页",
+    "note": "正背实拍 · 书脊参考窄边配色重排",
+    "source": "https://paypayfleamarket.yahoo.co.jp/item/z559655078",
+    "sideSource": "https://paypayfleamarket.yahoo.co.jp/item/z642669960"
+   }
+  },
+  {
+   "no": 10,
+   "v": "riddle",
+   "name": "RIDDLE JOKER",
+   "orig": "RIDDLE JOKER オフィシャルビジュアルファンブック",
+   "studio": "ゆずソフト",
+   "year": "",
+   "color": "#55334f",
+   "file": "art/books/riddle-front.webp",
+   "box": {
+    "front": "art/books/riddle-front.webp",
+    "spine": "art/books/riddle-spine.webp",
+    "back": "art/books/riddle-back.webp",
+    "ratio": 0.707,
+    "thickness": 0.106,
+    "edition": "OFFICIAL VISUAL FANBOOK · 304 页",
+    "note": "真实书封 · 书脊与封底推定",
+    "source": "https://paypayfleamarket.yahoo.co.jp/item/z431933844",
+    "sideSource": "https://www.yuzu-soft.com/products_book.html"
+   }
+  },
+  {
+   "no": 11,
+   "v": "rewrite",
+   "name": "Rewrite",
+   "orig": "Rewrite パーフェクトビジュアルブック",
+   "studio": "Key",
+   "year": "",
+   "color": "#f7f2e0",
+   "file": "art/books/rewrite-front.webp",
+   "box": {
+    "front": "art/books/rewrite-front.webp",
+    "spine": "art/books/rewrite-spine.webp",
+    "back": "art/books/rewrite-back.webp",
+    "ratio": 0.7407407407407407,
+    "thickness": 0.089,
+    "edition": "PERFECT VISUAL BOOK · 224 页 · ISBN 9784048860482",
+    "note": "同版高清书封（无腰封） · 书脊与封底推定",
+    "coverSource": "https://m.media-amazon.com/images/P/4048860488.09.MAIN._SCRM_.jpg",
+    "source": "https://www.kadokawa.co.jp/product/201108000198/",
+    "sideSource": "https://www.kadokawa.co.jp/product/201108000198/"
+   }
+  },
+  {
+   "no": 12,
+   "v": "key",
+   "name": "Key 20 周年纪念书",
+   "orig": "Key20th MEMORIAL BOOK",
+   "studio": "Key",
+   "year": "",
+   "color": "#eeeeff",
+   "file": "art/books/key-front.webp",
+   "box": {
+    "front": "art/books/key-front.webp",
+    "spine": "art/books/key-spine.webp",
+    "back": "art/books/key-back.webp",
+    "ratio": 0.707,
+    "thickness": 0.089,
+    "edition": "MEMORIAL BOOK · 224 页 · ISBN 9784049130935",
+    "note": "出版社书封 · 书脊与封底推定，参考发行报道",
+    "source": "https://www.kadokawa.co.jp/product/321911000719/",
+    "sideSource": "https://akibablog.blog.jp/archives/51607078.html"
+   }
+  },
+  {
+   "no": 13,
+   "v": "white",
+   "name": "星辰恋曲的白色永恒 ＆ Finale",
+   "orig": "アストラエアの白き永遠＆Finale COMPLETE ARTWORKS",
+   "studio": "FAVORITE",
+   "year": "",
+   "color": "#344670",
+   "file": "art/books/white-front.webp",
+   "box": {
+    "front": "art/books/white-front.webp",
+    "spine": "art/books/white-spine.webp",
+    "back": "art/books/white-back.webp",
+    "ratio": 0.707,
+    "thickness": 0.106,
+    "edition": "COMPLETE ARTWORKS · 250 页",
+    "note": "真实书封 · 书脊与封底推定",
+    "source": "https://jp.mercari.com/item/m12127435482",
+    "sideSource": "https://jp.mercari.com/item/m12127435482"
+   }
+  },
+  {
+   "no": 14,
+   "v": "colors",
+   "name": "五彩斑斓的世界",
+   "orig": "いろとりどりのセカイ VISUAL BOOK “COLORFUL WORLD”",
+   "studio": "FAVORITE",
+   "year": "",
+   "color": "#493660",
+   "file": "art/books/colors-front.webp",
+   "box": {
+    "front": "art/books/colors-front.webp",
+    "spine": "art/books/colors-spine.webp",
+    "back": "art/books/colors-back.webp",
+    "ratio": 0.707,
+    "thickness": 0.059,
+    "edition": "COLORFUL WORLD · 32 页",
+    "note": "真实书封 · 书脊与封底推定",
+    "source": "https://jp.mercari.com/item/m66629364342",
+    "sideSource": "https://jp.mercari.com/item/m66629364342"
+   }
+  },
+  {
+   "no": 15,
+   "v": "mono",
+   "name": "樱花，萌放。",
+   "orig": "さくら、もゆ。-as the Night’s, Reincarnation- Visual Art Book “MONOCHROME”",
+   "studio": "FAVORITE",
+   "year": "",
+   "color": "#fff4e9",
+   "file": "art/books/mono-front.webp",
+   "box": {
+    "front": "art/books/mono-front.webp",
+    "spine": "art/books/mono-spine.webp",
+    "back": "art/books/mono-back.webp",
+    "ratio": 0.708,
+    "thickness": 0.059,
+    "edition": "MONOCHROME · 28 页",
+    "note": "真实书封 · 书脊与封底推定",
+    "source": "https://shop.lashinbang.com/products/detail/8578210",
+    "sideSource": "https://shop.lashinbang.com/products/detail/8578210"
+   }
+  },
+  {
+   "no": 16,
+   "v": "poem",
+   "name": "樱之诗",
+   "orig": "サクラノ詩 ―櫻の森の上を舞う― 公式ビジュアルアーカイヴ",
+   "studio": "枕",
+   "year": "",
+   "color": "#efd1dc",
+   "file": "art/books/poem-front.webp",
+   "box": {
+    "front": "art/books/poem-front.webp",
+    "back": "art/books/poem-back.webp",
+    "spine": "art/books/poem-spine.webp",
+    "ratio": 0.704,
+    "thickness": 0.089,
+    "edition": "VISUAL ARCHIVE · ISBN 9784575312515",
+    "note": "同册封面与封底 · 书脊推定",
+    "source": "https://www.cdjapan.co.jp/product/NEOBK-2088614",
+    "sideSource": "https://paypayfleamarket.yahoo.co.jp/item/z594917248"
+   }
+  },
+  {
+   "no": 17,
+   "v": "huke",
+   "name": "命运石之门",
+   "orig": "STEINS GATE ART WORKS imaginations of huke",
+   "studio": "5pb. / Nitroplus",
+   "year": "",
+   "color": "#47382e",
+   "file": "art/books/huke-front.webp",
+   "box": {
+    "front": "art/books/huke-front.webp",
+    "spine": "art/books/huke-spine.webp",
+    "back": "art/books/huke-back.webp",
+    "ratio": 0.709,
+    "thickness": 0.089,
+    "edition": "IMAGINATIONS OF HUKE · ISBN 9784041103821",
+    "note": "真实书封 · 书脊与封底推定",
+    "source": "https://www.kadokawa.co.jp/product/321211000168/",
+    "sideSource": "https://www.kadokawa.co.jp/product/321211000168/"
+   }
+  },
+  {
+   "no": 18,
+   "v": "night",
+   "name": "樱花，萌放。· 夜之国",
+   "orig": "ARTWORKS 10 さくら、もゆ。 “夜の国” 背景画集",
+   "studio": "わいっしゅ",
+   "year": "",
+   "color": "#33252d",
+   "file": "art/books/night-front.webp",
+   "box": {
+    "front": "art/books/night-front.webp",
+    "spine": "art/books/night-spine.webp",
+    "back": "art/books/night-back.webp",
+    "ratio": 1.414,
+    "thickness": 0.08342599999999999,
+    "edition": "ARTWORKS 10 · 58 页",
+    "note": "真实书封 · 书脊与封底推定",
+    "source": "https://jp.mercari.com/item/m36110310195",
+    "sideSource": "https://www.suruga-ya.jp/product/detail/ZHORO63038"
+   }
+  },
+  {
+   "no": 19,
+   "v": "amatsu",
+   "name": "天津罪",
+   "orig": "アマツツミ 公式ビジュアルファンブック",
+   "studio": "Purple software",
+   "year": "",
+   "color": "#fffcf6",
+   "file": "art/books/amatsu-front.webp",
+   "box": {
+    "front": "art/books/amatsu-front.webp",
+    "back": "art/books/amatsu-back.webp",
+    "spine": "art/books/amatsu-spine.webp",
+    "ratio": 0.707,
+    "thickness": 0.037,
+    "edition": "VISUAL FAN BOOK · 112 页",
+    "note": "封面、书脊和封底均据实拍",
+    "source": "https://paypayfleamarket.yahoo.co.jp/item/z600900550",
+    "sideSource": "https://paypayfleamarket.yahoo.co.jp/item/z600900550"
+   }
+  }
+ ]
+}

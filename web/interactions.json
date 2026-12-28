@@ -1,0 +1,239 @@
+{
+  "keyboard": {
+    "label": "机械键盘",
+    "action": "notify",
+    "message": "空格键的手感最熟悉。昨晚的故事，还停在海边那一页。"
+  },
+  "mouse": {
+    "label": "有线鼠标 · 下一句",
+    "action": "notify",
+    "message": "咔哒。对话框里又多了一行字。",
+    "dvdMessage": "光盘还在机内，点主屏就能暂停或继续。",
+    "choiceMessage": "故事走到了岔路口，在主屏上选一句回答吧。"
+  },
+  "nds": {
+    "label": "双屏掌机",
+    "action": "notify",
+    "message": "上屏是夏天的海，下屏还留着触控笔画的小船。"
+  },
+  "notebook": {
+    "label": "铅笔和便签",
+    "action": "notify",
+    "message": "八月二十三日。晴。记得在日落前赶上那班电车。"
+  },
+  "cdstack": {
+    "label": "原声碟收藏 · 十四张",
+    "action": "notify",
+    "message": "十四张游戏原声碟，左边叠了八张，右边竖着六张。随手抽一张，从封面沿盒脊翻到背面的曲目表，看看哪一首还会哼。"
+  },
+  "tea": {
+    "label": "冰麦茶",
+    "action": "notify",
+    "message": "玻璃杯上凝了一层水珠，杯垫旁边有一小圈水印。"
+  },
+  "pencup": {
+    "label": "木质笔筒 · 拨一拨彩铅",
+    "action": "notify",
+    "message": "画海用蓝色，画黄昏要再借一支橘色。"
+  },
+  "plant": {
+    "label": "窗边的常春藤",
+    "action": "notify",
+    "message": "朝着海风的那一枝，又长出两片新叶。"
+  },
+  "amp": {
+    "label": "银色功放 · VU 表",
+    "action": "toggle",
+    "message": ""
+  },
+  "speakers": {
+    "label": "左声道音箱 · 轻敲木箱",
+    "action": "notify",
+    "message": "木箱里的低音，像远处传来的汽笛声。"
+  },
+  "speakerRight": {
+    "label": "右声道音箱 · 轻敲木箱",
+    "action": "notify",
+    "message": "把耳朵凑近一些，能听见录音里藏着的风声。"
+  },
+  "vinylcrate": {
+    "label": "黑胶翻阅箱",
+    "action": "notify",
+    "message": "十一张唱片各有自己的位置。抽一张出来，听听这个夏天。"
+  },
+  "calendar": {
+    "label": "挂历 · 向上翻一页",
+    "action": "notify",
+    "message": "每翻过一张，就换一幅风景。八月二十三日的红圈里藏着一场花火。"
+  },
+  "goldrecord": {
+    "label": "金唱片纪念框",
+    "action": "notify",
+    "message": "SIDE A　·　SUMMER 2002"
+  },
+  "postersTop": {
+    "label": "B2 海报筒与年份盒",
+    "action": "notify",
+    "message": "两筒海报，三只收藏盒。盒子上的年份，是把它们带回家的夏天。"
+  },
+  "door": {
+    "label": "木格推拉门",
+    "action": "notify",
+    "message": "门外的走廊比房间里凉快一点。"
+  },
+  "washi": {
+    "label": "和纸落地灯",
+    "action": "notify",
+    "message": "一节节竹骨，把暖光分成了细细的横纹。"
+  },
+  "ac": {
+    "label": "壁挂空调",
+    "action": "notify",
+    "message": "风向调高一点，别让冷风直吹床铺。"
+  },
+  "fan": {
+    "label": "电风扇 · 开关",
+    "action": "toggle",
+    "message": ""
+  },
+  "clock": {
+    "label": "电子钟 · 同步本地时间",
+    "action": "notify",
+    "message": "闹钟定在明早七点。今晚还有时间看完最后一章。"
+  },
+  "clockScreen": {
+    "label": "电子钟 · 同步本地时间",
+    "action": "notify",
+    "message": "看一眼时间，才发现又读了这么久。"
+  },
+  "bed": {
+    "label": "榻榻米床铺",
+    "action": "notify",
+    "message": "晒过太阳的被子，还留着一点暖意。"
+  },
+  "stand01": {
+    "label": "立牌 · 知花 涼香",
+    "action": "notify",
+    "message": "慕情之心今随君作伴　／　SUZUKA"
+  },
+  "stand02": {
+    "label": "立牌 · 美鳩 夏乃",
+    "action": "notify",
+    "message": "花之天使的夏日恋歌　／　KANO"
+  },
+  "stand03": {
+    "label": "立牌 · 二見原莉々子",
+    "action": "notify",
+    "message": "聚光灯下的青柠恋曲　／　RIRIKO"
+  },
+  "stand04": {
+    "label": "立牌 · クロ",
+    "action": "notify",
+    "message": "樱花，萌放。　／　KURO"
+  },
+  "stand05": {
+    "label": "立牌 · 星野 なぎさ",
+    "action": "notify",
+    "message": "慕情之心今随君作伴　／　NAGISA"
+  },
+  "stand06": {
+    "label": "立牌 · 小松 莉奈",
+    "action": "notify",
+    "message": "慕情之心今随君作伴　／　RINA"
+  },
+  "stand07": {
+    "label": "立牌 · 朱鷺坂 七緒",
+    "action": "notify",
+    "message": "花之天使的夏日恋歌　／　NANAO"
+  },
+  "stand08": {
+    "label": "立牌 · 陽見恵凪",
+    "action": "notify",
+    "message": "聚光灯下的青柠恋曲　／　ENA"
+  },
+  "badge01": {
+    "label": "徽章 · CHIWA",
+    "action": "notify",
+    "message": "收藏编号 01　·　CHIWA　／　亮膜圆形徽章"
+  },
+  "badge02": {
+    "label": "徽章 · KURO",
+    "action": "notify",
+    "message": "收藏编号 02　·　KURO　／　亮膜圆形徽章"
+  },
+  "badge03": {
+    "label": "徽章 · NANA",
+    "action": "notify",
+    "message": "收藏编号 03　·　NANA　／　亮膜圆形徽章"
+  },
+  "badge04": {
+    "label": "徽章 · HARU",
+    "action": "notify",
+    "message": "收藏编号 04　·　HARU　／　亮膜圆形徽章"
+  },
+  "badge05": {
+    "label": "徽章 · HIORI",
+    "action": "notify",
+    "message": "收藏编号 05　·　HIORI　／　亮膜圆形徽章"
+  },
+  "badge06": {
+    "label": "徽章 · AZUSA",
+    "action": "notify",
+    "message": "收藏编号 06　·　AZUSA　／　亮膜圆形徽章"
+  },
+  "badge07": {
+    "label": "徽章 · 知花涼香　取出",
+    "action": "notify",
+    "message": "收藏编号 07　·　知花涼香　／　慕情之心今随君作伴"
+  },
+  "badge08": {
+    "label": "徽章 · 美鳩夏乃　取出",
+    "action": "notify",
+    "message": "收藏编号 08　·　美鳩夏乃　／　花之天使的夏日恋歌"
+  },
+  "badge09": {
+    "label": "徽章 · 二見原莉々子　取出",
+    "action": "notify",
+    "message": "收藏编号 09　·　二見原莉々子　／　聚光灯下的青柠恋曲"
+  },
+  "badge10": {
+    "label": "徽章 · 御桜稟　取出",
+    "action": "notify",
+    "message": "收藏编号 10　·　御桜稟　／　樱之诗"
+  },
+  "badge11": {
+    "label": "徽章 · 雪々　取出",
+    "action": "notify",
+    "message": "收藏编号 11　·　雪々　／　星辰恋曲的白色永恒"
+  },
+  "badge12": {
+    "label": "徽章 · 和泉妃愛　取出",
+    "action": "notify",
+    "message": "收藏编号 12　·　和泉妃愛　／　常轨脱离Creative"
+  },
+  "badge13": {
+    "label": "徽章 · 羽々音小鳥　取出",
+    "action": "notify",
+    "message": "收藏编号 13　·　羽々音小鳥　／　在这苍穹展翅"
+  },
+  "badge14": {
+    "label": "徽章 · 沢城凛奈　取出",
+    "action": "notify",
+    "message": "收藏编号 14　·　沢城凛奈　／　青空下的约定"
+  },
+  "charm01": {
+    "label": "挂件 · 隠杏珠",
+    "action": "notify",
+    "message": "小小的金属珠链，串着一枚透明挂件。"
+  },
+  "charm02": {
+    "label": "挂件 · 二見原莉々子",
+    "action": "notify",
+    "message": "小小的金属珠链，串着一枚透明挂件。"
+  },
+  "charm03": {
+    "label": "挂件 · 陽見恵凪",
+    "action": "notify",
+    "message": "小小的金属珠链，串着一枚透明挂件。"
+  }
+}

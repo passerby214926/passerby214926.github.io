@@ -1,0 +1,89 @@
+{
+  "drive": "models/parts/dvd_drive.glb",
+  "box": "models/parts/desk_game_bojou.glb",
+  "sources": "art/discs/sources.json",
+  "discs": [
+    {
+      "id": "bojou",
+      "title": "慕情之心今随君作伴",
+      "original": "キミのとなりで恋してる！",
+      "developer": "ALcot ハニカム",
+      "vndb": "v15870",
+      "filmEdition": "キミのとなりで恋してる！ ～The Respective Happiness～",
+      "filmVndb": "v17651",
+      "cover": "art/cases/v15870-front.webp",
+      "spine": "art/cases/v15870-spine.webp",
+      "back": "art/fullback/cases/v15870-back.webp",
+      "label": "art/cases/v15870-front.webp",
+      "labelHeight": 0.158,
+      "video": "media/discs/bojou.mp4",
+      "pose": {
+        "x": 0.7,
+        "y": 0.78155,
+        "z": -0.997,
+        "yaw": -2.9
+      }
+    },
+    {
+      "id": "puppies",
+      "title": "LOVESICK PUPPIES",
+      "original": "LOVESICK PUPPIES -僕らは恋するために生まれてきた-",
+      "zh": "LOVESICK PUPPIES -我们为了恋爱而诞生-",
+      "developer": "COSMIC CUTE",
+      "vndb": "v11194",
+      "cover": "art/cases/v11194-front.webp",
+      "back": "art/fullback/cases/v11194-back.webp",
+      "spine": "art/discs/puppies-spine.webp",
+      "label": "art/discs/puppies-label.webp",
+      "video": "media/discs/puppies.mp4",
+      "pose": {
+        "x": 0.703,
+        "y": 0.76580,
+        "z": -0.999,
+        "yaw": 2.8
+      },
+      "zhOfficial": false
+    },
+    {
+      "id": "sky",
+      "title": "まじかりっく⇔スカイハイ",
+      "original": "まじかりっく⇔スカイハイ ～空飛ぶホウキに想いをのせて～",
+      "developer": "Whirlpool",
+      "vndb": "v12983",
+      "cover": "art/discs/sky-front.webp",
+      "back": "art/discs/sky-back.webp",
+      "spine": "art/discs/sky-spine.webp",
+      "label": "art/discs/sky-label.webp",
+      "video": "media/discs/sky.mp4",
+      "pose": {
+        "x": 0.702,
+        "y": 0.75005,
+        "z": -1,
+        "yaw": -2.65
+      },
+      "zh": "Magicalic ⇔ Sky High ～魔法飞帚载梦行空～",
+      "zhReference": "https://vndb.org/r137842",
+      "zhOfficial": false
+    },
+    {
+      "id": "contrail",
+      "title": "航迹云的彼方",
+      "original": "ひこうき雲の向こう側",
+      "zhHant": "飛機雲的彼端",
+      "developer": "FLAT",
+      "vndb": "v13711",
+      "cover": "art/discs/contrail-front.webp",
+      "back": "art/discs/contrail-back.webp",
+      "spine": "art/discs/contrail-spine.webp",
+      "label": "art/discs/contrail-label.webp",
+      "video": "media/discs/contrail.mp4",
+      "pose": {
+        "x": 0.706,
+        "y": 0.7343,
+        "z": -0.995,
+        "yaw": 3.25
+      },
+      "zhHantOfficial": true
+    }
+  ]
+}

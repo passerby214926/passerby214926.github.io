@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#261c21">
+<title>夏影 NATSUKAGE · 八月的海边阁楼</title>
+<meta name="description" content="推开木格窗，听风铃响。在这间能 360° 环视的日式阁楼里，翻翻 Galgame 设定集，给黑胶唱机换张唱片，等八月二十三日的海上花火。">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="夏影 NATSUKAGE">
+<meta property="og:title" content="夏影 NATSUKAGE · 八月的海边阁楼">
+<meta property="og:description" content="推开木格窗，听风铃响。在这间能 360° 环视的日式阁楼里，翻翻 Galgame 设定集，给黑胶唱机换张唱片，等八月二十三日的海上花火。">
+<meta property="og:url" content="./">
+<meta property="og:image" content="./og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="夏影的海边阁楼，夕阳透过木格窗照在书桌和复古显示器上">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="夏影 NATSUKAGE · 八月的海边阁楼">
+<meta name="twitter:description" content="推开木格窗，听风铃响。在这间能 360° 环视的日式阁楼里，翻翻 Galgame 设定集，给黑胶唱机换张唱片，等八月二十三日的海上花火。">
+<meta name="twitter:image" content="./og.jpg">
+<meta name="twitter:image:alt" content="夏影的海边阁楼，夕阳透过木格窗照在书桌和复古显示器上">
+<link rel="stylesheet" href="./room.css?v=8.7b1">
+<link rel="stylesheet" href="./gallery/gallery.css">
+<link rel="stylesheet" href="./addons/roam.css?v=8.7b18">
+<link rel="stylesheet" href="./addons/keepsakes.css?v=8.7b18">
+<link rel="stylesheet" href="./addons/inspect.css?v=8.7b1">
+<link rel="stylesheet" href="./addons/orgel.css?v=8.7b19">
+<link rel="stylesheet" href="./addons/cinema.css?v=8.7b16">
+</head>
+<body>
+<div id="filmWake" aria-hidden="true"></div>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8q3 4 0 8m3-11q5 7 0 14"/></symbol>
+<symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 9l6 6m-6 0l6-6"/></symbol>
+<symbol id="i-rain" viewBox="0 0 24 24"><path d="M6 14a4 4 0 1 1 0-8c2-6 11-5 11 1 6-1 6 7 1 7H6zm2 3-1 3m6-3-1 4m6-4-1 3"/></symbol>
+<symbol id="i-wind" viewBox="0 0 24 24"><path d="M2 8h10a3 3 0 1 0-3-3m-6 7h16a2.5 2.5 0 1 0-2.5-2.5M5 16h9a2.5 2.5 0 1 1-2.5 2.5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11zM17 3v5m-2.5-2.5h5"/></symbol>
+<symbol id="i-lamp" viewBox="0 0 24 24"><path d="m8 4-4 9h16l-4-9zM12 14v6m-5 0h10m0-7v3"/></symbol>
+<symbol id="i-washi" viewBox="0 0 24 24"><path d="M7 4h10l2 14H5L7 4Z M6 12h12 M7 8h10 M8 18v3m8-3v3M12 2v2"/></symbol>
+<symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 18v2m-5 0h10"/></symbol>
+<symbol id="i-center" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol>
+</svg>
+<div id="room">
+<canvas id="view" tabindex="-1" aria-label="阁楼全景。拖动环视，滚轮缩放，左右键切换频道，斜杠键检索收藏。检视时双击摆正，Esc 放回"></canvas><div id="shade"></div>
+<header class="roomHeader">
+<button id="wallExit" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>回到桌前</span><kbd>Esc</kbd></button>
+<a id="logo" href="#home"><h1></h1><span><b id="latin"></b><small><span id="date"></span>　<time id="clock">18:26</time></small></span></a>
+</header>
+<button id="detailBack" type="button" class="glass" hidden>返回原视角</button>
+<button id="browseBooks" type="button" class="glass" hidden>翻阅设定集 · 19 册 ↗</button>
+<aside id="printHud" class="glass" aria-live="polite" hidden>
+  <div class="printTitle"><h2 id="printName"></h2><small id="printSub"></small></div>
+  <div class="printActions">
+    <button id="printZoom">高清原图</button>
+    <button id="printCopy">复制链接</button>
+    <button id="printBack">返回画板</button>
+    <button id="printHome">回到桌前</button>
+  </div>
+</aside>
+<div id="tip" hidden></div>
+<footer class="roomFooter">
+<div id="quick" class="glass">
+<button id="night"><svg><use href="#i-moon"/></svg><span>月夜</span></button>
+<button id="lamp" aria-pressed="true"><svg><use href="#i-lamp"/></svg>桌灯</button>
+<button id="warmWall" aria-pressed="true"><svg><use href="#i-washi"/></svg>和纸灯与画墙</button>
+<button id="crt" aria-pressed="true"><svg><use href="#i-screen"/></svg>荧幕</button>
+<button id="reset"><svg><use href="#i-center"/></svg>归位</button>
+</div>
+<div id="channels">
+<button id="leaveBoard">退出画板</button>
+<button id="channel" class="glass" aria-expanded="false" aria-controls="tuner"><small></small><strong></strong><i></i></button>
+<nav id="tuner" class="glass" hidden aria-label="选择频道"></nav>
+<button class="step" id="previous" aria-label="上一个频道" title="上一个频道 (←)"><svg><use href="#i-arrow"/></svg></button>
+<a id="go" href="#home">下一句</a>
+<button class="step" id="following" aria-label="下一个频道" title="下一个频道 (→)"><svg><use href="#i-arrow"/></svg></button>
+</div>
+</footer>
+<dialog id="directory" aria-labelledby="pagesTitle">
+<div class="row"><h2 id="pagesTitle">全部网页</h2><button class="close" aria-label="关闭">×</button></div>
+<section id="cinemaControls" aria-label="观景">
+<button id="takePhoto">拍一张拍立得<kbd>P</kbd></button>
+<button id="passTime" aria-pressed="false">逢魔时刻<kbd>T</kbd></button>
+<button id="zenMode" aria-pressed="false" title="按 H 或 Esc 恢复，触屏双点右上角">纯净观景<kbd>H</kbd></button>
+</section>
+<div id="links"></div><small id="signature"></small>
+</dialog>
+</div>
+<section id="galleryLayer" class="album" aria-label="夏日图库" inert></section>
+<div class="tools glass">
+<button class="icon" id="play" aria-label="播放" title="播放"><svg><use href="#i-play"/></svg></button>
+<button id="sound" aria-expanded="false" aria-controls="mixer" title="点唱机与本地音乐"><span></span><i></i></button>
+<button class="icon" id="mute" aria-label="静音" title="静音" aria-pressed="false"><svg><use href="#i-speaker"/></svg></button>
+<input id="volume" type="range" min="0" max="100" value="52" aria-label="音量">
+<button class="icon ambience" id="rain" title="夏雨声" aria-label="夏雨声" aria-pressed="false"><svg><use href="#i-rain"/></svg></button>
+<button class="icon ambience" id="wind" title="夏夜微风" aria-label="夏夜微风" aria-pressed="false"><svg><use href="#i-wind"/></svg></button>
+<button id="pages" aria-label="全部网页"><svg><use href="#i-list"/></svg><span>全部网页</span></button>
+</div>
+<aside id="mixer" class="glass" hidden>
+<div class="row"><h2>CRT 点唱机</h2><button id="mixClose" class="close" aria-label="收起点唱机">×</button></div>
+<section id="recordQueue" hidden aria-label="当前唱片的曲目">
+<header><img alt="" width="44" height="44"><div><strong></strong><small class="rq-info"></small></div>
+<button type="button" class="rq-prev" aria-label="上一首" title="上一首"><svg><use href="#i-arrow"/></svg></button>
+<button type="button" class="rq-next" aria-label="下一首" title="下一首"><svg><use href="#i-arrow"/></svg></button></header>
+<div class="rq-tracks"></div><button class="rq-attach" type="button" hidden>关联本地 MP3</button><input type="file" accept="audio/mpeg,.mp3" hidden multiple>
+</section>
+<div id="playlist"></div>
+<button id="local">＋　选择本地音乐</button><input id="file" type="file" accept="audio/*" hidden>
+<div class="mobileMix"><label>音量 <input type="range" id="volumeMobile" min="0" max="100" value="52"></label></div>
+<div class="row amb"><button data-layer="rain">夏雨声</button><button data-layer="wind">夏夜微风</button></div>
+</aside>
+<div id="status" role="status" hidden></div>
+<div id="loading"><h2></h2><progress value="0" max="42"></progress><p id="load">八月的房间</p></div>
+<script type="module" src="./main.js?v=8.7b21.lp3"></script></body></html>

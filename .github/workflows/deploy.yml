@@ -1,0 +1,49 @@
+name: Publish Natsukage
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Resolve sharing URLs for the published site
+        env:
+          PAGES_BASE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from html import escape
+          from pathlib import Path
+          from urllib.parse import urljoin
+
+          base = os.environ['PAGES_BASE'].rstrip('/') + '/'
+          for page in ('index.html', 'gallery/index.html'):
+              path = Path('web', page)
+              source = path.read_text(encoding='utf-8')
+              url = urljoin(base, page).removesuffix('index.html')
+              image = urljoin(base, 'og.jpg')
+              source = source.replace('content="./"', f'content="{escape(url)}"')
+              for relative in ('./og.jpg', '../og.jpg'):
+                  source = source.replace(f'content="{relative}"', f'content="{escape(image)}"')
+              path.write_text(source, encoding='utf-8')
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./web
+      - name: Publish static website
+        id: deploy
+        uses: actions/deploy-pages@v4

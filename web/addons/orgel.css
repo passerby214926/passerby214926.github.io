@@ -1,0 +1,16 @@
+#orgelName{
+  position:fixed;z-index:3;left:var(--hud-inset);top:calc(var(--hud-top) + 47px);
+  color:#fff1d6;letter-spacing:.055em;font:italic 13px/1.55 Georgia,"Yu Mincho",serif;
+  text-shadow:0 1px 4px #2a1108,0 2px 12px #2a1108bd;
+  transition:opacity .35s;pointer-events:none
+}
+#orgelName:not([hidden]){display:flex;align-items:center;animation:orgelName .48s both}
+#orgelName button{width:36px;height:36px;pointer-events:auto;background:transparent;cursor:pointer;
+  text-shadow:inherit;border:0;color:inherit;font:25px/1 Georgia,serif}
+#orgelName button:hover{color:#ffe09f;transform:translateX(2px)}
+body:is([data-zen],[data-inspecting],[data-case-catalog],.in-album) #orgelName,
+#room:is([data-keepsake],[data-study]) #orgelName,
+body[data-puzzle] #orgelName{visibility:hidden}
+@keyframes orgelName{from{opacity:0;transform:translateY(-3px)}to{opacity:.91;transform:none}}
+@media(prefers-reduced-motion:reduce){#orgelName:not([hidden]){animation:none}}
+@media(max-width:560px){#orgelName{font-size:12px;top:calc(var(--hud-top) + 43px)}}

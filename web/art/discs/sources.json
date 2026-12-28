@@ -1,0 +1,263 @@
+{
+  "discs": [
+    {
+      "id": "bojou",
+      "v": "v15870",
+      "title": "キミのとなりで恋してる！",
+      "publisher": "ALcot ハニカム",
+      "edition": "キミのとなりで恋してる！",
+      "product": "https://vndb.org/r35962",
+      "cover": {
+        "file": "art/cases/v15870-front.webp",
+        "url": "https://t.vndb.org/cv/73/93773.jpg",
+        "note": "沿用项目收藏库中的高清原版封面。",
+        "size": [
+          816,
+          1200
+        ],
+        "sha256": "bd2bd6b4e0e4b8ac77e2ca54cd090faac450620882e24d77886a14fa8d25fa75"
+      },
+      "spine": {
+        "file": "art/cases/v15870-spine.webp",
+        "url": "https://www.h-comb.biz/new_title/13/index.html",
+        "note": "沿用收藏库按原作标志重排的侧脊，未核实实物印刷版式。",
+        "size": [
+          192,
+          1280
+        ],
+        "sha256": "9aacbadb59c38b93aa88cb1e08aa1db25589b4ab1bd2aa2712a32e33565062b4"
+      },
+      "back": {
+        "file": "art/fullback/cases/v15870-back.webp",
+        "url": "https://vndb.org/r35962",
+        "note": "沿用项目收藏库中的高清重制封底。链接用于核对版本信息，无实物扫描。",
+        "catalog": "art/collection.json",
+        "size": [
+          1478,
+          2176
+        ],
+        "sha256": "ac9955a22c7ddee30c36f46ffeb72a41798ee53a22be0ef9651193970853c53e"
+      },
+      "label": {
+        "file": "art/cases/v15870-front.webp",
+        "url": "https://t.vndb.org/cv/73/93773.jpg",
+        "note": "沿用原有正封图作为光盘标签，按原模型的纵横比裁切。",
+        "size": [
+          816,
+          1200
+        ],
+        "sha256": "bd2bd6b4e0e4b8ac77e2ca54cd090faac450620882e24d77886a14fa8d25fa75"
+      }
+    },
+    {
+      "id": "puppies",
+      "v": "v11194",
+      "title": "LOVESICK PUPPIES -僕らは恋するために生まれてきた-",
+      "publisher": "COSMIC CUTE",
+      "edition": "LOVESICK PUPPIES -僕らは恋するために生まれてきた- 初回限定版",
+      "product": "https://vndb.org/r22899",
+      "cover": {
+        "file": "art/cases/v11194-front.webp",
+        "url": "https://t.vndb.org/cv/17/116717.jpg",
+        "note": "沿用项目收藏库中的高清原版封面。",
+        "size": [
+          822,
+          1120
+        ],
+        "sha256": "7fb4b77cbd69533a42354d7d302984935a6a93847bcddaeaa13b88d50b472e10"
+      },
+      "spine": {
+        "file": "art/discs/puppies-spine.webp",
+        "url": "https://t.vndb.org/cv/17/116717.jpg",
+        "note": "从项目高清正封裁出原作标题图形和两位角色，结合原版编号重新排成竖脊。未查到可确认的实物侧面照片。",
+        "catalog": "art/cases/v11194-front.webp",
+        "size": [
+          196,
+          1920
+        ],
+        "sha256": "9ca7533118e16b71bd742210b440192e70b1addaf33f5e9761b5d8d1355ebeb4"
+      },
+      "back": {
+        "file": "art/fullback/cases/v11194-back.webp",
+        "url": "https://vndb.org/r22899",
+        "note": "沿用项目收藏库中的高清重制封底。链接用于核对版本信息，无实物扫描。",
+        "catalog": "art/collection.json",
+        "size": [
+          1597,
+          2176
+        ],
+        "sha256": "437d3cad305eeec1e758342819710d85594a8dcd13303be640d7be6e5f31ed66"
+      },
+      "label": {
+        "file": "art/discs/puppies-label.webp",
+        "url": "https://www.ebay.com/itm/297638054934",
+        "note": "初回限定版开箱实物照第二张。取印有 GAME DVD 和 CC-0001 的游戏盘，校正斜拍、色偏与旋转方向，用中性圆环遮去盒内塑料卡扣。",
+        "image": "https://i.ebayimg.com/images/g/D-sAAeSw2h5o1hXj/s-l1600.webp",
+        "check": "https://i.ebayimg.com/images/g/GusAAeSwI29o1hXi/s-l1600.webp",
+        "size": [
+          1200,
+          1200
+        ],
+        "sha256": "80a377cc827c16a1b036793b954a04ddbfc1c83b5d7c307f005e9fd216af6600"
+      },
+      "store": "https://www.prop.gr.jp/id88706_2.html",
+      "catalog": "CC-0001",
+      "superResolution": {
+        "engine": "Real-CUGAN Pro / ncnn-vulkan",
+        "label": "3× / 0"
+      }
+    },
+    {
+      "id": "sky",
+      "v": "v12983",
+      "title": "まじかりっく⇔スカイハイ ～空飛ぶホウキに想いをのせて～",
+      "edition": "Whirlpool / Windows DVD-ROM · 2013-12-20",
+      "product": "https://whirlpool.co.jp/magisk/outline/",
+      "jan": "4582387360091",
+      "janSource": "https://www.suruga-ya.jp/kaitori/kaitori_detail/145038558",
+      "cover": {
+        "file": "art/discs/sky-front.webp",
+        "url": "https://t.vndb.org/cv/92/101792.jpg",
+        "release": "https://vndb.org/r27854",
+        "kind": "pkgfront",
+        "note": "日本版实体商品正面。VNDB 记录为 pkgfront，Whirlpool 10th Project 底边与右上角厂标均保留。未采用下载版图。",
+        "sourceSize": [
+          361,
+          500
+        ],
+        "originalSha256": "8351371a0e7513726de58bf7ae4e6fa7ec1e2f4187445f5ea6ea6367b8adacf9",
+        "sha256": "c59dfa7e07335596d49528d94da31e6c7b4306d728230960459d7391e91a974c",
+        "size": [
+          1083,
+          1500
+        ]
+      },
+      "spine": {
+        "file": "art/discs/sky-spine.webp",
+        "url": "https://whirlpool.co.jp/magisk/second_images/logo.png",
+        "art": [
+          "https://whirlpool.co.jp/magisk/character/images/charaimage.png"
+        ],
+        "note": "官网标志与川澄ゆりか立绘，按日版 DVD 纸盒竖排重制。未找到可确认版次的官方侧封照片。",
+        "size": [
+          170,
+          1920
+        ],
+        "sha256": "abbe9280b31636b227a45e67d0a144b17c03e86d15fcce47ca7c91ea7a180323"
+      },
+      "back": {
+        "file": "art/discs/sky-back.webp",
+        "url": "https://whirlpool.co.jp/magisk/graphic/images/graphic_main_s01.jpg",
+        "art": [
+          "https://whirlpool.co.jp/magisk/story/images/photo_world01.jpg",
+          "https://whirlpool.co.jp/magisk/story/images/photo_world02.jpg",
+          "https://whirlpool.co.jp/magisk/bnr_assist/images/image_assist.jpg"
+        ],
+        "note": "官网一般向宣传图、世界观与应援图配合公开规格及 JAN 重排。非实物背封扫描。",
+        "size": [
+          1430,
+          1880
+        ],
+        "sha256": "908e5a6d6a70e493260840b5785c19dbdcb79459a6e3e77a09453951a4d6d2d0"
+      },
+      "label": {
+        "file": "art/discs/sky-label.webp",
+        "url": "https://whirlpool.co.jp/magisk/character/images/charaimage.png",
+        "art": [
+          "https://whirlpool.co.jp/magisk/second_images/logo.png"
+        ],
+        "note": "官网角色原画与原作标志组成自制 DVD 印面。非实物扫描。",
+        "size": [
+          1536,
+          1536
+        ],
+        "sha256": "6b02e60900f5dbd916921616cc4692eddf181c727086ad153b3954c61cfcfc89"
+      },
+      "superResolution": {
+        "engine": "Real-CUGAN Pro / ncnn-vulkan",
+        "front": "3× / -1",
+        "stand": "2× / 0",
+        "logo": "3× + 2× / 0",
+        "hero": "3× / -1",
+        "school": "3× + 2× / -1",
+        "island": "3× + 2× / -1",
+        "heads": "3× / -1"
+      }
+    },
+    {
+      "id": "contrail",
+      "v": "v13711",
+      "title": "ひこうき雲の向こう側",
+      "publisher": "FLAT",
+      "edition": "Windows DVD-ROM · 2014-03-28",
+      "product": "https://www.prop.gr.jp/id96303_2.html",
+      "jan": "4560335260808",
+      "janSource": "https://www.hgame1.com/item/4560335260808.html",
+      "cover": {
+        "file": "art/discs/contrail-front.webp",
+        "url": "https://paypayfleamarket.yahoo.co.jp/item/z458940302",
+        "note": "日本版 PC 实物照第一张，按盒角做四点透视矫正。保留四角商标和原始反光。",
+        "image": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0107/users/d6cbaa1ed6ed8bbb3183a640db9c3f1cc31cc110/i-img1200x1199-17515391525224ha0l4.jpg",
+        "check": "https://t.vndb.org/cv/75/102675.jpg",
+        "size": [
+          1304,
+          1800
+        ],
+        "sha256": "8c8303fd33111a722cc59b7ef8989d9c94575518fa1fec562386c8f9caf7d476"
+      },
+      "spine": {
+        "file": "art/discs/contrail-spine.webp",
+        "url": "https://cloud.moeapp.net/special/hikouki.html",
+        "note": "官网角色图和原作日文标题按实体竖脊重排，未查到可靠的整条实物侧面照片。",
+        "art": [
+          "https://cloud.moeapp.net/special/img/hikouki/chara01.png",
+          "https://cloud.moeapp.net/special/img/hikouki/chara02.png"
+        ],
+        "size": [
+          196,
+          1920
+        ],
+        "sha256": "132c10c825eaf9a2e1ba100c23fd483e6ba66bce9e758bc7ee17c4010e21db47"
+      },
+      "back": {
+        "file": "art/discs/contrail-back.webp",
+        "url": "https://www.prop.gr.jp/id96303_2.html",
+        "note": "参照 PROP 通贩实物封底的角色次序与信息区重排。使用官方四位角色原画和项目图库中的四幅日常场景，保留发行日期对应的系统、介质及商品编号。印刷文字与图块均为重制，非完整实物扫描。",
+        "layoutReference": "https://www.prop.gr.jp/image/pcimage_2/96303_2.jpg",
+        "characterPage": "https://cloud.moeapp.net/special/hikouki.html",
+        "art": [
+          "https://cloud.moeapp.net/special/img/hikouki/chara01.png",
+          "https://cloud.moeapp.net/special/img/hikouki/chara02.png",
+          "https://cloud.moeapp.net/special/img/hikouki/chara03.png",
+          "https://cloud.moeapp.net/special/img/hikouki/chara04.png",
+          "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/732970/ss_7035305839e6f9ba2d90e6f24245162c9fc16d7b.1920x1080.jpg?t=1572615461",
+          "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/732970/ss_9e108bb72c0ac29031e6dee213fd3949850f9221.1920x1080.jpg?t=1572615461",
+          "https://moeapp.net/special/img/hikouki/sample04.jpg",
+          "https://moeapp.net/special/img/hikouki/sample09.jpg"
+        ],
+        "size": [
+          1304,
+          1800
+        ],
+        "sha256": "f3b93adfef668718d41e9f7ce79bb948f6da1e8afc0a8cbfba90a60d462a396f"
+      },
+      "label": {
+        "file": "art/discs/contrail-label.webp",
+        "url": "https://paypayfleamarket.yahoo.co.jp/item/z458940302",
+        "note": "日本版 PC 实物照第二张的 GAME DISC。校正盘面斜角、透视与文字方向，用中性圆环遮去收纳盒卡扣。",
+        "image": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0107/users/d6cbaa1ed6ed8bbb3183a640db9c3f1cc31cc110/i-img1200x900-1751539152522xkt7ov.jpg",
+        "size": [
+          1104,
+          1104
+        ],
+        "sha256": "ca6b5634355066a58dd1b417d1e91ae53343b4164cec5060c3133dd1086d9a93"
+      },
+      "superResolution": {
+        "engine": "Real-CUGAN Pro / ncnn-vulkan",
+        "cover": "3× / 0 · WebP 1800 px",
+        "label": "3× / 0",
+        "characters": "2× / 0"
+      }
+    }
+  ]
+}

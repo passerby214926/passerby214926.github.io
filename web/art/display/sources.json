@@ -1,0 +1,650 @@
+{
+ "stands": [
+  {
+   "name": "SUZUKA",
+   "character": "知花 涼香",
+   "v": "v15870",
+   "game": "慕情之心今随君作伴",
+   "source": "https://moeapp.net/special/img/tonakoi/chara03.png",
+   "file": "art/display/kimi-chara03.png",
+   "sha256": "1e377cfc3d0b978ec0f0e3b60a115570cb6006599240ebdf6f0594ba72118daa",
+   "profile": "kimi",
+   "placement": {
+    "x": -1.789,
+    "along": -0.528,
+    "height": 0.264,
+    "radius": 0.068,
+    "angle": 18,
+    "tint": 6,
+    "maxWidth": 0.212
+   }
+  },
+  {
+   "name": "KANO",
+   "character": "美鳩 夏乃",
+   "game": "花之天使的夏日恋歌",
+   "v": "v18842",
+   "source": "https://www.entergram.co.jp/floflo/images/character/chara_stand_01.png",
+   "file": "art/display/floral-01.png",
+   "profile": "floral",
+   "sha256": "a907ea01eb78280235d04bae52f8706a30fbba46b3c649d4807759818a8d3091",
+   "placement": {
+    "x": -1.926,
+    "along": -0.367,
+    "height": 0.264,
+    "radius": 0.068,
+    "angle": -9,
+    "tint": 0,
+    "maxWidth": 0.212
+   }
+  },
+  {
+   "name": "RIRIKO",
+   "character": "二見原莉々子",
+   "game": "聚光灯下的青柠恋曲",
+   "profile": "lime",
+   "file": "art/display/hero4.png",
+   "source": "https://www.yuzu-soft.com/products/lllj/images/mainchara/chara04/cos01.png",
+   "v": "v56650",
+   "sha256": "0e67b850e395df85b40feb711a66e4127f723d8564dc4027cda7be5be851495a",
+   "placement": {
+    "x": -1.79,
+    "along": -0.183,
+    "height": 0.264,
+    "radius": 0.068,
+    "angle": 8,
+    "tint": 4,
+    "maxWidth": 0.212
+   }
+  },
+  {
+   "name": "KURO",
+   "character": "クロ",
+   "game": "樱花，萌放。",
+   "v": "v22313",
+   "source": "https://www.entergram.co.jp/sakuramoyu/img/chara_stand1.png",
+   "profile": "sakura",
+   "file": "art/display/chara_stand1.png",
+   "sha256": "990be1feca16286027c4ff6adfcd48a9faaf342b9f1d93a0ac42fceb9c318f70",
+   "placement": {
+    "x": -1.924,
+    "along": -0.072,
+    "height": 0.264,
+    "radius": 0.068,
+    "angle": 17,
+    "tint": 7,
+    "maxWidth": 0.212
+   }
+  },
+  {
+   "name": "NAGISA",
+   "character": "星野 なぎさ",
+   "v": "v15870",
+   "game": "慕情之心今随君作伴",
+   "source": "https://moeapp.net/special/img/tonakoi/chara01.png",
+   "file": "art/display/kimi-chara01.png",
+   "sha256": "599eaa5752b48ac06e99b40ca7ac15d0e09c578538d7d8128c5c306c2413e8b9",
+   "profile": "kimi",
+   "placement": {
+    "x": -1.82,
+    "along": 0.078,
+    "height": 0.264,
+    "radius": 0.068,
+    "angle": -6,
+    "tint": 1,
+    "maxWidth": 0.212
+   }
+  },
+  {
+   "name": "RINA",
+   "character": "小松 莉奈",
+   "v": "v15870",
+   "game": "慕情之心今随君作伴",
+   "source": "https://moeapp.net/special/img/tonakoi/chara02.png",
+   "file": "art/display/kimi-chara02.png",
+   "sha256": "08a4db3c096e7d3710c3b1497be9311e1ab708271f054b91788e4a8948d45d71",
+   "profile": "kimi",
+   "placement": {
+    "x": -1.918,
+    "along": 0.223,
+    "height": 0.264,
+    "radius": 0.068,
+    "angle": -19,
+    "tint": 5,
+    "maxWidth": 0.212
+   }
+  },
+  {
+   "name": "NANAO",
+   "character": "朱鷺坂 七緒",
+   "game": "花之天使的夏日恋歌",
+   "v": "v18842",
+   "source": "https://www.entergram.co.jp/floflo/images/character/chara_stand_02.png",
+   "file": "art/display/floral-02.png",
+   "profile": "floral",
+   "sha256": "9b9c7e34d17ac27e5a8035b7579404acc81640a5bcca78be6189e4375913bc1c",
+   "placement": {
+    "x": -1.79,
+    "along": 0.328,
+    "height": 0.264,
+    "radius": 0.068,
+    "angle": 8,
+    "tint": 4,
+    "maxWidth": 0.212
+   }
+  },
+  {
+   "name": "ENA",
+   "character": "陽見恵凪",
+   "game": "聚光灯下的青柠恋曲",
+   "profile": "lime",
+   "file": "art/display/hero1.png",
+   "source": "https://www.yuzu-soft.com/products/lllj/images/mainchara/chara01/cos01.png",
+   "v": "v56650",
+   "sha256": "87e4a5b99c975d2503c4ee5f9ae6f04138876d4202ca4b065efcd8d630126298",
+   "placement": {
+    "x": -1.917,
+    "along": 0.516,
+    "height": 0.264,
+    "radius": 0.068,
+    "angle": -23,
+    "tint": 7,
+    "maxWidth": 0.212
+   }
+  }
+ ],
+ "badges": [
+  {
+   "name": "CHIWA",
+   "game": "さくら、もゆ。-as the Night’s, Reincarnation-",
+   "source": "https://www.entergram.co.jp/sakuramoyu/img/chara_icon3@2x.png",
+   "file": "art/display/chara_icon3.png",
+   "sha256": "9a93cb0e09f67475e37a97a5f9ba3596a02e8155fefb238daa6e86d4e581eff6",
+   "crop": [
+    0.08673469387755102,
+    0.23829787234042554,
+    0.826530612244898,
+    0.6893617021276596
+   ]
+  },
+  {
+   "name": "KURO",
+   "game": "さくら、もゆ。-as the Night’s, Reincarnation-",
+   "source": "https://www.entergram.co.jp/sakuramoyu/img/chara_icon1@2x.png",
+   "file": "art/display/chara_icon1.png",
+   "sha256": "9b403dbc4cf7c1bc1b072e3300f39794a257a02075420642d77490f5c55ff69d",
+   "crop": [
+    0.08673469387755102,
+    0.23829787234042554,
+    0.826530612244898,
+    0.6893617021276596
+   ]
+  },
+  {
+   "name": "NANA",
+   "game": "さくら、もゆ。-as the Night’s, Reincarnation-",
+   "source": "https://www.entergram.co.jp/sakuramoyu/img/chara_icon7@2x.png",
+   "file": "art/display/chara_icon7.png",
+   "sha256": "3dfef845513a960e67a8fa2724ac8af4c1f4fcc28f5c7714234e3b25113a74e6",
+   "crop": [
+    0.08673469387755102,
+    0.23829787234042554,
+    0.826530612244898,
+    0.6893617021276596
+   ]
+  },
+  {
+   "name": "HARU",
+   "game": "さくら、もゆ。-as the Night’s, Reincarnation-",
+   "source": "https://www.entergram.co.jp/sakuramoyu/img/chara_icon2@2x.png",
+   "file": "art/display/chara_icon2.png",
+   "sha256": "c75540b35d75569ed53835c362a77ddc8509f09dbdae86f9410f0c1a9a46f858",
+   "crop": [
+    0.08673469387755102,
+    0.23829787234042554,
+    0.826530612244898,
+    0.6893617021276596
+   ]
+  },
+  {
+   "name": "HIORI",
+   "game": "さくら、もゆ。-as the Night’s, Reincarnation-",
+   "source": "https://www.entergram.co.jp/sakuramoyu/img/chara_icon4@2x.png",
+   "file": "art/display/chara_icon4.png",
+   "sha256": "e4a9e4b2eedc149ec09c4a3d0ea7f704cc7b8d34ad74cbbea8d0ac35c7f2f54e",
+   "crop": [
+    0.08673469387755102,
+    0.23829787234042554,
+    0.826530612244898,
+    0.6893617021276596
+   ]
+  },
+  {
+   "name": "AZUSA",
+   "game": "さくら、もゆ。-as the Night’s, Reincarnation-",
+   "source": "https://www.entergram.co.jp/sakuramoyu/img/chara_icon8@2x.png",
+   "file": "art/display/chara_icon8.png",
+   "sha256": "55c9f7d285dc6882b31fe7d22fdcbbbf8fff3de33e340e225cdb486a60cc49f4",
+   "crop": [
+    0.08673469387755102,
+    0.23829787234042554,
+    0.826530612244898,
+    0.6893617021276596
+   ]
+  }
+ ],
+ "charms": [
+  {
+   "name": "隠杏珠",
+   "game": "ライムライト・レモネードジャム",
+   "source": "https://www.yuzu-soft.com/products/lllj/images/mainchara/chara02/cos01.png",
+   "file": "art/display/hero2.png",
+   "sha256": "1dea2d8d06c200d43e0990ccc4dc3f69949f1b084f2f1903f053eaa1f877c959",
+   "crop": [
+    0.3125206611570248,
+    0.6011859838274933,
+    0.38586776859504124,
+    0.37754716981132075
+   ]
+  },
+  {
+   "name": "二見原莉々子",
+   "game": "ライムライト・レモネードジャム",
+   "source": "https://www.yuzu-soft.com/products/lllj/images/mainchara/chara04/cos01.png",
+   "file": "art/display/hero4.png",
+   "sha256": "0e67b850e395df85b40feb711a66e4127f723d8564dc4027cda7be5be851495a",
+   "crop": [
+    0.28707300275482095,
+    0.5868867924528303,
+    0.42221763085399444,
+    0.4131132075471698
+   ]
+  },
+  {
+   "name": "陽見恵凪",
+   "game": "ライムライト・レモネードジャム",
+   "source": "https://www.yuzu-soft.com/products/lllj/images/mainchara/chara01/cos01.png",
+   "file": "art/display/hero1.png",
+   "sha256": "87e4a5b99c975d2503c4ee5f9ae6f04138876d4202ca4b065efcd8d630126298",
+   "crop": [
+    0.2976928374655648,
+    0.6277358490566038,
+    0.37188705234159775,
+    0.3638679245283018
+   ]
+  }
+ ],
+ "runtimeBadges": [
+  {
+   "hotspot": "badge07",
+   "name": "RYOKA",
+   "character": "知花 涼香",
+   "v": "v15870",
+   "game": "慕情之心今随君作伴",
+   "original": "キミのとなりで恋してる！",
+   "publisher": "萌えAPP",
+   "page": "https://moeapp.net/special/tonakoi.html",
+   "source": "https://moeapp.net/special/img/tonakoi/chara03.png",
+   "sourceSHA256": "1e377cfc3d0b978ec0f0e3b60a115570cb6006599240ebdf6f0594ba72118daa",
+   "sourceSize": [
+    400,
+    850
+   ],
+   "cropPx": [
+    49,
+    21,
+    240,
+    240
+   ],
+   "superResolution": {
+    "engine": "Real-CUGAN Pro / ncnn-vulkan",
+    "model": "models-pro",
+    "denoise": 0,
+    "mode": "no-denoise",
+    "scale": 2,
+    "passes": 2,
+    "result": [
+     960,
+     960
+    ]
+   },
+   "file": "art/display/badge07.webp",
+   "sha256": "d0b409fb275fd480a6ef463423c1f5922f579464a225c0c90208f163f7948ac5",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "hotspot": "badge08",
+   "name": "KANO",
+   "character": "美鳩 夏乃",
+   "v": "v18842",
+   "game": "花之天使的夏日恋歌",
+   "original": "フローラル・フローラブ",
+   "publisher": "ENTERGRAM",
+   "page": "https://www.entergram.co.jp/floflo/character.html",
+   "source": "https://www.entergram.co.jp/floflo/images/character/chara_stand_01.png",
+   "sourceSHA256": "a907ea01eb78280235d04bae52f8706a30fbba46b3c649d4807759818a8d3091",
+   "sourceSize": [
+    574,
+    869
+   ],
+   "cropPx": [
+    43,
+    -34,
+    358,
+    358
+   ],
+   "superResolution": {
+    "engine": "Real-CUGAN Pro / ncnn-vulkan",
+    "model": "models-pro",
+    "denoise": 0,
+    "mode": "no-denoise",
+    "scale": 3,
+    "passes": 1,
+    "result": [
+     1074,
+     1074
+    ]
+   },
+   "file": "art/display/badge08.webp",
+   "sha256": "36185d5c5c91726e9f9287b6d902ba84571244586945e87acd339bb35af04b37",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "hotspot": "badge09",
+   "name": "RIRIKO",
+   "character": "二見原 莉々子",
+   "v": "v56650",
+   "game": "聚光灯下的青柠恋曲",
+   "original": "ライムライト・レモネードジャム",
+   "publisher": "ゆずソフト",
+   "page": "https://www.yuzu-soft.com/products/lllj/",
+   "source": "https://www.yuzu-soft.com/products/lllj/images/mainchara/chara04/cos01.png",
+   "sourceSHA256": "0e67b850e395df85b40feb711a66e4127f723d8564dc4027cda7be5be851495a",
+   "sourceSize": [
+    550,
+    742
+   ],
+   "cropPx": [
+    179,
+    7,
+    192,
+    192
+   ],
+   "superResolution": {
+    "engine": "Real-CUGAN Pro / ncnn-vulkan",
+    "model": "models-pro",
+    "denoise": 0,
+    "mode": "no-denoise",
+    "scale": 2,
+    "passes": 3,
+    "result": [
+     1536,
+     1536
+    ]
+   },
+   "file": "art/display/badge09.webp",
+   "sha256": "b0894d6abba3993f5cf62210544e981d9aac809d49e617d8859ed612097201e2",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "hotspot": "badge10",
+   "name": "RIN",
+   "character": "御桜 稟",
+   "v": "v562",
+   "game": "樱之诗 -在樱花之森上飞舞",
+   "original": "サクラノ詩－櫻の森の上を舞う－",
+   "publisher": "枕",
+   "page": "https://www.makura-soft.com/sakuranouta/character/character.html",
+   "source": "https://www.makura-soft.com/sakuranouta/character/img/rin/rin01.png",
+   "sourceSHA256": "cc8f484999168b2beae87e959be194bed71b1d85931df554f1048384e249a3ee",
+   "sourceSize": [
+    898,
+    2029
+   ],
+   "cropPx": [
+    111,
+    -52,
+    628,
+    628
+   ],
+   "superResolution": {
+    "engine": "Real-CUGAN Pro / ncnn-vulkan",
+    "model": "models-pro",
+    "denoise": 0,
+    "mode": "no-denoise",
+    "scale": 2,
+    "passes": 1,
+    "result": [
+     1256,
+     1256
+    ]
+   },
+   "file": "art/display/badge10.webp",
+   "sha256": "6e046240d48115ff4bca1fe45e526f7b9ae2e9aed9deed3a73188832e54e73a2",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "hotspot": "badge11",
+   "name": "YUUKI",
+   "character": "雪々",
+   "v": "v12984",
+   "game": "星辰恋曲的白色永恒 / FHD Re:Eternity",
+   "original": "アストラエアの白き永遠",
+   "publisher": "FAVORITE",
+   "page": "https://www.favo-soft.jp/soft/product/astralair_fhd/#character",
+   "source": "https://www.favo-soft.jp/soft/product/astralair_fhd/img/chara_01.jpg",
+   "sourceSHA256": "72a8cc40673cccf34775872414c499c0c63bc23738a11fa81592f09b6d98ec48",
+   "sourceSize": [
+    950,
+    900
+   ],
+   "cropPx": [
+    448,
+    91,
+    344,
+    344
+   ],
+   "superResolution": {
+    "engine": "Real-CUGAN Pro / ncnn-vulkan",
+    "model": "models-pro",
+    "denoise": 0,
+    "mode": "no-denoise",
+    "scale": 2,
+    "passes": 2,
+    "result": [
+     1376,
+     1376
+    ]
+   },
+   "file": "art/display/badge11.webp",
+   "sha256": "1f351e01b0740b39d47ef0b433eccb095a721b751280f587d6c30b12fde36eed",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": [
+    1024,
+    1024
+   ],
+   "assetCSS": "https://www.favo-soft.jp/soft/product/astralair_fhd/css/style.css",
+   "edition": "アストラエアの白き永遠 FHD Re:Eternity"
+  },
+  {
+   "hotspot": "badge12",
+   "name": "HIYORI",
+   "character": "和泉 妃愛",
+   "v": "v27449",
+   "game": "常轨脱离Creative",
+   "original": "ハミダシクリエイティブ",
+   "publisher": "まどそふと",
+   "page": "https://madosoft.net/hamidashi/character",
+   "source": "https://madosoft.net/hamidashi/wp/wp-content/themes/hamidashi/img/character/hiyori_pic.png",
+   "sourceSHA256": "4d90774bdeb0fe0f67e2a9722195d795cb5c07b33f05d30201a0baccae24099c",
+   "sourceSize": [
+    458,
+    1194
+   ],
+   "cropPx": [
+    66,
+    -40,
+    364,
+    364
+   ],
+   "superResolution": {
+    "engine": "Real-CUGAN Pro / ncnn-vulkan",
+    "model": "models-pro",
+    "denoise": 0,
+    "mode": "no-denoise",
+    "scale": 2,
+    "passes": 2,
+    "result": [
+     1456,
+     1456
+    ]
+   },
+   "file": "art/display/badge12.webp",
+   "sha256": "db5912055182cf85cea74cd9b05bd0a6be15476174a797e06c32dcf8809bf776",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "hotspot": "badge13",
+   "name": "KOTORI",
+   "character": "羽々音 小鳥",
+   "v": "v9093",
+   "game": "在这苍穹展翅",
+   "original": "この大空に、翼をひろげて",
+   "publisher": "PULLTOP",
+   "page": "https://konosora.jp/character_kotori.html",
+   "source": "https://konosora.jp/images/chara/kotori/stand.png",
+   "sourceSHA256": "a14bd1f86ec80c5bb62922b6ef38d42c44a9ee67ef801aaf27379f01abf4a379",
+   "sourceSize": [
+    1030,
+    2381
+   ],
+   "cropPx": [
+    295,
+    -11,
+    540,
+    540
+   ],
+   "superResolution": {
+    "engine": "Real-CUGAN Pro / ncnn-vulkan",
+    "model": "models-pro",
+    "denoise": 0,
+    "mode": "no-denoise",
+    "scale": 2,
+    "passes": 1,
+    "result": [
+     1080,
+     1080
+    ]
+   },
+   "file": "art/display/badge13.webp",
+   "sha256": "af157cb87e6596f9184178ea1ce255a7fd1db4334931e18a5ca7f5cf5637d1fb",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "hotspot": "badge14",
+   "name": "RINNA",
+   "character": "沢城 凛奈",
+   "v": "v182",
+   "game": "青空下的约定",
+   "original": "この青空に約束を―",
+   "publisher": "ENTERGRAM",
+   "page": "https://www.entergram.co.jp/aozora_refine/character/character01/",
+   "source": "https://www.entergram.co.jp/aozora_refine/assets/img/character/chara_illust01.png",
+   "sourceSHA256": "75d8b4ed2aa40f389ddb1ff6a299132d23493e5421e5adc3a1031f665dc1fe5f",
+   "sourceSize": [
+    1000,
+    1681
+   ],
+   "cropPx": [
+    271,
+    -33,
+    456,
+    456
+   ],
+   "superResolution": {
+    "engine": "Real-CUGAN Pro / ncnn-vulkan",
+    "model": "models-pro",
+    "denoise": 0,
+    "mode": "no-denoise",
+    "scale": 2,
+    "passes": 2,
+    "result": [
+     1824,
+     1824
+    ]
+   },
+   "file": "art/display/badge14.webp",
+   "sha256": "dbb81e284dddf59b0f86cdb37960076c0aa624acd058cdaa1253598430d383ee",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "size": [
+    1024,
+    1024
+   ],
+   "edition": "この青空に約束を― Refine"
+  }
+ ]
+}

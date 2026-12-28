@@ -1,0 +1,353 @@
+{
+ "board": [
+  {
+   "id": "bicycle",
+   "title": "夕阳与自行车",
+   "subtitle": "慕情之心今随君作伴",
+   "v": "v15870",
+   "url": "https://wallhaven.cc/w/01z63w",
+   "source": "https://w.wallhaven.cc/full/01/wallhaven-01z63w.jpg",
+   "width": 3000,
+   "height": 1688,
+   "r": 1.7772511848341233,
+   "glow": [
+    195,
+    141,
+    118
+   ],
+   "isCut": false,
+   "crop": [
+    0,
+    0.0002962085308055862,
+    1,
+    0.9997037914691944
+   ],
+   "raw": "./posters/bicycle.jpg",
+   "sha256": "d839c73b7f21bb087ce57c0be60a55ef56845d3a52ce62cf8813cadce6c321a2",
+   "mount": {
+    "x": 0.267,
+    "y": 0.884,
+    "width": 0.419,
+    "tilt": -2.6,
+    "caption": "CYCLING"
+   }
+  },
+  {
+   "id": "rain-together",
+   "title": "分你一半伞",
+   "subtitle": "慕情之心今随君作伴",
+   "v": "v15870",
+   "url": "https://wallhaven.cc/w/4ygw7l",
+   "source": "https://w.wallhaven.cc/full/4y/wallhaven-4ygw7l.jpg",
+   "width": 2560,
+   "height": 2880,
+   "r": 0.8888888888888888,
+   "glow": [
+    128,
+    140,
+    170
+   ],
+   "isCut": false,
+   "crop": [
+    0.050781215208034414,
+    0.030000000000000027,
+    0.8184375695839312,
+    0.97
+   ],
+   "raw": "./posters/rain-together.jpg",
+   "sha256": "90ee5154ff5426cb140876eb8a9ffbc971a84a0e6fd2c1c68c4b762ce9d0894c",
+   "mount": {
+    "x": 0.66,
+    "y": 0.758,
+    "width": 0.263,
+    "tilt": 2.6,
+    "caption": "RAIN"
+   }
+  },
+  {
+   "id": "parfait",
+   "title": "四人份的夏天",
+   "subtitle": "航迹云的彼方",
+   "v": "v13711",
+   "url": "https://store.steampowered.com/app/732970/Beyond_Clouds/",
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/732970/ss_7035305839e6f9ba2d90e6f24245162c9fc16d7b.1920x1080.jpg?t=1572615461",
+   "width": 1920,
+   "height": 1080,
+   "r": 1.7777777777777777,
+   "glow": [
+    191,
+    174,
+    164
+   ],
+   "isCut": false,
+   "crop": [
+    0,
+    0,
+    1.0,
+    1
+   ],
+   "raw": "./posters/parfait.jpg",
+   "sha256": "bb0e2c651806ea73274078d2284a5dcc47a84be10192b5213eb9251e1c43af64",
+   "mount": {
+    "x": 1.045,
+    "y": 0.866,
+    "width": 0.415,
+    "tilt": 1.4,
+    "caption": "CAFE"
+   }
+  },
+  {
+   "id": "last-light",
+   "title": "阁楼晚照",
+   "subtitle": "LOVESICK PUPPIES",
+   "v": "v11194",
+   "url": "https://www.zerochan.net/1456483",
+   "source": "https://static.zerochan.net/Karakouji.Orie.full.1456483.jpg",
+   "width": 1280,
+   "height": 720,
+   "r": 1.7777777777777777,
+   "glow": [
+    136,
+    100,
+    90
+   ],
+   "isCut": false,
+   "crop": [
+    0.5521719081769437,
+    0.010000000000000009,
+    0.4176561836461126,
+    0.99
+   ],
+   "raw": "./posters/last-light.jpg",
+   "sha256": "63539d45ce42b1a962297870cc7162c8ce0b1877b80afe48b9b91085db87ff4b",
+   "mount": {
+    "x": 1.423,
+    "y": 0.805,
+    "width": 0.24,
+    "tilt": -2.4,
+    "caption": "DUSK"
+   }
+  },
+  {
+   "id": "petals",
+   "title": "樱树下的约定",
+   "subtitle": "航迹云的彼方",
+   "v": "v13711",
+   "url": "https://store.steampowered.com/app/732970/Beyond_Clouds/",
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/732970/ss_9e108bb72c0ac29031e6dee213fd3949850f9221.1920x1080.jpg?t=1572615461",
+   "width": 1920,
+   "height": 1080,
+   "r": 1.7777777777777777,
+   "glow": [
+    226,
+    182,
+    195
+   ],
+   "isCut": false,
+   "crop": [
+    0,
+    0,
+    1.0,
+    1
+   ],
+   "raw": "./posters/petals.jpg",
+   "sha256": "b52b00f67e66f9a0a078fb954924ab3bdd3078c2c76902e9258177a3ac925788",
+   "mount": {
+    "x": 0.253,
+    "y": 0.554,
+    "width": 0.408,
+    "tilt": 2.2,
+    "caption": "PETALS"
+   }
+  },
+  {
+   "id": "kitchen",
+   "title": "一起做晚饭",
+   "subtitle": "LOVESICK PUPPIES",
+   "v": "v11194",
+   "url": "https://www.animecharactersdatabase.com/photo.php?imgid=102065&type_id=1",
+   "source": "https://ami.animecharactersdatabase.com/uploads/chars/49134-1485184764.jpg",
+   "width": 640,
+   "height": 360,
+   "r": 1.7777777777777777,
+   "glow": [
+    176,
+    160,
+    145
+   ],
+   "isCut": false,
+   "crop": [
+    0,
+    0,
+    1.0,
+    1
+   ],
+   "raw": "./posters/kitchen.jpg",
+   "sha256": "31c8262d5f86ed78995247e87c9d82068725df02387d09dba9cd5bbed643f84f",
+   "mount": {
+    "x": 1.053,
+    "y": 0.518,
+    "width": 0.416,
+    "tilt": -2.7,
+    "caption": "DINNER"
+   }
+  },
+  {
+   "id": "picnic",
+   "title": "草地上的蛋包饭",
+   "subtitle": "航迹云的彼方",
+   "v": "v13711",
+   "url": "https://moeapp.net/special/hikouki.html",
+   "source": "https://moeapp.net/special/img/hikouki/sample04.jpg",
+   "width": 960,
+   "height": 540,
+   "r": 1.7777777777777777,
+   "glow": [
+    194,
+    182,
+    160
+   ],
+   "isCut": false,
+   "crop": [
+    0.06733333333333336,
+    0.2666666666666667,
+    0.7333333333333333,
+    0.7333333333333333
+   ],
+   "raw": "./posters/picnic.jpg",
+   "sha256": "0f94db697479b9cf03c18364cb03859b743b88d0cae9a3feaf87eafff8773bcc",
+   "visibleHeight": 396,
+   "mount": {
+    "x": 0.272,
+    "y": 0.2,
+    "width": 0.421,
+    "tilt": -1.2,
+    "caption": "LUNCH"
+   }
+  },
+  {
+   "id": "bakery",
+   "title": "面包车前的招呼",
+   "subtitle": "LOVESICK PUPPIES",
+   "v": "v11194",
+   "url": "https://www.zerochan.net/1456503",
+   "source": "https://static.zerochan.net/Shibasaki.Maruna.full.1456503.jpg",
+   "width": 1280,
+   "height": 720,
+   "r": 1.7777777777777777,
+   "glow": [
+    188,
+    180,
+    164
+   ],
+   "isCut": false,
+   "crop": [
+    0.035062525667351074,
+    0,
+    0.42187494866529784,
+    1
+   ],
+   "raw": "./posters/bakery.jpg",
+   "sha256": "4b34542b998dc583173220f0fc9f4da10b216f2724ed22dddb07276a9c76e367",
+   "mount": {
+    "x": 0.654,
+    "y": 0.253,
+    "width": 0.26,
+    "tilt": -2.0,
+    "caption": "HELLO"
+   }
+  },
+  {
+   "id": "walk-home",
+   "title": "背你回家",
+   "subtitle": "航迹云的彼方",
+   "v": "v13711",
+   "url": "https://moeapp.net/special/hikouki.html",
+   "source": "https://moeapp.net/special/img/hikouki/sample09.jpg",
+   "width": 960,
+   "height": 540,
+   "r": 1.7777777777777777,
+   "glow": [
+    110,
+    105,
+    171
+   ],
+   "isCut": false,
+   "crop": [
+    0.26233333333333336,
+    0.2666666666666667,
+    0.7333333333333333,
+    0.7333333333333333
+   ],
+   "raw": "./posters/walk-home.jpg",
+   "sha256": "9b5bbe02654f6f46b454f0e58a023c702b52af9c56eff465551f34021d22dd57",
+   "visibleHeight": 396,
+   "mount": {
+    "x": 1.049,
+    "y": 0.19,
+    "width": 0.404,
+    "tilt": 2.2,
+    "caption": "NIGHT"
+   }
+  },
+  {
+   "id": "school-wall",
+   "title": "晚霞映在红砖上",
+   "subtitle": "慕情之心今随君作伴",
+   "v": "v15870",
+   "url": "https://wallhaven.cc/w/435goy",
+   "source": "https://w.wallhaven.cc/full/43/wallhaven-435goy.jpg",
+   "width": 2560,
+   "height": 1440,
+   "r": 1.7777777777777777,
+   "glow": [
+    206,
+    158,
+    148
+   ],
+   "isCut": false,
+   "crop": [
+    0.3970625,
+    0,
+    0.421875,
+    1
+   ],
+   "raw": "./posters/school-wall.jpg",
+   "sha256": "b4718c98807cd13d37337171c611fd5a39ece516e8ebd3588eb0e4bb00f60deb",
+   "mount": {
+    "x": 1.427,
+    "y": 0.326,
+    "width": 0.245,
+    "tilt": 2.3,
+    "caption": "AFTER"
+   }
+  }
+ ],
+ "rear": {
+  "id": "tonakoi-five",
+  "title": "夏日五人合照",
+  "subtitle": "慕情之心今随君作伴 · The respective happiness",
+  "v": "v15870",
+  "edition": "The respective happiness",
+  "url": "https://www.otakulair.com/news/japanese-visual-novels/alcot-honey-comb-opens-website-for-kimi-no-tonari-de-koishiteru-fd-the-respective-happiness/",
+  "source": "https://www.otakulair.com/dir/uploads/Kimi-no-Tonari-de-Koishiteru-The-respective-happiness-promo.jpg",
+  "width": 1280,
+  "height": 680,
+  "r": 1.8823529411764706,
+  "glow": [
+   153,
+   155,
+   192
+  ],
+  "isCut": false,
+  "crop": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "raw": "./posters/tonakoi-five.jpg",
+  "sha256": "25ad7d3e9dadae7aef4b0c5e8370eed2c42e0e3e3d47c353a05b4d9bcb235d6a",
+  "credit": "ALcot ハニカム · The respective happiness / Otaku Lair"
+ }
+}

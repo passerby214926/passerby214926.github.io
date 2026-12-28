@@ -1,0 +1,220 @@
+{
+  "records": {
+    "TRINO-00": [
+      {
+        "trackId": "1-G01",
+        "title": "Tetra.",
+        "artist": "原田ひとみ",
+        "album": "トリノライン Vocal CD「LINES」",
+        "role": "LINES · 片头曲",
+        "match": "same_game",
+        "filename": "原田ひとみ - Tetra..mp3"
+      }
+    ],
+    "TRINO-01": [
+      {
+        "trackId": "2-G01",
+        "title": "lettRE",
+        "artist": "Ayumi.",
+        "album": "トリノライン Vocal CD「LINES」",
+        "role": "LINES · 白音线片尾曲",
+        "match": "same_game",
+        "filename": "Ayumi. - lettRE.mp3"
+      }
+    ],
+    "TRINO-02": [
+      {
+        "trackId": "3-G01",
+        "title": "fil…",
+        "artist": "Ayumi.",
+        "album": "トリノライン Vocal CD「LINES」",
+        "role": "LINES · 夕梨线片尾曲",
+        "match": "same_game",
+        "filename": "Ayumi. - fil….mp3"
+      }
+    ],
+    "TRINO-03": [
+      {
+        "trackId": "4-G01",
+        "title": "volière",
+        "artist": "Ayumi.",
+        "album": "トリノライン Vocal CD「LINES」",
+        "role": "LINES · 沙罗线片尾曲",
+        "match": "same_game",
+        "filename": "Ayumi. - volière.mp3"
+      }
+    ],
+    "KEMONO-01": [
+      {
+        "trackId": "6-A1",
+        "title": "Limelight",
+        "artist": "八ッ橋しなもん",
+        "album": "その日の獣には、 ボーカルCD「Rose」",
+        "role": "A 面",
+        "match": "matching_title",
+        "filename": "八ッ橋しなもん - Limelight.mp3"
+      },
+      {
+        "trackId": "6-G01",
+        "title": "Limelight short ver. (off vocal)",
+        "artist": "天門",
+        "album": "その日の獣には、 ボーカルCD「Rose」",
+        "role": "Rose · 短版伴奏",
+        "match": "same_game",
+        "filename": "天門 - Limelight short ver. (off vocal).mp3"
+      }
+    ],
+    "KEMONO-02": [
+      {
+        "trackId": "7-G01",
+        "title": "風になるから",
+        "artist": "Ayumi.",
+        "album": "その日の獣には、 ボーカルCD「Rose」",
+        "role": "游戏关联曲",
+        "match": "same_game",
+        "filename": "Ayumi. - 風になるから.mp3"
+      },
+      {
+        "trackId": "7-G02",
+        "title": "花の音色",
+        "artist": "Ayumi.",
+        "album": "その日の獣には、 ボーカルCD「Rose」",
+        "role": "游戏关联曲",
+        "match": "same_game",
+        "filename": "Ayumi. - 花の音色.mp3"
+      },
+      {
+        "trackId": "7-G03",
+        "title": "[attacca.]",
+        "artist": "Ayumi.",
+        "album": "その日の獣には、 ボーカルCD「Rose」",
+        "role": "游戏关联曲",
+        "match": "same_game",
+        "filename": "Ayumi. - [attacca.].mp3"
+      },
+      {
+        "trackId": "7-C01",
+        "title": "Gentle",
+        "artist": "天門",
+        "album": "その日の獣には、 Original Soundtrack「Classical」",
+        "role": "Classical · 游戏配乐",
+        "match": "same_game",
+        "filename": "天門 - Gentle.mp3"
+      },
+      {
+        "trackId": "7-C02",
+        "title": "Inori",
+        "artist": "天門",
+        "album": "その日の獣には、 Original Soundtrack「Classical」",
+        "role": "Classical · 游戏配乐",
+        "match": "same_game",
+        "filename": "天門 - Inori.mp3"
+      }
+    ],
+    "FVS-SAKREC": [
+      {
+        "trackId": "8-A1",
+        "title": "さくら、もゆ。 -title arrange-",
+        "artist": "忍",
+        "album": "さくら、もゆ。-as the Night's, Reincarnation- ミュージックコレクション",
+        "role": "A 面",
+        "match": "matching_title",
+        "filename": "忍 - さくら、もゆ。 -title arrange-.mp3"
+      },
+      {
+        "trackId": "8-A2",
+        "title": "さくら、Reincarnation",
+        "artist": "佐咲紗花",
+        "album": "さくら、もゆ。-as the Night's, Reincarnation- ミュージックコレクション",
+        "role": "A 面",
+        "match": "matching_title",
+        "filename": "佐咲紗花 - さくら、Reincarnation (樱花、轮回).mp3"
+      },
+      {
+        "trackId": "8-B1",
+        "title": "さくら、もゆ。",
+        "artist": "藤田茜",
+        "album": "さくら、もゆ。-as the Night's, Reincarnation- ミュージックコレクション",
+        "role": "B 面",
+        "match": "matching_title",
+        "filename": "藤田茜 - さくら、もゆ。 (樱花、萌放).mp3"
+      },
+      {
+        "trackId": "8-B2",
+        "title": "輪廻",
+        "artist": "山本美禰子",
+        "album": "さくら、もゆ。-as the Night's, Reincarnation- ミュージックコレクション",
+        "role": "B 面",
+        "match": "matching_title",
+        "filename": "山本美禰子 - 輪廻.mp3"
+      },
+      {
+        "trackId": "8-G01",
+        "title": "光ある場所へ",
+        "artist": "忍",
+        "album": "さくら、もゆ。-as the Night's, Reincarnation- ミュージックコレクション",
+        "role": "Music Collection · 同作配乐",
+        "match": "same_game",
+        "filename": "忍 - 光ある場所へ.mp3"
+      },
+      {
+        "trackId": "8-G02",
+        "title": "さくら、もゆ。 -orgel Arrange-",
+        "artist": "忍",
+        "album": "さくら、もゆ。-as the Night's, Reincarnation- ミュージックコレクション",
+        "role": "Music Collection · 同作配乐",
+        "match": "same_game",
+        "filename": "忍 - さくら、もゆ。 -orgel Arrange-.mp3"
+      },
+      {
+        "trackId": "8-G03",
+        "title": "はるのあしあと",
+        "artist": "忍",
+        "album": "さくら、もゆ。-as the Night's, Reincarnation- ミュージックコレクション",
+        "role": "Music Collection · 同作配乐",
+        "match": "same_game",
+        "filename": "忍 - はるのあしあと.mp3"
+      }
+    ],
+    "LOCAL-SAKURA-UTA": [
+      {
+        "trackId": "10-G01",
+        "title": "夢の歩みを見上げて",
+        "artist": "松本文紀",
+        "album": "サクラノ詩 サウンドトラックCD",
+        "role": "原声 CD · 游戏配乐",
+        "match": "same_game",
+        "filename": "松本文紀 - 夢の歩みを見上げて (仰望梦想的脚步).mp3"
+      }
+    ],
+    "LOCAL-MINORI": [
+      {
+        "trackId": "19-01",
+        "title": "hikArI",
+        "artist": "Ayumi.",
+        "album": "minori ending vocal collection 夏空のペルセウス~罪ノ光ランデヴー",
+        "role": "罪之光约会",
+        "match": "local_collection",
+        "filename": "Ayumi. - hikArI.mp3"
+      },
+      {
+        "trackId": "19-03",
+        "title": "鳥籠ト約束ト",
+        "artist": "Ayumi.",
+        "album": "minori ending vocal collection 夏空のペルセウス~罪ノ光ランデヴー",
+        "role": "罪之光约会",
+        "match": "local_collection",
+        "filename": "Ayumi. - 鳥籠ト約束ト.mp3"
+      },
+      {
+        "trackId": "19-04",
+        "title": "prologue",
+        "artist": "Ayumi.",
+        "album": "minori ending vocal collection 夏空のペルセウス~罪ノ光ランデヴー",
+        "role": "永不落幕的前奏诗",
+        "match": "local_collection",
+        "filename": "Ayumi. - prologue.mp3"
+      }
+    ]
+  }
+}

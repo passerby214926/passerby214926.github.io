@@ -1,0 +1,1573 @@
+{
+  "albums": [
+    {
+      "id": "ost01",
+      "title": "Kanon ORIGINAL SOUNDTRACK",
+      "catalog": "KSLA-0006",
+      "source": "https://musicbrainz.org/release/a3834e92-d8f7-4c6e-bec4-9878e72cb892/cover-art",
+      "note": "Key Sounds Label 单 CD。原始背卡右侧的英文折脊含标题与 KSLA-0006 编号。",
+      "sources": {
+        "front": {
+          "url": "https://coverartarchive.org/release/a3834e92-d8f7-4c6e-bec4-9878e72cb892/26034071512.jpg",
+          "quad": [
+            [
+              1,
+              1
+            ],
+            [
+              1402,
+              1
+            ],
+            [
+              1402,
+              1424
+            ],
+            [
+              1,
+              1424
+            ]
+          ],
+          "originalSize": [
+            1404,
+            1426
+          ],
+          "sourceFile": "kanon0.jpg",
+          "sha256": "a1cff4c98a83af6b41277ba0bf048a5947bf30dcc319fe464b45c04e06492635"
+        },
+        "back": {
+          "url": "https://coverartarchive.org/release/a3834e92-d8f7-4c6e-bec4-9878e72cb892/37314627883.png",
+          "quad": [
+            [
+              101,
+              1
+            ],
+            [
+              2259,
+              1
+            ],
+            [
+              2259,
+              1842
+            ],
+            [
+              101,
+              1842
+            ]
+          ],
+          "originalSize": [
+            2360,
+            1844
+          ],
+          "sourceFile": "kanon1.png",
+          "sha256": "6fbf8b04250ecc81aacd0bdd4ccfa2dc88027f617e70fd44cb4b2d8af65f95e7"
+        },
+        "spine": {
+          "url": "https://coverartarchive.org/release/a3834e92-d8f7-4c6e-bec4-9878e72cb892/37314627883.png",
+          "quad": [
+            [
+              2357,
+              1
+            ],
+            [
+              2357,
+              1842
+            ],
+            [
+              2265,
+              1842
+            ],
+            [
+              2265,
+              1
+            ]
+          ],
+          "originalSize": [
+            2360,
+            1844
+          ],
+          "sourceFile": "kanon1.png",
+          "sha256": "6fbf8b04250ecc81aacd0bdd4ccfa2dc88027f617e70fd44cb4b2d8af65f95e7"
+        }
+      },
+      "pixels": {
+        "front": [
+          1401,
+          1423
+        ],
+        "thumb": [
+          315,
+          320
+        ],
+        "back": [
+          2048,
+          1747
+        ],
+        "spine": [
+          1841,
+          92
+        ]
+      },
+      "front": "ost01-front.webp",
+      "thumb": "ost01-thumb.webp",
+      "back": "ost01-back.webp",
+      "spine": "ost01-spine.webp"
+    },
+    {
+      "id": "ost02",
+      "title": "Ever17 ～the out of infinity～ Sound Collection",
+      "catalog": "SCDC-00204",
+      "source": "https://musicbrainz.org/release/d103046e-a12a-48ab-9357-2c0c27de078e/cover-art",
+      "note": "MusicBrainz / Cover Art Archive 同版正面与封底全幅扫描，侧脊取自背卡原始折边。",
+      "sources": {
+        "front": {
+          "url": "https://coverartarchive.org/release/d103046e-a12a-48ab-9357-2c0c27de078e/16259953801.jpg",
+          "quad": [
+            [
+              1,
+              1
+            ],
+            [
+              1900,
+              1
+            ],
+            [
+              1900,
+              1870
+            ],
+            [
+              1,
+              1870
+            ]
+          ],
+          "originalSize": [
+            1902,
+            1872
+          ],
+          "sourceFile": "SCDC-00204_0.jpg",
+          "sha256": "7c9418ae04305e316f435a2ddc565f4730f955c0b30a3d9a973c1ab53b2d3c6c"
+        },
+        "back": {
+          "url": "https://coverartarchive.org/release/d103046e-a12a-48ab-9357-2c0c27de078e/33462368175.jpg",
+          "quad": [
+            [
+              95,
+              2
+            ],
+            [
+              2261,
+              2
+            ],
+            [
+              2261,
+              1842
+            ],
+            [
+              95,
+              1842
+            ]
+          ],
+          "originalSize": [
+            2357,
+            1845
+          ],
+          "sourceFile": "SCDC-00204_1.jpg",
+          "sha256": "dd6c2e1dd1d7a06eca30c7a744fd564ad000d7e50cc3709e23548bfb276319f7"
+        },
+        "spine": {
+          "url": "https://coverartarchive.org/release/d103046e-a12a-48ab-9357-2c0c27de078e/33462368175.jpg",
+          "quad": [
+            [
+              2353,
+              2
+            ],
+            [
+              2353,
+              1842
+            ],
+            [
+              2267,
+              1842
+            ],
+            [
+              2267,
+              2
+            ]
+          ],
+          "originalSize": [
+            2357,
+            1845
+          ],
+          "sourceFile": "SCDC-00204_1.jpg",
+          "sha256": "dd6c2e1dd1d7a06eca30c7a744fd564ad000d7e50cc3709e23548bfb276319f7"
+        }
+      },
+      "pixels": {
+        "front": [
+          1899,
+          1869
+        ],
+        "thumb": [
+          320,
+          315
+        ],
+        "back": [
+          2048,
+          1740
+        ],
+        "spine": [
+          1840,
+          86
+        ]
+      },
+      "front": "ost02-front.webp",
+      "thumb": "ost02-thumb.webp",
+      "back": "ost02-back.webp",
+      "spine": "ost02-spine.webp"
+    },
+    {
+      "id": "ost03",
+      "title": "千恋＊万花 オリジナルサウンドトラック",
+      "catalog": "YSCD-0045~47",
+      "source": "https://musicbrainz.org/release/ce5fb2ae-41a1-4111-b100-39fc7752ee06/cover-art",
+      "note": "ゆずソフト原版 3CD。封面及同版 slipcover 背面／侧脊实扫，含三盘曲目与 YSCD0045-47 印字。",
+      "sources": {
+        "front": {
+          "url": "https://coverartarchive.org/release/ce5fb2ae-41a1-4111-b100-39fc7752ee06/19739833426.jpg",
+          "quad": [
+            [
+              2,
+              2
+            ],
+            [
+              1497,
+              2
+            ],
+            [
+              1497,
+              1492
+            ],
+            [
+              2,
+              1492
+            ]
+          ],
+          "originalSize": [
+            1500,
+            1495
+          ],
+          "sourceFile": "ce5f_0_f.jpg",
+          "sha256": "9aec53f90a85c5b78f149ca8698d6e862f88450c1c146bcb7307bf389031694a"
+        },
+        "back": {
+          "url": "https://coverartarchive.org/release/ce5fb2ae-41a1-4111-b100-39fc7752ee06/30966873054.jpg",
+          "quad": [
+            [
+              2,
+              2
+            ],
+            [
+              3361,
+              2
+            ],
+            [
+              3361,
+              2926
+            ],
+            [
+              2,
+              2926
+            ]
+          ],
+          "originalSize": [
+            3364,
+            2929
+          ],
+          "sourceFile": "ce5f_19_f.jpg",
+          "sha256": "bae26026721761f3882f9e5476b435087b5f86f42861f285e4c1f452493a91a0"
+        },
+        "spine": {
+          "url": "https://coverartarchive.org/release/ce5fb2ae-41a1-4111-b100-39fc7752ee06/30966873838.jpg",
+          "quad": [
+            [
+              248,
+              2
+            ],
+            [
+              248,
+              2931
+            ],
+            [
+              2,
+              2931
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "originalSize": [
+            251,
+            2935
+          ],
+          "sourceFile": "ce5f_20_f.jpg",
+          "sha256": "839a625eb61e92776503487a44ec86258294cef1316d142a111a29cdf8695fe3"
+        }
+      },
+      "pixels": {
+        "front": [
+          1495,
+          1490
+        ],
+        "thumb": [
+          320,
+          319
+        ],
+        "back": [
+          2048,
+          1783
+        ],
+        "spine": [
+          2048,
+          172
+        ]
+      },
+      "front": "ost03-front.webp",
+      "thumb": "ost03-thumb.webp",
+      "back": "ost03-back.webp",
+      "spine": "ost03-spine.webp"
+    },
+    {
+      "id": "ost04",
+      "title": "CLANNAD ORIGINAL SOUNDTRACK",
+      "catalog": "KSLA-0012~14",
+      "source": "https://musicbrainz.org/release/5ae1dd91-d42c-425b-861b-63a6fe601226/cover-art",
+      "note": "Key Sounds Label 三 CD。裁去原包装展开扫描的折页及黏胶区，盒脊取自同版独立扫描，保留原始标题和盘号。",
+      "sources": {
+        "front": {
+          "url": "https://coverartarchive.org/release/5ae1dd91-d42c-425b-861b-63a6fe601226/26842955526.jpg",
+          "quad": [
+            [
+              22,
+              442
+            ],
+            [
+              2584,
+              442
+            ],
+            [
+              2584,
+              2763
+            ],
+            [
+              22,
+              2763
+            ]
+          ],
+          "originalSize": [
+            3049,
+            3200
+          ],
+          "sourceFile": "clannad14.jpg",
+          "sha256": "cb7c2df529939a51dd5ce33e06932f4aea96a49f4e2946df860a8c6dd3d74df0"
+        },
+        "back": {
+          "url": "https://coverartarchive.org/release/5ae1dd91-d42c-425b-861b-63a6fe601226/26842956951.jpg",
+          "quad": [
+            [
+              48,
+              434
+            ],
+            [
+              2682,
+              434
+            ],
+            [
+              2682,
+              2781
+            ],
+            [
+              48,
+              2781
+            ]
+          ],
+          "originalSize": [
+            2698,
+            3200
+          ],
+          "sourceFile": "clannad15.jpg",
+          "sha256": "c897075b6f0cc35997e326392e3b75adb9ac78aeefc462f6f670bfee42aafa11"
+        },
+        "spine": {
+          "url": "https://coverartarchive.org/release/5ae1dd91-d42c-425b-861b-63a6fe601226/26842958633.jpg",
+          "quad": [
+            [
+              384,
+              26
+            ],
+            [
+              384,
+              2996
+            ],
+            [
+              83,
+              2996
+            ],
+            [
+              83,
+              26
+            ]
+          ],
+          "originalSize": [
+            542,
+            3044
+          ],
+          "sourceFile": "clannad16.jpg",
+          "sha256": "ed54c1a60878d4368d2e57bf21e899f09d49f4d19f0eb0d073f7c6c8cae645b7"
+        }
+      },
+      "pixels": {
+        "front": [
+          2048,
+          1855
+        ],
+        "thumb": [
+          320,
+          290
+        ],
+        "back": [
+          2048,
+          1825
+        ],
+        "spine": [
+          2048,
+          208
+        ]
+      },
+      "front": "ost04-front.webp",
+      "thumb": "ost04-thumb.webp",
+      "back": "ost04-back.webp",
+      "spine": "ost04-spine.webp"
+    },
+    {
+      "id": "ost05",
+      "title": "WHITE ALBUM2 Original Soundtrack ～introductory～",
+      "catalog": "AQMC-005/006",
+      "source": "https://musicbrainz.org/release/8fbb096d-979c-4ba9-8f8d-4a185fdc450c/cover-art",
+      "note": "MusicBrainz / Cover Art Archive 同版正面与封底全幅扫描，侧脊取自背卡原始折边。",
+      "sources": {
+        "front": {
+          "url": "https://coverartarchive.org/release/8fbb096d-979c-4ba9-8f8d-4a185fdc450c/35935200239.jpg",
+          "quad": [
+            [
+              1,
+              1
+            ],
+            [
+              2998,
+              1
+            ],
+            [
+              2998,
+              2998
+            ],
+            [
+              1,
+              2998
+            ]
+          ],
+          "originalSize": [
+            3000,
+            3000
+          ],
+          "sourceFile": "AQMC-005_0.jpg",
+          "sha256": "c9d319540c3788c969dbc807f305fb622efb57da103242a22a9ef614977aeaa9"
+        },
+        "back": {
+          "url": "https://coverartarchive.org/release/8fbb096d-979c-4ba9-8f8d-4a185fdc450c/30256917207.jpg",
+          "quad": [
+            [
+              145,
+              2
+            ],
+            [
+              3392,
+              2
+            ],
+            [
+              3392,
+              2739
+            ],
+            [
+              145,
+              2739
+            ]
+          ],
+          "originalSize": [
+            3533,
+            2742
+          ],
+          "sourceFile": "AQMC-005_8.jpg",
+          "sha256": "957c311821a65d23acf8b71bba44bd926cba5415414b793d5577bc2fe9431186"
+        },
+        "spine": {
+          "url": "https://coverartarchive.org/release/8fbb096d-979c-4ba9-8f8d-4a185fdc450c/30256917207.jpg",
+          "quad": [
+            [
+              138,
+              2
+            ],
+            [
+              138,
+              2739
+            ],
+            [
+              3,
+              2739
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "originalSize": [
+            3533,
+            2742
+          ],
+          "sourceFile": "AQMC-005_8.jpg",
+          "sha256": "957c311821a65d23acf8b71bba44bd926cba5415414b793d5577bc2fe9431186"
+        }
+      },
+      "pixels": {
+        "front": [
+          2048,
+          2048
+        ],
+        "thumb": [
+          320,
+          320
+        ],
+        "back": [
+          2048,
+          1726
+        ],
+        "spine": [
+          2048,
+          101
+        ]
+      },
+      "front": "ost05-front.webp",
+      "thumb": "ost05-thumb.webp",
+      "back": "ost05-back.webp",
+      "spine": "ost05-spine.webp"
+    },
+    {
+      "id": "ost06",
+      "title": "planetarian original soundtrack",
+      "catalog": "KSLA-0025",
+      "source": "https://musicbrainz.org/release/4f65b5a9-8ca6-4254-a3a4-cffb0981029a/cover-art",
+      "note": "Key Sounds Label，原始背卡包含双侧脊和封底曲序。",
+      "sources": {
+        "front": {
+          "url": "https://coverartarchive.org/release/4f65b5a9-8ca6-4254-a3a4-cffb0981029a/14920661889.jpg",
+          "quad": [
+            [
+              2,
+              2
+            ],
+            [
+              1403,
+              2
+            ],
+            [
+              1403,
+              1417
+            ],
+            [
+              2,
+              1417
+            ]
+          ],
+          "originalSize": [
+            1406,
+            1420
+          ],
+          "sourceFile": "planet0.jpg",
+          "sha256": "945b43fd88ddea0c799657811132de4f12d6cb2e8f5f5c85f09585551a39271d"
+        },
+        "back": {
+          "url": "https://coverartarchive.org/release/4f65b5a9-8ca6-4254-a3a4-cffb0981029a/36305165762.jpg",
+          "quad": [
+            [
+              76,
+              2
+            ],
+            [
+              1700,
+              2
+            ],
+            [
+              1700,
+              1375
+            ],
+            [
+              76,
+              1375
+            ]
+          ],
+          "originalSize": [
+            1778,
+            1377
+          ],
+          "sourceFile": "planet1.jpg",
+          "sha256": "bad4cee19eecfb788f04d29894e6cde4713a3dd4217b53dccf84eb1906ff05c9"
+        },
+        "spine": {
+          "url": "https://coverartarchive.org/release/4f65b5a9-8ca6-4254-a3a4-cffb0981029a/36305165762.jpg",
+          "quad": [
+            [
+              1776,
+              1
+            ],
+            [
+              1776,
+              1374
+            ],
+            [
+              1709,
+              1374
+            ],
+            [
+              1709,
+              1
+            ]
+          ],
+          "originalSize": [
+            1778,
+            1377
+          ],
+          "sourceFile": "planet1.jpg",
+          "sha256": "bad4cee19eecfb788f04d29894e6cde4713a3dd4217b53dccf84eb1906ff05c9"
+        }
+      },
+      "pixels": {
+        "front": [
+          1401,
+          1415
+        ],
+        "thumb": [
+          317,
+          320
+        ],
+        "back": [
+          1624,
+          1373
+        ],
+        "spine": [
+          1373,
+          67
+        ]
+      },
+      "front": "ost06-front.webp",
+      "thumb": "ost06-thumb.webp",
+      "back": "ost06-back.webp",
+      "spine": "ost06-spine.webp"
+    },
+    {
+      "id": "ost07",
+      "title": "STEINS;GATE Original Soundtrack + ラジオCD（仮）",
+      "catalog": "FVCG-1106",
+      "source": "https://musicbrainz.org/release/404cf7ad-06a2-41dc-ac7a-e00ad1024d3f/cover-art",
+      "note": "MusicBrainz / Cover Art Archive 同版正面与封底全幅扫描，侧脊取自背卡原始折边。",
+      "sources": {
+        "front": {
+          "url": "https://coverartarchive.org/release/404cf7ad-06a2-41dc-ac7a-e00ad1024d3f/20792998793.jpg",
+          "quad": [
+            [
+              1,
+              1
+            ],
+            [
+              1506,
+              1
+            ],
+            [
+              1506,
+              1488
+            ],
+            [
+              1,
+              1488
+            ]
+          ],
+          "originalSize": [
+            1508,
+            1490
+          ],
+          "sourceFile": "FVCG-1106_1.jpg",
+          "sha256": "33614dee62e5071a1f036815e69cd598ceea2351cf4e55757fadf3883d04a296"
+        },
+        "back": {
+          "url": "https://coverartarchive.org/release/404cf7ad-06a2-41dc-ac7a-e00ad1024d3f/20792999245.jpg",
+          "quad": [
+            [
+              71,
+              2
+            ],
+            [
+              1808,
+              2
+            ],
+            [
+              1808,
+              1461
+            ],
+            [
+              71,
+              1461
+            ]
+          ],
+          "originalSize": [
+            1881,
+            1464
+          ],
+          "sourceFile": "FVCG-1106_2.jpg",
+          "sha256": "759a502c1f78cc99ad28f632bce6a71fc146cd04dd213c87fca0024b5ca863d9"
+        },
+        "spine": {
+          "url": "https://coverartarchive.org/release/404cf7ad-06a2-41dc-ac7a-e00ad1024d3f/20792999245.jpg",
+          "quad": [
+            [
+              1877,
+              2
+            ],
+            [
+              1877,
+              1461
+            ],
+            [
+              1814,
+              1461
+            ],
+            [
+              1814,
+              2
+            ]
+          ],
+          "originalSize": [
+            1881,
+            1464
+          ],
+          "sourceFile": "FVCG-1106_2.jpg",
+          "sha256": "759a502c1f78cc99ad28f632bce6a71fc146cd04dd213c87fca0024b5ca863d9"
+        }
+      },
+      "pixels": {
+        "front": [
+          1505,
+          1487
+        ],
+        "thumb": [
+          320,
+          316
+        ],
+        "back": [
+          1737,
+          1459
+        ],
+        "spine": [
+          1459,
+          63
+        ]
+      },
+      "front": "ost07-front.webp",
+      "thumb": "ost07-thumb.webp",
+      "back": "ost07-back.webp",
+      "spine": "ost07-spine.webp"
+    },
+    {
+      "id": "ost08",
+      "title": "AIR Original SoundTrack",
+      "catalog": "KSLA-0004~5",
+      "source": "https://musicbrainz.org/release/7a2c50de-7d4c-42a0-bc12-99c39f116b0a/cover-art",
+      "note": "Key Sounds Label 双 CD。原始背卡右侧的英文折脊含标题与 KSLA-0004~5 编号。",
+      "sources": {
+        "front": {
+          "url": "https://coverartarchive.org/release/7a2c50de-7d4c-42a0-bc12-99c39f116b0a/36310825499.png",
+          "quad": [
+            [
+              1,
+              1
+            ],
+            [
+              1598,
+              1
+            ],
+            [
+              1598,
+              1598
+            ],
+            [
+              1,
+              1598
+            ]
+          ],
+          "originalSize": [
+            1600,
+            1600
+          ],
+          "sourceFile": "air0.png",
+          "sha256": "31b6f8db0a8615f388dc0784c6f995d66269ab75277aa8711db0fe0740ebaeba"
+        },
+        "back": {
+          "url": "https://coverartarchive.org/release/7a2c50de-7d4c-42a0-bc12-99c39f116b0a/36310825925.jpg",
+          "quad": [
+            [
+              78,
+              2
+            ],
+            [
+              1729,
+              2
+            ],
+            [
+              1729,
+              1401
+            ],
+            [
+              78,
+              1401
+            ]
+          ],
+          "originalSize": [
+            1814,
+            1404
+          ],
+          "sourceFile": "air1.jpg",
+          "sha256": "942600e34c7e6dffd9d65c6089926a10c1a975b3b266b000245bdfef56dd0e65"
+        },
+        "spine": {
+          "url": "https://coverartarchive.org/release/7a2c50de-7d4c-42a0-bc12-99c39f116b0a/36310825925.jpg",
+          "quad": [
+            [
+              1807,
+              2
+            ],
+            [
+              1807,
+              1401
+            ],
+            [
+              1738,
+              1401
+            ],
+            [
+              1738,
+              2
+            ]
+          ],
+          "originalSize": [
+            1814,
+            1404
+          ],
+          "sourceFile": "air1.jpg",
+          "sha256": "942600e34c7e6dffd9d65c6089926a10c1a975b3b266b000245bdfef56dd0e65"
+        }
+      },
+      "pixels": {
+        "front": [
+          1597,
+          1597
+        ],
+        "thumb": [
+          320,
+          320
+        ],
+        "back": [
+          1651,
+          1399
+        ],
+        "spine": [
+          1399,
+          69
+        ]
+      },
+      "front": "ost08-front.webp",
+      "thumb": "ost08-thumb.webp",
+      "back": "ost08-back.webp",
+      "spine": "ost08-spine.webp"
+    },
+    {
+      "id": "ost09",
+      "title": "サクラノ詩 サウンドトラックCD",
+      "catalog": "MAKURA-801-S1~S2",
+      "source": "https://musicbrainz.org/release/56f67aec-c12e-432a-8ab6-3cd31afd67aa/cover-art",
+      "note": "枕原版 2CD。封底与左侧脊来自同一张整幅背卡。实物脊面只有厂牌与标题，无编号，编号由 MusicBrainz 发行记录提供。",
+      "sources": {
+        "front": {
+          "url": "https://coverartarchive.org/release/56f67aec-c12e-432a-8ab6-3cd31afd67aa/35438246159.jpg",
+          "quad": [
+            [
+              10,
+              14
+            ],
+            [
+              2838,
+              14
+            ],
+            [
+              2838,
+              2762
+            ],
+            [
+              10,
+              2762
+            ]
+          ],
+          "originalSize": [
+            2844,
+            2769
+          ],
+          "sourceFile": "56f6_5_f.jpg",
+          "sha256": "d8361076ad7f6d950277a786e1696d9891da30b9af369587d1a506d25017e298"
+        },
+        "back": {
+          "url": "https://coverartarchive.org/release/56f67aec-c12e-432a-8ab6-3cd31afd67aa/35438240299.jpg",
+          "quad": [
+            [
+              163,
+              7
+            ],
+            [
+              3405,
+              7
+            ],
+            [
+              3405,
+              2706
+            ],
+            [
+              163,
+              2706
+            ]
+          ],
+          "originalSize": [
+            3529,
+            2717
+          ],
+          "sourceFile": "56f6_0_f.jpg",
+          "sha256": "131a9456d51d5d7d0b33b860dfca89c3e693e2a81b7d9c07f5af446f3253336a"
+        },
+        "spine": {
+          "url": "https://coverartarchive.org/release/56f67aec-c12e-432a-8ab6-3cd31afd67aa/35438240299.jpg",
+          "quad": [
+            [
+              146,
+              9
+            ],
+            [
+              146,
+              2706
+            ],
+            [
+              16,
+              2706
+            ],
+            [
+              16,
+              9
+            ]
+          ],
+          "originalSize": [
+            3529,
+            2717
+          ],
+          "sourceFile": "56f6_0_f.jpg",
+          "sha256": "131a9456d51d5d7d0b33b860dfca89c3e693e2a81b7d9c07f5af446f3253336a"
+        }
+      },
+      "pixels": {
+        "front": [
+          2048,
+          1990
+        ],
+        "thumb": [
+          320,
+          311
+        ],
+        "back": [
+          2048,
+          1705
+        ],
+        "spine": [
+          2048,
+          99
+        ]
+      },
+      "front": "ost09-front.webp",
+      "thumb": "ost09-thumb.webp",
+      "back": "ost09-back.webp",
+      "spine": "ost09-spine.webp"
+    },
+    {
+      "id": "ost10",
+      "title": "Summer Pockets Original SoundTrack",
+      "catalog": "KSLA-0149~51",
+      "source": "https://musicbrainz.org/release/f8a84e01-8925-40fa-b4db-995e934a0716/cover-art",
+      "note": "Key Sounds Label 2018 年 3CD，取实体正面、印有三碟完整曲序的封底与同版侧脊。侧脊原印厂牌与标题，发行编号取自 MusicBrainz。",
+      "sources": {
+        "front": {
+          "url": "https://coverartarchive.org/release/f8a84e01-8925-40fa-b4db-995e934a0716/25913688325.jpg",
+          "quad": [
+            [
+              2,
+              2
+            ],
+            [
+              1652,
+              2
+            ],
+            [
+              1652,
+              1652
+            ],
+            [
+              2,
+              1652
+            ]
+          ],
+          "originalSize": [
+            1654,
+            1654
+          ],
+          "sourceFile": "sp0.jpg",
+          "sha256": "25495a9af70e3cef26246f077ad6d2c4eee7caea8fd65aca55ca2041486e7c0a"
+        },
+        "back": {
+          "url": "https://coverartarchive.org/release/f8a84e01-8925-40fa-b4db-995e934a0716/29602649590.jpg",
+          "quad": [
+            [
+              181,
+              3
+            ],
+            [
+              2108,
+              3
+            ],
+            [
+              2108,
+              1597
+            ],
+            [
+              181,
+              1597
+            ]
+          ],
+          "originalSize": [
+            2116,
+            1600
+          ],
+          "sourceFile": "sp1.jpg",
+          "sha256": "92ce59d4a58c91467504eba263ef5d5db2baf48c082444050397faa2c1b8c845"
+        },
+        "spine": {
+          "url": "https://coverartarchive.org/release/f8a84e01-8925-40fa-b4db-995e934a0716/29602649590.jpg",
+          "quad": [
+            [
+              151,
+              2
+            ],
+            [
+              151,
+              1598
+            ],
+            [
+              10,
+              1598
+            ],
+            [
+              10,
+              2
+            ]
+          ],
+          "originalSize": [
+            2116,
+            1600
+          ],
+          "sourceFile": "sp1.jpg",
+          "sha256": "92ce59d4a58c91467504eba263ef5d5db2baf48c082444050397faa2c1b8c845"
+        }
+      },
+      "pixels": {
+        "front": [
+          1650,
+          1650
+        ],
+        "thumb": [
+          320,
+          320
+        ],
+        "back": [
+          1927,
+          1594
+        ],
+        "spine": [
+          1596,
+          141
+        ]
+      },
+      "front": "ost10-front.webp",
+      "thumb": "ost10-thumb.webp",
+      "back": "ost10-back.webp",
+      "spine": "ost10-spine.webp"
+    },
+    {
+      "id": "ost11",
+      "title": "素晴らしき日々〜不連続存在〜 サウンドトラックCD",
+      "catalog": "KEROQ-011-01",
+      "source": "https://musicbrainz.org/release/e4d52056-d481-47ad-88c5-874c70bab242/cover-art",
+      "note": "ケロQ 2010 年 2CD，取折页封面、黄昏电线风景的双碟曲目背卡及右侧原版日文竖排侧脊。发行编号取自 MusicBrainz。",
+      "sources": {
+        "front": {
+          "url": "https://coverartarchive.org/release/e4d52056-d481-47ad-88c5-874c70bab242/11070385915.png",
+          "quad": [
+            [
+              2,
+              2
+            ],
+            [
+              1432,
+              2
+            ],
+            [
+              1432,
+              1421
+            ],
+            [
+              2,
+              1421
+            ]
+          ],
+          "originalSize": [
+            1434,
+            1423
+          ],
+          "sourceFile": "e4d5_0_f.png",
+          "sha256": "7391aa4111b0f7cbcea07fc82498310a98dde6d146f16e0d1e38353dd1833481"
+        },
+        "back": {
+          "url": "https://coverartarchive.org/release/e4d52056-d481-47ad-88c5-874c70bab242/11070405666.png",
+          "quad": [
+            [
+              70,
+              1
+            ],
+            [
+              1699,
+              1
+            ],
+            [
+              1699,
+              1407
+            ],
+            [
+              70,
+              1407
+            ]
+          ],
+          "originalSize": [
+            1772,
+            1408
+          ],
+          "sourceFile": "e4d5_1_f.png",
+          "sha256": "fb0bbf21d67eb841ac92d71c8876de98cb08148c5b6f53faec142bea588d5cba"
+        },
+        "spine": {
+          "url": "https://coverartarchive.org/release/e4d52056-d481-47ad-88c5-874c70bab242/11070405666.png",
+          "quad": [
+            [
+              1771,
+              1
+            ],
+            [
+              1771,
+              1407
+            ],
+            [
+              1704,
+              1407
+            ],
+            [
+              1704,
+              1
+            ]
+          ],
+          "originalSize": [
+            1772,
+            1408
+          ],
+          "sourceFile": "e4d5_1_f.png",
+          "sha256": "fb0bbf21d67eb841ac92d71c8876de98cb08148c5b6f53faec142bea588d5cba"
+        }
+      },
+      "pixels": {
+        "front": [
+          1430,
+          1419
+        ],
+        "thumb": [
+          320,
+          318
+        ],
+        "back": [
+          1629,
+          1406
+        ],
+        "spine": [
+          1406,
+          67
+        ]
+      },
+      "front": "ost11-front.webp",
+      "thumb": "ost11-thumb.webp",
+      "back": "ost11-back.webp",
+      "spine": "ost11-spine.webp"
+    },
+    {
+      "id": "ost12",
+      "title": "Rewrite Original SoundTrack",
+      "catalog": "KSLA-0073~75",
+      "source": "https://musicbrainz.org/release/62f6496e-6dae-4596-86f0-472f20170e69/cover-art",
+      "note": "Key Sounds Label 三 CD。采用同一盒装版本的正面、Box Back 和印有 KSLA-0073~75 的 Box Side 侧标。",
+      "sources": {
+        "front": {
+          "url": "https://coverartarchive.org/release/62f6496e-6dae-4596-86f0-472f20170e69/27438770548.jpg",
+          "quad": [
+            [
+              2,
+              2
+            ],
+            [
+              1659,
+              2
+            ],
+            [
+              1659,
+              1462
+            ],
+            [
+              2,
+              1462
+            ]
+          ],
+          "originalSize": [
+            1662,
+            1465
+          ],
+          "sourceFile": "rewrite0.jpg",
+          "sha256": "28e86d5680eeae0ef3a773ae5a3a08944bee4decad6d6621c280535a65f243f3"
+        },
+        "back": {
+          "url": "https://coverartarchive.org/release/62f6496e-6dae-4596-86f0-472f20170e69/31348132494.jpg",
+          "quad": [
+            [
+              2,
+              2
+            ],
+            [
+              1659,
+              2
+            ],
+            [
+              1659,
+              1497
+            ],
+            [
+              2,
+              1497
+            ]
+          ],
+          "originalSize": [
+            1662,
+            1500
+          ],
+          "sourceFile": "rewrite25.jpg",
+          "sha256": "3b955e73413d141494589cc094dedc29079cd676a72328b3ae69b1798b8eb047"
+        },
+        "spine": {
+          "url": "https://coverartarchive.org/release/62f6496e-6dae-4596-86f0-472f20170e69/31348133568.jpg",
+          "quad": [
+            [
+              229,
+              7
+            ],
+            [
+              229,
+              1521
+            ],
+            [
+              6,
+              1521
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "originalSize": [
+            240,
+            1528
+          ],
+          "sourceFile": "rewrite27.jpg",
+          "sha256": "f1a621ed9cff875bebaa200dbd2482dd1f8c120137eae2b5ac9cde16b250ac38"
+        }
+      },
+      "pixels": {
+        "front": [
+          1657,
+          1460
+        ],
+        "thumb": [
+          320,
+          282
+        ],
+        "back": [
+          1657,
+          1495
+        ],
+        "spine": [
+          1514,
+          223
+        ]
+      },
+      "front": "ost12-front.webp",
+      "thumb": "ost12-thumb.webp",
+      "back": "ost12-back.webp",
+      "spine": "ost12-spine.webp"
+    },
+    {
+      "id": "ost13",
+      "title": "Tomoyo After Original SoundTrack",
+      "catalog": "KSLA-0020",
+      "source": "https://musicbrainz.org/release/bd6343d6-6b85-4356-a13b-a3aeca20fa7a/cover-art",
+      "note": "Key Sounds Label，原始背卡包含双侧脊和封底曲序，封面使用同版折页封面原始扫描。",
+      "sources": {
+        "front": {
+          "url": "https://coverartarchive.org/release/bd6343d6-6b85-4356-a13b-a3aeca20fa7a/26949059602.jpg",
+          "quad": [
+            [
+              1,
+              1
+            ],
+            [
+              1393,
+              1
+            ],
+            [
+              1393,
+              1400
+            ],
+            [
+              1,
+              1400
+            ]
+          ],
+          "originalSize": [
+            1396,
+            1404
+          ],
+          "sourceFile": "tomoyo1.jpg",
+          "sha256": "24fc374fb6f7b93dab2c946dfe94bc8ebc255088aa701826edc20c597be6c4e5"
+        },
+        "back": {
+          "url": "https://coverartarchive.org/release/bd6343d6-6b85-4356-a13b-a3aeca20fa7a/26949074153.jpg",
+          "quad": [
+            [
+              54,
+              4
+            ],
+            [
+              1667,
+              4
+            ],
+            [
+              1667,
+              1376
+            ],
+            [
+              54,
+              1376
+            ]
+          ],
+          "originalSize": [
+            1748,
+            1382
+          ],
+          "sourceFile": "tomoyo17.jpg",
+          "sha256": "bc80fe569dde7c9e2571f5e765dbe921f8d09c1c45d4a64fe271ea5b216e1267"
+        },
+        "spine": {
+          "url": "https://coverartarchive.org/release/bd6343d6-6b85-4356-a13b-a3aeca20fa7a/26949074153.jpg",
+          "quad": [
+            [
+              1738,
+              1
+            ],
+            [
+              1738,
+              1375
+            ],
+            [
+              1672,
+              1375
+            ],
+            [
+              1672,
+              1
+            ]
+          ],
+          "originalSize": [
+            1748,
+            1382
+          ],
+          "sourceFile": "tomoyo17.jpg",
+          "sha256": "bc80fe569dde7c9e2571f5e765dbe921f8d09c1c45d4a64fe271ea5b216e1267"
+        }
+      },
+      "pixels": {
+        "front": [
+          1392,
+          1399
+        ],
+        "thumb": [
+          318,
+          320
+        ],
+        "back": [
+          1613,
+          1372
+        ],
+        "spine": [
+          1374,
+          66
+        ]
+      },
+      "front": "ost13-front.webp",
+      "thumb": "ost13-thumb.webp",
+      "back": "ost13-back.webp",
+      "spine": "ost13-spine.webp"
+    },
+    {
+      "id": "ost14",
+      "title": "Kud Wafter Original SoundTrack",
+      "catalog": "KSLA-0057",
+      "source": "https://musicbrainz.org/release/644aeaa9-13c3-4b7f-98de-410d614b12a3/cover-art",
+      "note": "Key Sounds Label 2010 年游戏初回特典 CD，蓝紫天空封面、晚霞曲目封底、右侧原版渐变色侧脊与 KSLA-0057 编号。",
+      "sources": {
+        "front": {
+          "url": "https://coverartarchive.org/release/644aeaa9-13c3-4b7f-98de-410d614b12a3/30214440304.jpg",
+          "quad": [
+            [
+              3,
+              2
+            ],
+            [
+              1183,
+              2
+            ],
+            [
+              1183,
+              1191
+            ],
+            [
+              3,
+              1191
+            ]
+          ],
+          "originalSize": [
+            1185,
+            1195
+          ],
+          "sourceFile": "kud0.jpg",
+          "sha256": "1841878e5080da4563000453d0d9d89adaa5d43faa4a748ee276e43766689afb"
+        },
+        "back": {
+          "url": "https://coverartarchive.org/release/644aeaa9-13c3-4b7f-98de-410d614b12a3/30214440979.jpg",
+          "quad": [
+            [
+              84,
+              23
+            ],
+            [
+              1441,
+              23
+            ],
+            [
+              1441,
+              1190
+            ],
+            [
+              84,
+              1190
+            ]
+          ],
+          "originalSize": [
+            1527,
+            1211
+          ],
+          "sourceFile": "kud1.jpg",
+          "sha256": "cbd4b9a4ad65afa91ad27dedb985cd8297a63cac0d398f3336bfa67402e3986c"
+        },
+        "spine": {
+          "url": "https://coverartarchive.org/release/644aeaa9-13c3-4b7f-98de-410d614b12a3/30214440979.jpg",
+          "quad": [
+            [
+              1503,
+              23
+            ],
+            [
+              1503,
+              1192
+            ],
+            [
+              1449,
+              1192
+            ],
+            [
+              1449,
+              23
+            ]
+          ],
+          "originalSize": [
+            1527,
+            1211
+          ],
+          "sourceFile": "kud1.jpg",
+          "sha256": "cbd4b9a4ad65afa91ad27dedb985cd8297a63cac0d398f3336bfa67402e3986c"
+        }
+      },
+      "pixels": {
+        "front": [
+          1180,
+          1189
+        ],
+        "thumb": [
+          318,
+          320
+        ],
+        "back": [
+          1357,
+          1167
+        ],
+        "spine": [
+          1169,
+          54
+        ]
+      },
+      "front": "ost14-front.webp",
+      "thumb": "ost14-thumb.webp",
+      "back": "ost14-back.webp",
+      "spine": "ost14-spine.webp"
+    }
+  ],
+  "processing": "WebP Q95. Quads use source pixels, ordered TL TR BR BL in display orientation."
+}
