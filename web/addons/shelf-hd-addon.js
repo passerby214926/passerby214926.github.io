@@ -1,3 +1,4 @@
+import {fetchWithRetry} from '../network.js'
 import {loadCatalog,printURL} from './case-catalog.js?v=8.7b4'
 
 // Physical ink, never a camera-facing sprite. The room Z buffer still owns
@@ -274,9 +275,8 @@ export function install(room){
       const ff=(row.source==='books'?catalog.books:catalog.games).get(row.id)
       const relative=ff?.box?.[row.face]||(row.face==='front'?ff?.file:null)
       if(!relative)throw Error('馆藏缺少图面 '+row.key)
-      const response=await fetch(printURL(relative),{cache:'force-cache'})
-      if(!response.ok)throw Error('读取图面失败 '+row.key)
-      bitmap=await createImageBitmap(await response.blob(),{imageOrientation:'flipY',premultiplyAlpha:'none'})
+      bitmap=await fetchWithRetry(printURL(relative),{cache:'force-cache',priority:'low'},async res=>
+        createImageBitmap(await res.blob(),{imageOrientation:'flipY',premultiplyAlpha:'none'}))
       if(disposed||!focused.has(row)||!reserve()){bitmap.close();return}
       const t=new T.Texture(bitmap)
       t.flipY=false;t.colorSpace=T.SRGBColorSpace
@@ -293,6 +293,7 @@ export function install(room){
       ctx.wake()
     }catch(e){
       failed.add(row.key)
+      setTimeout(()=>{failed.delete(row.key);if(!disposed)pump()},15000)
       bitmap?.close()
       if(!disposed)ctx.notify('保留原始印刷 · '+row.id)
     }finally{
@@ -346,7 +347,7 @@ export function install(room){
     if(focused.size&&!requested){
       requested=true
       loadCatalog().then(data=>{if(!disposed){catalog=data;pump()}}).catch(()=>{
-        if(!disposed)ctx.notify('收藏图面暂不可用')
+        if(!disposed){ctx.notify('收藏图面暂不可用');setTimeout(()=>{requested=false;signature=''},15000)}
       })
     }
     pump()

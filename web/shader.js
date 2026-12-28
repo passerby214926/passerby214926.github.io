@@ -82,7 +82,7 @@ uniform sampler2DArray detailLightMaps,detailDepthMaps;
 uniform sampler2DArray filmGlow;
 uniform float filmTime,filmStrength,twilight;
 uniform bool splitAtlas;
-uniform float tierMix;
+uniform float tierMix,previewFace,previewSlice,previewMix;
 uniform float insetMix[ROOM_INSETS];
 uniform mat3 axes;
 uniform int insetCount;
@@ -431,7 +431,9 @@ void main(){
     vec3 background=vec3(0.);
     if(splitAtlas&&p.z>=3.)background=lighting(extraLightMaps,vec3(p.xy,p.z-3.),cone);
     else background=lighting(lightMaps,p,cone);
-    if(tierMix<1.)background=mix(incident(previousMaps,p),background,tierMix);
+    if(p.z==previewFace)
+      background=mix(background,lighting(extraLightMaps,vec3(p.xy,previewSlice),cone),previewMix);
+    if(tierMix<1.&&p.z!=previewSlice)background=mix(incident(previousMaps,p),background,tierMix);
     c+=leftover*background;
   }
   if(fanFill>0.){

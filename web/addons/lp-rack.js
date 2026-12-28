@@ -1,10 +1,12 @@
+import {fetchWithRetry} from '../network.js'
+import {printLoader} from '../network.js'
 import {displaySleeve} from './lp-display.js?v=8.7b21.lp3'
 
 // The two bays in studio/vinyl.py use different setback depths. The index
 // tabs remain reachable above the record and the foreground crate.
 export async function attachRack(ctx,room,hand){
   const T=ctx.THREE,light=ctx.lightUniforms
-  const response=await fetch(new URL('../art/lp/records.json?v=8.7b4',import.meta.url))
+  const response=await fetchWithRetry(new URL('../art/lp/records.json?v=8.7b4',import.meta.url))
   if(!response.ok)throw Error('唱片目录不可用')
   const rows=(await response.json()).slice(0,24)
   const entries=new Map(),off=[],owned=new Set(),nodes=[]
@@ -125,7 +127,7 @@ export async function attachRack(ctx,room,hand){
     label.position.set(1.11,.482,origin-side*.63*fit)
     const click=()=>open(tabId)
     ctx.registerPick(tabId,label,{label:tabTitle,onClick:click,onHover:on=>{label.material.userData.h.value=on?1:0}})
-    const maps=new Map(),loader=new T.TextureLoader()
+    const maps=new Map(),loader=printLoader(T,'high')
     const shape=keep(new T.PlaneGeometry(.222,.222))
 
     const home=new T.Matrix4().makeRotationY(-Math.PI*.5).setPosition(label.position)

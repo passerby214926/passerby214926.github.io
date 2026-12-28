@@ -1,3 +1,4 @@
+import {loadPrint} from '../network.js'
 import {cutSleeve} from './lp-paper.js?v=8.7b21.lp3'
 import {textureURL} from '../art/hires.js?v=8.7b16'
 
@@ -28,14 +29,18 @@ export function displaySleeve(ctx,root,{front,back,spine,obi,color,disc=true}){
   const T=ctx.THREE,l=ctx.lightUniforms,lift={value:0}
   const owned=new Set(),pending=[]
   const keep=o=>(owned.add(o),o)
+  const prints=new Map()
   function print(url){
-    let map
-    pending.push(new Promise((resolve,reject)=>{
-      map=keep(new T.TextureLoader().load(url,()=>{ctx.wake();resolve()},undefined,reject))
-    }))
+    const map=keep(new T.Texture())
     map.colorSpace=T.SRGBColorSpace
     map.anisotropy=Math.min(16,ctx.renderer.capabilities.getMaxAnisotropy())
+    prints.set(map,url)
+    pending.push(loadPrint(T,url,obi?'low':'high',map).then(()=>ctx.wake()))
     return map
+  }
+  function promote(){
+    for(const [map,url] of prints)if(!map.image)
+      loadPrint(T,url,'high',map).then(()=>ctx.wake(),()=>ctx.notify('封套暂未载入'))
   }
   const maps={front:print(textureURL(front)),back:print(textureURL(back)),spine:spine&&keep(foldPrint(T,spine)),obi}
   const stock={edge:'#ab9675',spine:color,inside:'#423631',liner:'#776d60',rim:'#15141a'}
@@ -94,6 +99,6 @@ export function displaySleeve(ctx,root,{front,back,spine,obi,color,disc=true}){
     const o=new T.Mesh(g,satin('rim'));o.rotation.x=Math.PI/2
     o.name='Inner pressing';root.add(o)
   }
-  return {lift,ready:Promise.all(pending).catch(()=>ctx.notify('封套图读取失败')),
+  return {lift,promote,ready:Promise.all(pending).catch(()=>ctx.notify('封套图读取失败')),
     dispose(){root.clear();for(const o of owned)o.dispose()}}
 }

@@ -236,7 +236,6 @@ export function install(room){
   }
   async function init(context){
     ctx=context
-    const parts=await ctx.partsReady
     if(disposed)return
     T=ctx.THREE
     rot=new T.Quaternion();restQ=rot.clone();tilt=rot.clone()
@@ -246,25 +245,6 @@ export function install(room){
     prewarm(pass.material)
     input=createControls(ctx,room,()=>held,{roots,close,reset,setLid,reduced},events.signal)
     printing=createPrinting(T)
-    for(const id of Object.keys(extent)){
-      const part=ctx.meta.animatedParts[id],root=parts.getPart(id)
-      const lid=part.hinge&&parts.getPart('topLid')
-      const shelf=id==='cassette'||id==='pocketRadio'
-      const finish=finishObject(ctx,root,part,printing)
-      const options={...part}
-      if(lid){
-        // Hinge height belongs to the new thin shell, not the legacy meta.
-        const y=parts.getPart('bottomBody').position.y
-        options.homeMatrix=part.homeMatrix.slice()
-        options.homeMatrix[13]=y
-        options.hinge={...part.hinge,pivot:[part.pivot[0],y,part.pivot[2]],camLift:.0075}
-      }
-      register(id,{...options,root,lid,lidPosition:lid?.position.clone(),
-        finish,size:extent[id],tilt:homeTilt[id],
-        onTap:id==='nds'?hit=>room.ndsAPI?.tap(hit):finish.tune?.tap,
-        onKey:id==='nds'?key=>room.ndsAPI?.key(key):undefined,
-        exit:shelf?[-.212,0,0]:[0,.131,0]})
-    }
     ctx.setInspectAPI({
       register,open,replace,cycle,close,reset,getScreens,setScreen,setLid,render,prewarm,setTitle:input.title,
       get active(){return !!held},get activeId(){return held?.item.id||null},
@@ -286,4 +266,27 @@ export function install(room){
     ctx?.setInspectAPI(null)
   }
   room.registerAddon('inspect',{init,update,dispose})
+  room.registerAddon('handParts',{async init(context){
+    const parts=await context.partsReady
+    if(disposed)return
+    for(const id of Object.keys(extent)){
+      const part=ctx.meta.animatedParts[id],root=parts.getPart(id)
+      const lid=part.hinge&&parts.getPart('topLid')
+      const shelf=id==='cassette'||id==='pocketRadio'
+      const finish=finishObject(ctx,root,part,printing)
+      const options={...part}
+      if(lid){
+        // Hinge height belongs to the new thin shell, not the legacy meta.
+        const y=parts.getPart('bottomBody').position.y
+        options.homeMatrix=part.homeMatrix.slice()
+        options.homeMatrix[13]=y
+        options.hinge={...part.hinge,pivot:[part.pivot[0],y,part.pivot[2]],camLift:.0075}
+      }
+      register(id,{...options,root,lid,lidPosition:lid?.position.clone(),
+        finish,size:extent[id],tilt:homeTilt[id],
+        onTap:id==='nds'?hit=>room.ndsAPI?.tap(hit):finish.tune?.tap,
+        onKey:id==='nds'?key=>room.ndsAPI?.key(key):undefined,
+        exit:shelf?[-.212,0,0]:[0,.131,0]})
+    }
+  }})
 }

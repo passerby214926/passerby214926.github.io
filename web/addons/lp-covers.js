@@ -169,7 +169,7 @@ function createJacket(ctx,def,pose){
     if(o.material)for(const mat of [o.material].flat())programs.add(mat)
   })
   ctx.inspectAPI.prewarm(...programs)
-  return {root,visible,lift,turn,dispose(){
+  return {root,visible,lift,turn,promote:jacket.promote,dispose(){
     jacket.dispose();root.removeFromParent();hole.removeFromParent()
     for(const resource of disposables)resource.dispose()
   }}
@@ -199,7 +199,7 @@ export function install(room){
         root:jacket.root,label:title,subheading:sub+'　/　33',case3d:true,pick:false,
         homeMatrix:grip.toArray(),size:pose.width,fitHeight:.627,fitRatio:sign>0?1.53:1,
         exit:[-.114,.035,0],tilt:[-.049,.205],
-        onOpen(){current=id;jacket.visible(true)},
+        onOpen(){current=id;jacket.promote();jacket.visible(true)},
         onProgress(t){jacket.lift.value=t;if(!t)jacket.root.getObjectByName('Sakura · display pressing')?.position.set(.17,0,0)},
         onFrame:jacket.turn,
         onClose(){

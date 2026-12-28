@@ -1,3 +1,4 @@
+import {fetchWithRetry,loadPrint} from '../network.js'
 import {printSample,stock,finishPrint} from './drawer-prints.js?v=8.7b15'
 
 // Units are metres in Three.js Y-up space. The data origin for each item is
@@ -85,7 +86,7 @@ export function install(room){
   let ctx,disposed=false,revision=0
   const request=new AbortController()
   const definition=async()=>{
-    const r=await fetch(configURL,{cache:'no-store',signal:request.signal})
+    const r=await fetchWithRetry(configURL,{cache:'no-store',signal:request.signal})
     if(!r.ok)throw Error('drawers.json '+r.status)
     const data=await r.json()
     if(!data.drawers||typeof data.drawers!=='object')throw Error('缺少 drawers')
@@ -107,7 +108,8 @@ export function install(room){
     const d=rows.get(id)
     if(!d||disposed)return false
     if(want&&room.inspectAPI?.active)return false
-    if(want&&!d.open&&d.mount.children.length===0&&d.empty)ctx.notify(d.empty)
+    if(want&&d.deferred)reveal(d)
+    else if(want&&!d.open&&!d.loading&&d.mount.children.length===0&&d.empty)ctx.notify(d.empty)
     if(!want&&pending?.row===d)pending=null
     if(!want&&d.items.some(item=>(item.hand||item.inspect&&item.id)===room.inspectAPI?.activeId))room.inspectAPI.restoreNow()
     d.open=want
@@ -157,9 +159,9 @@ export function install(room){
     if(spec.type==='glb'){
       const path=spec.model||spec.src||spec.path
       if(!path)throw Error('缺少 GLB 路径')
-      external=await ctx.loadModel(path)
+      external=await ctx.loadModel(path,true)
     }else if(spec.texture){
-      tex=await new T.TextureLoader().loadAsync(new URL(spec.texture,web).href)
+      tex=await loadPrint(T,new URL(spec.texture,web),'low')
       tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
     }else tex=printSample(T,spec.type)
     const {anchor:object,print}=mountItem(ctx,{...spec,id},tex,external)
@@ -215,9 +217,24 @@ export function install(room){
     }
     sync(row)
   }
+  function reveal(row){
+    const spec=row.deferred,epoch=revision
+    if(!spec)return row.loading
+    row.deferred=null
+    const task=contents(row,spec,epoch).catch(()=>{
+      if(epoch===revision&&!disposed){
+        row.deferred=spec
+        ctx.notify('藏品暂时未载入，重新拉开即可重试')
+      }
+    }).finally(()=>{if(row.loading===task)row.loading=null;ctx.wake()})
+    row.loading=task
+    return task
+  }
   async function populate(data,epoch){
     await Promise.all([...rows.values()].map(async row=>{
-      try{await contents(row,data[row.id],epoch)}
+      const spec=data[row.id]
+      row.deferred=!row.open&&spec?.items?.some(i=>i.type==='glb')?spec:null
+      try{await contents(row,row.deferred?{...spec,items:[]}:spec,epoch)}
       catch{
         if(disposed||epoch!==revision)return
         if(!row.off)await contents(row,{name:data[row.id]?.name,items:[]},epoch)
@@ -227,11 +244,13 @@ export function install(room){
     ctx.wake?.()
   }
   const api={
+    ensureItems:id=>reveal(rows.get(id)),
     open:id=>setOpen(id,true),close:id=>setOpen(id,false),toggle:id=>setOpen(id,!rows.get(id)?.open),
     // Compatibility with older directory links. Never reparent a whole drawer.
     present:id=>setOpen(id,true),
     inspect(id,itemId){
       const row=rows.get(id)
+      if(row?.deferred||row?.loading)return room.hifiAPI?.open(itemId)??false
       return !!row&&examine(row,row.items.find(item=>item.id===itemId))
     },
     getMountGroup:id=>rows.get(id)?.mount??null,
@@ -239,7 +258,7 @@ export function install(room){
       const row=rows.get(id)
       if(!row)return null
       const {open,progress,model,mount,items}=row
-      return {id,name:row.name,empty:row.empty,open,progress,moving:progress!==Number(open),model,mount,
+      return {id,name:row.name,loading:!!row.loading,empty:row.empty,open,progress,moving:progress!==Number(open),model,mount,
         items:items.map(i=>({id:i.id,type:i.type,inspect:i.inspect,title:i.title,body:i.body,image:i.image,object:i.object}))}
     },
     async reload(){

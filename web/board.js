@@ -1,3 +1,4 @@
+import {printLoader} from './network.js'
 import {displayInk} from './addons/display-ink.js?v=8.7b2'
 import {textureURL} from './art/hires.js?v=8.7b16'
 import * as T from './vendor/three.module.min.js'
@@ -50,7 +51,7 @@ export function createBoard(scene,meta,light,renderer){
   const horizontal=br.clone().sub(bl),vertical=tl.clone().sub(bl)
   const right=horizontal.normalize(),up=vertical.normalize()
   const normal=right.clone().cross(up).normalize(),poses=meta.prints
-  const sheets=[],textures=new Map(),loader=new T.TextureLoader()
+  const sheets=[],textures=new Map(),loader=printLoader(T)
   // Metallic tacks and paper edges follow their exact Blender transforms.
   const pins=new T.InstancedMesh(new T.SphereGeometry(.00982,24,16),new T.ShaderMaterial({
     uniforms:{night:light.night,lamp:light.lamp,gal:light.gal},
@@ -113,11 +114,16 @@ export function createBoard(scene,meta,light,renderer){
   }
   if(pins.count)scene.add(pins)
   // Each physical print uses a distinct full-resolution source.
-  function load(){
+  function load(selected){
     for(const mesh of sheets){
       const item=mesh.userData.item
-      if(textures.has(item.id))continue
-      const tex=loader.load(textureURL(original(item)),image=>{
+      if(selected&&selected!==item.id)continue
+      if(textures.has(item.id)){
+        const current=textures.get(item.id)
+        if(!selected||current.image||current.userData.promoted)continue
+        current.userData.promoted=true
+      }
+      const tex=(selected?printLoader(T,'high'):loader).load(textureURL(original(item)),image=>{
         image.colorSpace=T.SRGBColorSpace
         image.anisotropy=anisotropy
         for(const other of sheets){
@@ -125,11 +131,12 @@ export function createBoard(scene,meta,light,renderer){
           other.material.uniforms.image.value=image
           other.visible=true
         }
-      })
-      textures.set(item.id,tex)
+      },null,()=>setTimeout(()=>textures.delete(item.id),15000))
+      tex.userData.promoted=!!selected; textures.set(item.id,tex)
     }
   }
   function update(hover,selected,ease){
+    if(selected&&!selected.visible)load(selected.userData.item.id)
     for(const mesh of sheets){
       if(!mesh.visible)continue
       const {highlight,fade}=mesh.material.uniforms
@@ -168,7 +175,7 @@ export function createBoard(scene,meta,light,renderer){
 // The die-cut profiles and gloss are in the Cycles passes. Only the ink
 // gets a matched higher-resolution surface when the shelf enters view.
 export function shelfInk(scene,meta,light,renderer){
-  const loader=new T.TextureLoader()
+  const loader=printLoader(T,'high')
   let loaded=false,rackLoaded=false
   function add(pose){
     const shape=pose.kind==='badges'?1:0,carton=pose.kind==='console'
@@ -293,10 +300,10 @@ export function bedsideInk(scene,quad,entry,light,probe){
     uniforms.slice.value=6*Math.max(probe.slot,0)
     if(near&&!requested){
       requested=true
-      new T.TextureLoader().load(textureURL(original(entry)),t=>{
+      printLoader(T,'high').load(textureURL(original(entry)),t=>{
         t.colorSpace=T.SRGBColorSpace
         uniforms.image.value=t
-      })
+      },null,()=>setTimeout(()=>{requested=false},15000))
     }
     sheet.visible=near&&!!uniforms.image.value
     if(sheet.visible)uniforms.fade.value+=(.96*probe.fade-uniforms.fade.value)*ease

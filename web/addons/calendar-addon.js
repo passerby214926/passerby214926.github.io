@@ -1,3 +1,4 @@
+import {fetchWithRetry} from '../network.js'
 // One sheet for both the illustration and the dates. The wire is part
 // of the existing panorama. Measurements are in metres below that wire.
 const names=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER']
@@ -216,7 +217,7 @@ export function install(room){
   async function init(c){
     ctx=c
     const T=c.THREE,[tl,tr,,bl]=c.meta.quads.calendar
-    const response=await fetch(new URL('art/calendar/sources.json?v=8.7b21.1',assets))
+    const response=await fetchWithRetry(new URL('art/calendar/sources.json?v=8.7b21.1',assets))
     if(!response.ok)throw Error('calendar artwork '+response.status)
     rows=await response.json()
     if(dead)return

@@ -1,3 +1,4 @@
+import {fetchWithRetry} from '../network.js'
 // The hand, the source jacket and the occupied drive are separate states.
 // A pending request only becomes physical when the held copy is home.
 import {createDeskStack} from './desk-stack.js?v=8.7b10'
@@ -225,10 +226,10 @@ export function install(room){
   }
   async function init(c){
     ctx=c;T=c.THREE
-    const config=await (await fetch(catalogue,{cache:'no-cache'})).json()
+    const config=await (await fetchWithRetry(catalogue,{cache:'no-cache'})).json()
     rows=config.discs
     if(!rows?.length||new Set(rows.map(r=>r.id)).size!==rows.length)throw Error('桌面游戏条目缺失或重复')
-    const [holder,machine,template]=await Promise.all([c.inspectReady,c.loadModel(config.drive),c.loadModel(config.box)])
+    const [holder,machine,template]=await Promise.all([c.handReady,c.loadModel(config.drive),c.loadModel(config.box)])
     if(dead){c.disposeModel(machine);c.disposeModel(template);return}
     hand=holder;drive=machine
     drive.traverse(o=>{

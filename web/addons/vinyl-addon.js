@@ -1,3 +1,4 @@
+import {fetchWithRetry} from '../network.js'
 import {createVinylPicker} from './vinyl-picker.js?v=8.7b5'
 import {tracks} from '../config.js?v=7.4'
 
@@ -496,7 +497,7 @@ export function install(room){
     stage={v0:point(0,0,0),v1:point(0,0,0),v2:point(0,0,0),b:point(.938,1.107,-.043)}
     rimDepth=makeCrateDepth(slots[0])
     picker=createVinylPicker({select:pickerSelect,songs:id=>ctx.player.recordSongs(id)})
-    const res=await fetch(albumPath,{cache:'no-cache'})
+    const res=await fetchWithRetry(albumPath,{cache:'no-cache'})
     if(!res.ok)throw Error('无法载入唱片清单')
     const data=await res.json()
     await ctx.player.ready

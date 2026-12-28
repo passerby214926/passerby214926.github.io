@@ -58,7 +58,7 @@ export function install(room){
   async function init(context){
     ctx=context
     const T=ctx.THREE
-    ;[hand,model]=await Promise.all([ctx.inspectReady,ctx.loadModel('models/parts/stormglass.glb')])
+    ;[hand,model]=await Promise.all([ctx.handReady,ctx.loadModel('models/parts/stormglass.glb')])
     if(dead){ctx.disposeModel(model);return}
     const q=ctx.meta.quads.stormglass
     root=new T.Group();root.name='SHIO'

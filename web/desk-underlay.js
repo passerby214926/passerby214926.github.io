@@ -73,7 +73,7 @@ function build(meta,{key:plate,rect:[L,R,U,B],transition}){
         return data
       }finally{image.close()}
     })())
-    const clean=await images.get(k)
+    const clean=await images.get(k).catch(err=>{images.delete(k);throw err})
     for(let j=0;j<list.length;j+=3){
       const dest=list[j],source=list[j+1]
       if(depth){bytes[dest]=clean[source];bytes[dest+1]=clean[source+1];continue}
@@ -84,6 +84,7 @@ function build(meta,{key:plate,rect:[L,R,U,B],transition}){
   return patch
 }
 export async function fillSeam(meta,face,n,k,bytes,load){
+  if(n<1024&&!meta.insets?.[face])return
   const targets=byFace.get(face)
   if(!targets)return
   if(!cache.has(meta))cache.set(meta,new Map())

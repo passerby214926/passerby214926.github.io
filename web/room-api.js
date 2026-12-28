@@ -1,20 +1,43 @@
+import {fetchWithRetry,readJSON} from './network.js'
 import * as T from './vendor/three.module.min.js'
 import {GLTFLoader} from './vendor/GLTFLoader.js'
 import {makeLighting} from './room-lighting.js?v=8.7b19'
 
 const base=new URL('.',import.meta.url)
 const gltf=new GLTFLoader()
-const modelQueue=[]
-let modelReads=0
-async function loadModel(path){
-  if(modelReads>=3)await new Promise(resolve=>modelQueue.push(resolve))
-  modelReads++
-  try{
-    const url=new URL(path,base)
-    if(url.href.startsWith(new URL('models/',base).href))url.searchParams.set('rig',url.href.startsWith(new URL('models/vinyls/',base).href)?'87b21lp3':'87b18')
-    return (await gltf.loadAsync(url.href)).scene
+// Hold off-screen meshes until the first sharp face, or a turn toward them.
+// A closed drawer never schedules the instruments inside it.
+const desk=/\/(window_sashes|keyboard|tea_glass|dvd_drive|desk_game_[^/]+|ost_stack|ivy_foliage|stormglass|windchime|pencils|nds|notebook|musicbox)\.glb$/
+const queues=[[],[],[]]
+let reads=0,visible=false,records=false
+function pump(){
+  const limit=matchMedia('(pointer:coarse)').matches?3:5
+  while(reads<limit){
+    const job=queues[0].shift()||(visible&&queues[1].shift())||(records&&queues[2].shift())
+    if(!job)return
+    reads++
+    job()
   }
-  finally{modelReads--;modelQueue.shift()?.()}
+}
+function allowModels(side,crate){
+  if((side&&!visible)||(crate&&!records)){
+    visible||=side;records||=crate;pump()
+  }
+}
+async function loadModel(path,immediate=false){
+  const url=new URL(path,base)
+  const vinyl=url.href.startsWith(new URL('models/vinyls/',base).href)
+  if(url.href.startsWith(new URL('models/',base).href))url.searchParams.set('rig',vinyl?'87b21lp3':'87b18')
+  const tier=vinyl?2:desk.test(url.pathname)?0:1
+  if(!immediate)await new Promise(resolve=>{queues[tier].push(resolve);queueMicrotask(pump)})
+  try{
+    const data=await fetchWithRetry(url,{priority:immediate?'high':'low'},async r=>{
+      const bytes=await r.arrayBuffer()
+      if(bytes.byteLength<12||new DataView(bytes).getUint32(8,true)!==bytes.byteLength)throw Error('Incomplete GLB')
+      return bytes
+    })
+    return (await gltf.parseAsync(data,new URL('.',url).href)).scene
+  }finally{if(!immediate){reads--;pump()}}
 }
 const layers=['base','sunset','night','lamp','crt','gal']
 function disposeModel(root){
@@ -121,9 +144,7 @@ export function createRoom({scene,camera,renderer,meta,lightUniforms,player,noti
     return true
   }
   async function reloadInteractions(){
-    const res=await fetch(new URL('interactions.json',base),{cache:'no-store'})
-    if(!res.ok)throw Error('interactions.json '+res.status)
-    const next=await res.json()
+    const next=await readJSON(new URL('interactions.json',base),{cache:'no-cache'})
     if(!next||Array.isArray(next)||typeof next!=='object')throw TypeError('invalid interactions.json')
     interactions=next
   }
@@ -133,7 +154,8 @@ export function createRoom({scene,camera,renderer,meta,lightUniforms,player,noti
     get drawerAPI(){return drawerAPI},get partAPI(){return partAPI},
     get vinylAPI(){return vinylAPI},setVinylAPI(v){vinylAPI=v},
     setPostersAPI(api){postersAPI=api},
-    get inspectReady(){return plugins.get('inspect').ready.then(()=>inspectAPI)},
+    get handReady(){return plugins.get('inspect').ready.then(()=>inspectAPI)},
+    get inspectReady(){return Promise.all([this.handReady,plugins.get('handParts').ready]).then(()=>inspectAPI)},
     get partsReady(){
       const plugin=plugins.get('parts')
       if(!plugin)throw Error('请先注册动件插件')
@@ -172,6 +194,10 @@ export function createRoom({scene,camera,renderer,meta,lightUniforms,player,noti
     return off
   }
   function tick(dt,state){
+    const {frontResolution,resolution,targetResolution,streamError}=renderer.domElement.dataset
+    const angle=Math.abs(Math.atan2(Math.sin(state.yaw),Math.cos(state.yaw)))
+    const full=resolution===targetResolution
+    allowModels(full||+frontResolution>=1024||angle>.63||!!streamError,full||Math.sin(state.yaw)>.57||!!streamError)
     const lights=lightState()
     const revision=layers.map(k=>Math.round(lights[k]*1000)).join('/')
     state.lights=lights
@@ -205,8 +231,11 @@ export function createRoom({scene,camera,renderer,meta,lightUniforms,player,noti
   return {api,click,hover,pick,name,tick,overridden:id=>hooks.has(id),replaced:id=>!!hooks.get(id)?.plane,
     async start(install){
       try{
-        await reloadInteractions()
-        await install(api)
+        const config=reloadInteractions()
+        install(api)
+        await plugins.get('cinema').ready
+        api.cinemaAPI.start()
+        await config
         await Promise.all(Array.from(plugins.values(),r=>r.ready))
         complete(api)
       }catch(e){failed(e);throw e}

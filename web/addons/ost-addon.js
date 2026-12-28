@@ -1,11 +1,13 @@
+import {fetchWithRetry} from '../network.js'
+import {loadPrint} from '../network.js'
 // Upright and stacked jewel cases. The whole print run uses one mould and the
 // same bevel, hinge, aluminium and clear polystyrene materials.
 const base=new URL('../art/ost/',import.meta.url)
 export function install(room){
   const rows=[],off=[],cache=new Map()
-  let T,ctx,hand,group,loader,dead=false,held=null,hover=null
-  async function texture(file){
-    const tex=await loader.loadAsync(new URL(file,base).href)
+  let T,ctx,hand,group,dead=false,held=null,hover=null
+  async function texture(file,priority="low"){
+    const tex=await loadPrint(T,new URL(file,base),priority)
     tex.flipY=false;tex.colorSpace=T.SRGBColorSpace
     tex.anisotropy=Math.min(8,ctx.renderer.capabilities.getMaxAnisotropy())
     if(dead)tex.dispose()
@@ -20,7 +22,7 @@ export function install(room){
       for(const tex of entry.maps||[])tex.dispose()
     }
   }
-  function full(r){
+  function full(r,priority='high'){
     if(cache.has(r)){
       const hit=cache.get(r)
       cache.delete(r);cache.set(r,hit)
@@ -28,7 +30,7 @@ export function install(room){
     }
     const rec={}
     cache.set(r,rec);evict()
-    rec.job=Promise.all([texture(r.album.front),texture(r.album.back)]).then(maps=>{
+    rec.job=Promise.all([texture(r.album.front,priority),texture(r.album.back,priority)]).then(maps=>{
       if(dead||cache.get(r)!==rec){maps.forEach(t=>t.dispose());return false}
       rec.maps=maps
       ;[r.front.map,r.back.map]=maps
@@ -85,10 +87,10 @@ export function install(room){
     }))
   }
   async function init(context){
-    ctx=context;T=ctx.THREE;loader=new T.TextureLoader()
+    ctx=context;T=ctx.THREE
     const stack=ctx.meta.ostStack
     const [template,manifest,holder]=await Promise.all([ctx.loadModel(stack.model),
-      fetch(new URL('ost.json?v=8.7b7',base)).then(res=>res.json()),ctx.inspectReady])
+      fetchWithRetry(new URL('ost.json?v=8.7b7',base)).then(res=>res.json()),ctx.handReady])
     if(dead){ctx.disposeModel(template);return}
     hand=holder
     group=new T.Group();group.name='Summer soundtracks'
@@ -157,7 +159,7 @@ export function install(room){
       preload:id=>find(id)?full(find(id)):Promise.resolve(false),
       get status(){return {id:held?.id??null,hover:hover?.id??null,full:!!cache.get(held)?.maps,cached:cache.size}}
     }
-    full(rows.filter(r=>r.slot.pose!=='upright').at(-1));ctx.wake()
+    full(rows.filter(r=>r.slot.pose!=='upright').at(-1),'low');ctx.wake()
   }
   function update(dt){
     for(const r of rows){

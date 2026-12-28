@@ -1,3 +1,4 @@
+import {printLoader} from '../network.js'
 import * as T from '../vendor/three.module.min.js'
 import {textureURL} from '../art/hires.js?v=8.7b16'
 
@@ -13,7 +14,7 @@ export function displayInk(file,renderer,held=false){
     store.delete(file);store.set(file,map)
     return map
   }
-  const map=new T.TextureLoader().load(coarse&&!held?new URL('../'+file,import.meta.url).href:textureURL(file))
+  const map=printLoader(T,held?'high':'low').load(coarse&&!held?new URL('../'+file,import.meta.url).href:textureURL(file))
   map.colorSpace=T.SRGBColorSpace
   map.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy())
   store.set(file,map)

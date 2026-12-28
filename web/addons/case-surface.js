@@ -1,3 +1,4 @@
+import {loadPrint} from '../network.js'
 import {printURL} from './case-catalog.js?v=8.7b4'
 // The exported rectangles are TL, TR, BR, BL in the printed image's UV
 // space, including cartons on their side in the cabinet and horizontal books.
@@ -94,7 +95,7 @@ const fragmentShader=`
   uniform sampler2D ink;
   uniform vec3 stock;
   uniform vec2 span;
-  uniform float progress,night,lamp,gal,crt;
+  uniform float progress,night,lamp,gal,crt,awaiting,phase;
   uniform float hasInk,folded,leaf,fore,glossy,jewel,cover,head,framing,frontFit;
   float edge(float x,float w){
     float fw=max(.00003,.70*fwidth(x));
@@ -122,6 +123,13 @@ const fragmentShader=`
     // Never repeat a clamped row of the photo across the whole margin.
     if(framing>1.&&abs(t.x-.5)>.5)pigment=stock*.87+vec3(.045,.04,.035);
     vec3 base=mix(stock,pigment,hasInk);
+    if(awaiting>.5&&hasInk<.5){
+      float fibre=fract(52.982*fract(dot(st*920.,vec2(.06711,.005838))))-.5;
+      float rim=edge(mm-.004,.00036)+edge(mm-.0054,.00016);
+      float shine=1.-smoothstep(0.,.22,abs(st.x+.34*st.y+1.-mod(phase,2.6)));
+      base=mix(stock,pigment,step(.1,hasInk))*(.83+.096*fibre+.05*cos(33.*st.y-9.*st.x))
+           +vec3(1.,.78,.47)*(.03+.115*rim+.083*shine);
+    }
     if(folded>.5){
       vec3 paper=stock*.87+vec3(.083,.071,.058);
       float band=smoothstep(.0014,.0039,d.x)*smoothstep(.001,.0035,d.y);
@@ -174,7 +182,40 @@ export function makeCase(ctx,room,entry,shape){
   const book=source==='books'
   const stock=new T.Color(record.color||'#d8c49c')
   const u=value=>({value}),progress=u(0)
-  const loader=new T.TextureLoader(),loaded=new Map()
+  const loaded=new Map(),phase=u(0)
+  // A temporary two-colour letterpress still identifies a title if both
+  // print servers are slow. It is local to the held object and never cached.
+  let proof
+  function paper(){
+    if(proof)return proof
+    const c=document.createElement('canvas'),g=c.getContext('2d')
+    c.width=620;c.height=Math.round(c.width/shape.ratio)
+    const w=c.width,h=c.height,m=Math.min(w,h)*.067
+    g.fillStyle=stock.clone().lerp(new T.Color('#eedec1'),.54).getStyle();g.fillRect(0,0,w,h)
+    g.strokeStyle='#785a48';g.lineWidth=1.5
+    for(const inset of [m,m+5])g.strokeRect(inset,inset,w-2*inset,h-2*inset)
+    g.textAlign='center';g.fillStyle='#54352a';g.font='bold 18px Georgia'
+    g.fillText('N A T S U K A G E',w/2,h*.26)
+    g.font='bold 36px "Yu Mincho",serif';g.fillText(record.name||id,w/2,h*.51,w-3*m)
+    g.font='19px Georgia,serif';g.fillText([record.studio,record.year].filter(Boolean).join('   /   '),w/2,h*.63,w-3*m)
+    g.fillStyle='#963924';g.fillRect(w*.46,h*.76,w*.08,3)
+    proof=new T.CanvasTexture(c);proof.colorSpace=T.SRGBColorSpace
+    return proof
+  }
+  const cancel=new AbortController()
+  async function print(path,face){
+    const url=printURL(path)
+    try{return await loadPrint(T,url,'high',undefined,cancel.signal)}
+    catch{
+      if(disposed)return null
+      if(face==='front'&&!book&&/^v\d+$/.test(id)){
+        try{return await loadPrint(T,new URL('art/covers/'+id+'.jpg',document.baseURI),'high',undefined,cancel.signal)}
+        catch{}
+      }
+      if(!disposed)ctx.notify('印刷面暂时未载入，重新取出可重试')
+      return null
+    }
+  }
   let disposed=false
   // +X, -X, +Y, -Y, +Z, -Z. For a landscape release the long,
   // printed edge is the upper edge (the lower edge on a flat artbook).
@@ -182,6 +223,7 @@ export function makeCase(ctx,room,entry,shape){
                          ['lid','foot','spine','other','front','back']):
     shape.spineRight?['spine','other','lid','foot','front','back']:
                      ['other','spine','lid','foot','front','back']
+  // Request the front before the much smaller spine and the back.
   const materials=sides.map((face,i)=>{
     const end=face==='lid'||face==='foot'
     const leaf=book&&(end||face==='other')
@@ -189,7 +231,7 @@ export function makeCase(ctx,room,entry,shape){
     const key=face==='other'&&!box.other?'spine':fold&&face==='lid'?'spine':face
     const path=leaf?null:box[key]
     const span=wide&&(i===2||i===3)?[d,w]:i<2?[d,h]:i<4?[w,d]:[w,h]
-    const uniforms={ink:u(null),stock:u(stock),progress,span:u(new T.Vector2(...span)),framing:u(1),frontFit:u(1),
+    const uniforms={ink:u(null),stock:u(stock),progress,awaiting:u(+!!path),phase,span:u(new T.Vector2(...span)),framing:u(1),frontFit:u(1),
       lamp:l.lamp,night:l.night,gal:l.gal,crt:l.crt,
       hasInk:u(0),folded:u(+fold),leaf:u(+leaf),fore:u(+(i<2)),
       head:u(+(face==='lid')),jewel:u(+(box.structure==='jewel')),
@@ -201,8 +243,10 @@ export function makeCase(ctx,room,entry,shape){
       // until the independently owned face texture has decoded.
       const preview=!entry.alternate&&room.shelfHD?.texture(source,id,key)
       if(preview){uniforms.ink.value=preview;uniforms.hasInk.value=1}
+      else if(i>=4){uniforms.ink.value=paper();uniforms.hasInk.value=.35}
       if(!loaded.has(path)){
-        loaded.set(path,loader.loadAsync(printURL(path)).then(map=>{
+        loaded.set(path,(face==="front"?print(path,face):Promise.resolve().then(()=>print(path,face))).then(map=>{
+          if(!map)return null
           if(disposed){map.dispose();return null}
           map.colorSpace=T.SRGBColorSpace
           map.anisotropy=Math.min(16,ctx.renderer.capabilities.getMaxAnisotropy())
@@ -236,13 +280,14 @@ export function makeCase(ctx,room,entry,shape){
   mesh.userData.faces=sides
   entry.root.add(mesh)
   return {mesh,ready:Promise.all([...loaded.values()]),update(t){
+    phase.value=performance.now()*.00097
     progress.value=t
     // At rest use the archived slot width exactly. The straight extraction
     // finishes before an alternate edition can widen to its true cover ratio.
     const u=Math.min(1,Math.max(0,(t-.26)/.62))
     mesh.scale.x=1+(shape.ratio*h/w-1)*u*u*(3-2*u)
   },dispose(){
-    disposed=true
+    disposed=true;cancel.abort();proof?.dispose()
     mesh.removeFromParent()
     mesh.geometry.dispose()
     materials.forEach(m=>m.dispose())

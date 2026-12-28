@@ -1,3 +1,4 @@
+import {loadPrint} from '../network.js'
 import {gauge,discY} from './desk-stack.js?v=8.7b10'
 // One immutable GLB mould, independent printed surfaces and 120 mm discs.
 // Source files are portrait, +X is right, -Z is the jacket's top in print.
@@ -47,9 +48,9 @@ function headband(T,row,cover){
 }
 
 export async function deskEditions(ctx,template,rows,catalogue){
-  const T=ctx.THREE,loader=new T.TextureLoader(),maps=new Map()
+  const T=ctx.THREE,maps=new Map()
   function load(path){
-    if(!maps.has(path))maps.set(path,loader.loadAsync(new URL(path,catalogue).href).then(map=>{
+    if(!maps.has(path))maps.set(path,loadPrint(T,new URL(path,catalogue),'low').then(map=>{
       map.colorSpace=T.SRGBColorSpace;map.flipY=false
       map.anisotropy=Math.min(12,ctx.renderer.capabilities.getMaxAnisotropy())
       return map

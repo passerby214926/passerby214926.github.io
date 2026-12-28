@@ -1,3 +1,4 @@
+import {fetchWithRetry} from '../network.js'
 import {makePrint} from './rolled-print.js?v=8.7b5'
 
 import {textureURL} from '../art/hires.js?v=8.7b16'
@@ -205,7 +206,7 @@ export function install(room){
   }
   async function init(context){
     ctx=context;T=ctx.THREE
-    const response=await fetch(manifest,{cache:'no-cache'})
+    const response=await fetchWithRetry(manifest,{cache:'no-cache'})
     if(!response.ok)throw Error('未找到 posters.json')
     const data=await response.json()
     inspect=await ctx.inspectReady;parts=await ctx.partsReady

@@ -145,6 +145,7 @@ function returnToRoom(){
 }
 function syncRoute(){
   const eggs=window.NatsukageRoom?.eggsAPI
+  if(location.hash==='#puzzle'&&!eggs)return
   if(location.hash==='#puzzle'&&eggs){
     if(inside){inside=false;album.dismiss();layer.inert=true;layer.classList.remove('is-open');room.inert=false;document.body.classList.remove('in-album');activate('home','exit')}
     if(!document.body.dataset.channel)activate('home')
@@ -271,7 +272,7 @@ export function bindUI(onPreset,onLine,sheets){
   }
   for(const entry of directory){
     const a=document.createElement('a'),img=document.createElement('img')
-    img.alt='';img.src=entry.cover||artwork(entry.art)
+    img.alt='';img.loading='lazy';img.src=entry.cover||artwork(entry.art)
     a.href=entry.href
     if(/^https?:/.test(entry.href)){a.target='_blank';a.rel='noopener noreferrer'}
     const title=document.createElement('b'),note=document.createElement('small')
@@ -279,7 +280,7 @@ export function bindUI(onPreset,onLine,sheets){
     a.append(img,title,note)
     a.onclick=e=>{
       $('#directory').close()
-      if(entry.href==='#puzzle'){e.preventDefault();window.NatsukageRoom.eggsAPI.openPuzzle();return}
+      if(entry.href==='#puzzle'){e.preventDefault();window.NatsukageRoom.eggsAPI?.openPuzzle()??navigate("puzzle");return}
       if(entry.href==='./gallery/'){e.preventDefault();enterAlbum();return}
       if(entry.href.startsWith('#')){e.preventDefault();navigate(entry.href.slice(1))}
     }

@@ -1,3 +1,4 @@
+import {fetchWithRetry,pause} from './network.js'
 import {fillSeam} from './desk-underlay.js?v=8.7b17'
 import * as T from './vendor/three.module.min.js'
 
@@ -12,26 +13,32 @@ const soda=/^(?:nx|detail-ramune|detail-floorboxes)(?:-|\.)/
 const texturePath=(meta,n,file)=>'data/'+n+'/'+file+'?bake='+encodeURIComponent(meta.bakeId)+(changed.test(file)?'-7b14':weather.test(file)?'-7b11':'')+(n>=1024&&file.endsWith('.webp')?'-7b16':'')+(soda.test(file)?'-7b17':'')
 const ease=x=>x*x*(3-2*x)
 const clamp=x=>Math.min(1,Math.max(0,x))
-async function file(meta,n,key){
-  const url=texturePath(meta,n,key)
-  // A new bake always publishes a fresh ID. Reuse compressed responses
-  // after a turn evicts a GPU slot instead of revalidating seven URLs.
-  const r=await fetch(url,{cache:meta.bakeId?'force-cache':'default'})
-  if(!r.ok)throw Error(url+' '+r.status)
-  return r
-}
+const file=(meta,n,key,decode)=>fetchWithRetry(texturePath(meta,n,key),
+  {cache:meta.bakeId?'force-cache':'default',priority:'low'},decode)
 async function radial(meta,n,depth,face){
-  const u=new Uint8Array(await (await file(meta,n,face+'.r16')).arrayBuffer())
-  if(u.length!==depth*depth*2)throw Error('深度图尺寸不匹配 '+face)
-  await fillSeam(meta,face,depth,null,u,plate=>radial(meta,meta.detailSize,meta.detailDepthSize,plate))
+  const u=await file(meta,n,face+'.r16',async r=>{
+    const bytes=new Uint8Array(await r.arrayBuffer())
+    if(bytes.length!==depth*depth*2)throw Error('深度图尺寸不匹配 '+face)
+    return bytes
+  })
+  if(n>=1024)await fillSeam(meta,face,depth,null,u,plate=>radial(meta,meta.detailSize,meta.detailDepthSize,plate))
   return u
 }
-async function layer(meta,n,face,k){
-  const blob=await (await file(meta,n,face+'-'+k+'.'+meta.ext)).blob()
-  const bitmap=await createImageBitmap(blob,{colorSpaceConversion:'none',premultiplyAlpha:'none'})
-  if(bitmap.width===n && bitmap.height===n)return bitmap
-  bitmap.close()
-  throw Error('光照层尺寸不匹配 '+face+' / '+k)
+async function bitmap(blob,n,face,k){
+  const img=await createImageBitmap(blob,{colorSpaceConversion:'none',premultiplyAlpha:'none'})
+  if(img.width===n&&img.height===n)return img
+  img.close();throw Error('光照层尺寸不匹配 '+face+' / '+k)
+}
+const layer=(meta,n,face,k)=>file(meta,n,face+'-'+k+'.'+meta.ext,async r=>bitmap(await r.blob(),n,face,k))
+function unpack(bytes){
+  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength)
+  if(v.getUint32(0)!==0x4e535031||v.getUint32(4,true)!==42||v.getUint32(8,true)!==180||
+     v.getUint32(176,true)!==bytes.length)throw Error('首屏包索引无效')
+  return Array.from({length:42},(_,i)=>{
+    const a=v.getUint32(8+4*i,true),b=v.getUint32(12+4*i,true)
+    if(a>=b||b>bytes.length||(!(i%7)&&b-a!==131072))throw Error('首屏包长度无效')
+    return bytes.subarray(a,b)
+  })
 }
 async function parallel(items,count,apply){
   let next=0,failed
@@ -103,20 +110,29 @@ export async function firstFrame(meta,progress,mobile){
   const canvas=document.createElement('canvas')
   canvas.width=canvas.height=n
   const ctx=canvas.getContext('2d',{willReadFrequently:true}),tasks=[]
+  let packed
+  try{
+    const bytes=await window.openingRead
+    if(bytes)packed=unpack(bytes)
+    else if(document.getElementById('openingPack')){
+      const url=document.getElementById('openingPack').href
+      packed=await fetchWithRetry(url,{cache:'reload'},async r=>unpack(new Uint8Array(await r.arrayBuffer())))
+    }
+  }catch{/* Mixed CDN versions can fall back to the original loose files. */}
+  delete window.openingRead
+  if(!packed){progress.max=42;progress.value=0}
   faces.forEach((face,f)=>{
-    tasks.push(async()=>depth.set(await radial(meta,n,n,face),f*pixels*2))
+    tasks.push(async()=>depth.set(packed?packed[f*7]:await radial(meta,n,n,face),f*pixels*2))
     meta.layers.forEach((group,i)=>tasks.push(async()=>{
-      const bitmap=await layer(meta,n,face,group)
+      const loose=()=>layer(meta,n,face,group)
+      const img=packed?await bitmap(new Blob([packed[f*7+i+1]],{type:'image/webp'}),n,face,group).catch(loose):await loose()
       try{
-        ctx.drawImage(bitmap,0,0)
-        const rgba=ctx.getImageData(0,0,n,n).data
-        await fillSeam(meta,face,n,group,rgba,plate=>layer(meta,meta.detailSize,plate,group))
-        light.set(rgba,(f*6+i)*pixels*4)
-      }finally{bitmap.close()}
+        ctx.drawImage(img,0,0)
+        light.set(ctx.getImageData(0,0,n,n).data,(f*6+i)*pixels*4)
+      }finally{img.close()}
     }))
   })
-  progress.max=tasks.length
-  await parallel(tasks,mobile?4:6,async f=>{await f();progress.value++})
+  await parallel(tasks,mobile?6:12,async f=>{await f();if(!packed)progress.value++})
   canvas.width=canvas.height=1
   return {light:array(n,36,light),depth:array(n,6,depth,true)}
 }
@@ -126,7 +142,7 @@ export async function firstFrame(meta,progress,mobile){
 export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobile,still,wake,notify}){
   const requested=Number(new URLSearchParams(location.search).get('max'))
   const max=requested>0?requested:(mobile?1024:2048)
-  const tiers=meta.sizes.filter(n=>n<=max&&n>meta.sizes[0])
+  const tiers=meta.sizes.filter(n=>n<=max&&n>meta.sizes[0]&&(mobile||n!==640||max<1024))
   const limit=tiers.at(-1)||meta.sizes[0]
   const detailSize=meta.detailSize||(meta.sizes.includes(512)?512:0)
   const depthSize=meta.depthSize||limit,detailDepth=meta.detailDepthSize||detailSize
@@ -146,7 +162,7 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
   const pixels=canvas.getContext('2d',{willReadFrequently:true})
   const src=new T.DataTexture(null,1,1),bytes=new T.DataTexture(null,detailDepth,detailDepth,T.RGFormat)
   const label=(id,name)=>{const value=String(name);if(view.dataset[id]!==value)view.dataset[id]=value}
-  const visible=[],order=[],failed=new Set()
+  const visible=[],order=[],failed=new Map()
   let generation=0,switching=true,upgrading=false,fadeStart=0
   let subject='',stableAt=0,busy=null,slotLight=null,slotDepth=null,sequence=0
   let former=null
@@ -155,7 +171,7 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
     motionDepth:{value:firstMotion},
     lightMaps:{value:opening.light},extraLightMaps:{value:opening.light},
     depthMaps:{value:opening.depth},previousMaps:{value:opening.light},
-    splitAtlas:{value:false},tierMix:{value:1},
+    previewFace:{value:-1},previewSlice:{value:0},previewMix:{value:0},splitAtlas:{value:false},tierMix:{value:1},
     detailLightMaps:{value:opening.light},detailDepthMaps:{value:opening.depth},
     insetCount:{value:0},insetViews:{value:Array.from({length:slots},()=>new T.Matrix3())},
     insetLayer:{value:new Float32Array(slots)},insetMix:{value:new Float32Array(slots)}
@@ -175,7 +191,7 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
     if(canvas.width!==n){canvas.width=canvas.height=n;src.image.width=src.image.height=n}
     pixels.drawImage(bitmap,0,0)
     const rgba=new Uint8Array(pixels.getImageData(0,0,n,n).data.buffer)
-    await fillSeam(meta,face,n,k,rgba,plate=>layer(meta,meta.detailSize,plate,k))
+    if(n>=1024)await fillSeam(meta,face,n,k,rgba,plate=>layer(meta,meta.detailSize,plate,k))
     src.image.data=rgba
     try{renderer.copyTextureToTexture(src,page,null,target.set(0,0,slice))}
     finally{src.image.data=null}
@@ -192,7 +208,12 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
     const tasks=[]
     const stale=()=>token!==generation
     let gate=Promise.resolve(),slices=0
-    for(const [f,face] of faces.entries()){
+    const direction=camera.getWorldDirection(new T.Vector3())
+    const order=faces.map((face,f)=>({face,f,score:direction.dot(new T.Vector3(...meta.faces[face].forward))}))
+      .sort((a,b)=>b.score-a.score)
+    const first=order[0].f
+    let count=0
+    for(const {f,face} of order){
       if(data)tasks.push(async()=>data.set(await radial(meta,n,z,face),f*z*z*2))
       for(const [i,k] of meta.layers.entries())tasks.push(async()=>{
         const img=await layer(meta,n,face,k)
@@ -206,12 +227,31 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
           const slot=f*6+i
           if(split&&slot>=18)await place(img,tail,slot-18,face,k)
           else await place(img,head,slot,face,k)
+          if(f===first&&++count===6&&!stale()){
+            // Only expose complete sets. The other five faces keep their old atlas.
+            u.extraLightMaps.value=split&&first>=3?tail:head
+            u.previewSlice.value=split?first%3:first
+            u.previewFace.value=first
+            label('frontResolution',n);label('frontFace',face)
+            wake()
+          }
         }finally{img.close()}
       })
     }
     let attached=false
     try{
-      await parallel(tasks,mobile?2:3,f=>{if(!stale())return f()})
+      await parallel(tasks,mobile?6:12,async task=>{
+        while(!stale()){
+          try{await task();return}
+          catch(err){
+            if(stale())return
+            label('streamError',err.message)
+            // Preserve uploaded siblings. Retry just the missing slice.
+            await pause(15000)
+          }
+        }
+      })
+      label('streamError','')
       if(stale())return
       const depth=data?array(z,6,data,true):currentDepth
       if(data){
@@ -224,6 +264,7 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
       if(depth!==currentDepth&&currentDepth!==opening.depth)currentDepth.dispose()
       // Only the last tier uses a split page. Its predecessor always has
       // 36 slices, allowing a single previous sampler in the crossfade.
+      u.previewSlice.value=first;u.previewFace.value=-1;u.previewMix.value=0
       former=u.lightMaps.value
       u.previousMaps.value=former
       u.lightMaps.value=head;u.extraLightMaps.value=tail;u.depthMaps.value=depth
@@ -237,6 +278,7 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
         if(stale())return
         u.tierMix.value=still?1:ease(clamp((now-fadeStart)/175))
       }while(u.tierMix.value<1)
+      u.previewSlice.value=-1
       u.previousMaps.value=opening.light
       if(former!==opening.light)former.dispose()
       former=null
@@ -280,6 +322,7 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
   }
   function contextLost(){
     generation++
+    u.previewFace.value=-1;u.previewMix.value=0;u.previewSlice.value=-1
     switching=true
     const dispose=new Set([former,u.lightMaps.value,u.extraLightMaps.value,u.depthMaps.value])
     for(const texture of dispose)if(texture&&texture!==opening.light&&texture!==opening.depth)texture.dispose()
@@ -321,13 +364,14 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
           if(!stale())await place(img,slotLight,slot*6+i,clip.key,k)
         }finally{img.close()}
       }))
-      await parallel(tasks,3,f=>{if(!stale())return f()})
+      await parallel(tasks,mobile?6:7,f=>{if(!stale())return f()})
       if(stale())return
       clip.slot=slot;clip.fade=0;clip.last=++sequence
+      if(!failed.size)label("streamError","")
       readySlot[slot]=clip
       label('detailResolution',detailSize);label('detailDepthResolution',detailDepth)
     }catch(e){
-      if(!stale()){failed.add(clip);label('streamError',e.message)}
+      if(!stale()){failed.set(clip,performance.now()+15000);label('streamError',e.message)}
     }finally{
       if(!stale()){busy=null;wake()}
     }
@@ -335,6 +379,7 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
   // Score by angular proximity and viewport coverage. Hysteresis avoids
   // cycling two similarly ranked edge probes on millimetres of parallax.
   function update(now,elapsed,moving){
+    if(u.previewFace.value>=0)u.previewMix.value=still?1:Math.min(1,u.previewMix.value+elapsed/175)
     if(!enabled||switching)return
     const lx=u.lens.value.x,ly=u.lens.value.y
     const sx=Math.hypot(1,lx),sy=Math.hypot(1,ly)
@@ -344,7 +389,8 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
       if(d.z>p.radius || Math.abs(d.x)+d.z*lx>p.radius*sx ||
           Math.abs(d.y)+d.z*ly>p.radius*sy){p.fade=0;continue}
       visible.push(p)
-      if(failed.has(p))continue
+      if(failed.get(p)>now)continue
+      failed.delete(p)
       const dx=Math.max(0,Math.abs(d.x)+d.z*lx)
       const dy=Math.max(0,Math.abs(d.y)+d.z*ly)
       const edge=Math.hypot(dx,dy)/p.radius

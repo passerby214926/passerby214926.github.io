@@ -1,3 +1,4 @@
+import {fetchWithRetry} from '../network.js'
 import {createCollectible,collectiblePrograms} from './collectible-mesh.js?v=8.7b9'
 import {badgePoses} from './badge-rack.js?v=8.7b9'
 import {createDisplayRecess} from './display-recess.js?v=8.7b2'
@@ -122,7 +123,7 @@ export function install(room){
   }
   async function init(context){
     ctx=context
-    const sources=fetch(new URL('art/display/sources.json?v=8.7b9',base))
+    const sources=fetchWithRetry(new URL('art/display/sources.json?v=8.7b9',base))
       .then(r=>r.ok?r.json():null).catch(()=>null)
     const [ready,art]=await Promise.all([ctx.inspectReady,sources])
     inspect=ready

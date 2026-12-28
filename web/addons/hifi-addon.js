@@ -373,7 +373,7 @@ export function install(room){
     return oled.toggle()
   }
   function open(id){
-    if(!gearIds.includes(id)||!instruments.has(id)||hand.active||room.interaction.blocked)return false
+    if(!gearIds.includes(id)||!room.drawerAPI||hand.active||room.interaction.blocked)return false
     const api=room.drawerAPI
     if(!api.getState(drawer).open&&!api.open(drawer))return false
     queued=id;ctx.wake()
@@ -445,8 +445,8 @@ export function install(room){
     if(!pad&&state.items.some(v=>gearIds.includes(v.id)))pad=lining(ctx,state)
     if(!instruments.size||state.items.length!==instruments.size||state.items.some(i=>instruments.get(i.id)?.anchor!==i.object))sync(state)
     if(state.open)oled?.paint()
-    if(queued&&(!state.open||!instruments.has(queued)))queued=null
-    if(queued&&state.progress>.996&&!hand.active&&!room.interaction.blocked){
+    if(queued&&(!state.open||!state.loading&&!instruments.has(queued)))queued=null
+    if(queued&&instruments.has(queued)&&state.progress>.996&&!hand.active&&!room.interaction.blocked){
       const id=queued;queued=null
       hand.open(id)
     }

@@ -1,10 +1,11 @@
+import {fetchWithRetry} from '../network.js'
 import {collectionURL} from '../config.js?v=7.4'
 import {textureURL} from '../art/hires.js?v=8.7b16'
 
 // One catalogue fetch per session, shared by the in-hand editions and ink.
 let request
 async function read(url,key){
-  const response=await fetch(url,{cache:'no-cache'})
+  const response=await fetchWithRetry(url,{cache:'no-cache'})
   if(!response.ok)throw Error('收藏目录加载失败 '+response.status)
   const rows=(await response.json())[key]
   return new Map(rows.map(item=>[item.v,item]))

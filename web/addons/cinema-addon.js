@@ -60,7 +60,7 @@ export function install(room){
       if(progress>=1)clearVeil()
     }
     const u=ctx.lightUniforms
-    const reading=room.inspectAPI.active||room.puzzleAPI?.active||room.fxAPI?.modal||room.keepsakesAPI?.active
+    const reading=room.inspectAPI?.active||room.puzzleAPI?.active||room.fxAPI?.modal||room.keepsakesAPI?.active
     const wide=ease((fov-42)/27)
     const follow=disabled||reading||reduced.matches?0:wide*progress
     const alpha=1-Math.exp(-dt*(follow?6.8:14.5))
@@ -78,7 +78,7 @@ export function install(room){
         autoLamp=true
         if(!lights.lamp){fadeLamp=true;button('lamp').click()}
       }
-      if(t>=.63&&!autoPaper){autoPaper=true;room.fxAPI.setPaper(true)}
+      if(t>=.63&&!autoPaper){autoPaper=true;room.fxAPI?.setPaper(true)}
       if(t>=.71&&!autoAmp){autoAmp=true;room.hifiAPI?.setAmp?.(true,{gentle:true})}
       if(t>=.60&&!lights.night)markNight(true)
       u.twilight.value=t

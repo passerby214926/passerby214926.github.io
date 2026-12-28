@@ -1,3 +1,4 @@
+import {fetchWithRetry} from './network.js'
 // Browser-only catalogue. The optional loopback server exposes track IDs, not disk paths.
 const url=new URL('./record-tracks.json',import.meta.url)
 const fileKey=name=>name.normalize('NFC').toLowerCase()
@@ -5,11 +6,13 @@ export function recordLibrary(){
   let table={},available=new Set()
   const blobs=new Map()
   const ready=(async()=>{
-    const response=await fetch(url,{cache:'no-cache'})
+    if(document.querySelector('#view')?.dataset.interactive!=='true')
+      await new Promise(done=>window.addEventListener('room-panorama',done,{once:true}))
+    const response=await fetchWithRetry(url,{cache:'no-cache'})
     if(!response.ok)throw Error('无法读取唱片曲目清单')
     table=(await response.json()).records
     if(response.headers.get('X-Natsukage-Library')==='1'){
-      const check=await fetch(new URL('./__local/status.json',url),{cache:'no-store'})
+      const check=await fetchWithRetry(new URL('./__local/status.json',url),{cache:'no-store'})
       if(check.ok)available=new Set((await check.json()).available)
     }
   })()

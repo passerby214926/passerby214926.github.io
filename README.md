@@ -1,5 +1,11 @@
 # 夏影 | Natsukage 8.0 · 坐姿桌前 · 八月的海风
 
+## 7B-22 · 公网首屏与发布
+
+直接访问[夏影阁楼](https://passerby214926.github.io/#home)。初次进入可先环视和缩放，桌面模型、房间各处的物件与高清光照会分批到达。桌面默认 256 → 1024 → 2048，移动端默认封顶 1024。原始 256 文件仍可用于兼容回退。
+
+插件源码仍在 `web/addons/manifest.js` 与各模块中。修改 JS、样式或 256 资源后，在仓库根目录首次执行 `npm install --prefix tools --no-save --ignore-scripts esbuild@0.25.12`，再执行 `node tools/build.cjs`。一并提交源码、`web/index.html`、`web/boot/` 与 `web/data/256/opening.pack` 的变化。部署流程直接发布 `web/`，无需在服务器安装 Node。只改藏品 JSON 无需合包。不要直接编辑合包文件。
+
 ## 7B-7 · 窗台与收藏
 
 运行 `python -B serve.py --port 8005` 后进入[房间](http://127.0.0.1:8005/?v=8.7b7&max=2048#home)，也可直达[常春藤](http://127.0.0.1:8005/?v=8.7b7&look=ivy#home)、[竖放 CD](http://127.0.0.1:8005/?v=8.7b7&look=upright#home)和[黑胶木箱](http://127.0.0.1:8005/?v=8.7b7&look=crate#home)。轻拨叶片，或点按侧脊拿起原声碟。查看[验收画册](../preview_v8_7b7/index.html)和[测试结果](QA.md)。

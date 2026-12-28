@@ -164,7 +164,7 @@ export function install(room){
   room.registerAddon('case3d',{
     async init(context){
       ctx=context
-      const [controller,catalog]=await Promise.all([ctx.inspectReady,loadCatalog()])
+      const [controller,catalog]=await Promise.all([ctx.handReady,loadCatalog()])
       if(disposed)return
       inspect=controller;hole=makeHole(ctx)
       inspect.prewarm(hole.material,jacketProgram)

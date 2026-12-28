@@ -1,3 +1,4 @@
+import {fetchWithRetry,loadPrint} from '../network.js'
 import {buildKit} from './puzzle-pieces.js?v=8.7b13'
 import {dimensions,session,scatter,clamp,smooth,load,save,sizes,restPose} from './puzzle-state.js?v=8.7b13'
 import {createHUD} from './puzzle-ui.js?v=8.7b13'
@@ -59,7 +60,7 @@ export function install(room){
     cancel();persist();busy=true;refresh()
     let tex
     try{
-      tex=await new T.TextureLoader().loadAsync(item.url||new URL(item.file,gallery).href)
+      tex=await loadPrint(T,item.url||new URL(item.file,gallery),active?'high':'low')
       if(disposed||rev!==revision){tex.dispose();return false}
       const aspect=tex.image.width/tex.image.height
       if(!(aspect>=.55&&aspect<=2.6))throw Error('图像比例超出范围')
@@ -89,7 +90,7 @@ export function install(room){
     }
   }
   async function prepare(){
-    const res=await fetch(new URL('sources.json',gallery),{cache:'no-cache',signal})
+    const res=await fetchWithRetry(new URL('sources.json',gallery),{cache:'no-cache',signal})
     if(!res.ok)throw Error('无法读取拼图清单')
     const data=await res.json(),stored=load('current')
     list=data.images

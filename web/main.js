@@ -1,6 +1,6 @@
 import {bindInteraction,clickRadius} from './addons/interaction.js?v=8.7b16'
 import {createRoom} from './room-api.js?v=8.7b21.lp3'
-import {install} from './addons/manifest.js?v=8.7b21.lp3'
+import {fetchWithRetry} from './network.js'
 import * as T from './vendor/three.module.min.js'
 import {vertexShader,fragmentShader,filmPlate} from './shader.js?v=8.7b18'
 import {fxUniforms} from './addons/room-fx-addon.js?v=8.7b19'
@@ -24,7 +24,7 @@ const labels={...Object.fromEntries(Object.entries(treasures).map(([k,v])=>[k,v.
 const audio=player.state, bins=audio.bins
 let hover='',page=0,dirty=true,level=0
 async function fetchOK(path,options){
-  const r=await fetch(path,options)
+  const r=await fetchWithRetry(path,options)
   if(!r.ok)throw Error(path+' '+r.status)
   return r
 }
@@ -33,7 +33,7 @@ async function fetchOK(path,options){
 async function readScene(){
   for(const retry of [false,true]){
     const url='data/scene.json?v=8.7b7'+(retry?'&retry='+Date.now():'')
-    const meta=await (await fetchOK(url,{cache:retry?'no-store':'no-cache'})).json()
+    const meta=await (await fetchOK(url,{cache:retry?'no-store':'default'})).json()
     if(meta?.version===6 && meta.layout==='studio74' && meta.motionVersion===1 && meta.motionRevision==='7.4c' && meta.animatedParts?.posters?.containers?.boxArtbooks && meta.animatedParts?.window?.pieces?.outerLeft && meta.animatedParts?.nds?.screens && meta.vinylCrateSlot?.matrixWorld?.length===16 &&
        meta.animatedParts?.fan?.pieces?.fanFront?.static && meta.animatedParts?.musicbox?.pieces?.glassLid?.static &&
        meta.vinylCrateSlots?.length===9 && meta.vinylTurntable?.leadInAngles && meta.animatedParts?.turntable?.pieces?.tonearm && meta.animatedParts?.turntable?.pieces?.hardware && meta.animatedParts?.musicbox?.pieces?.movement && meta.drawers?.length===11 && meta.consoleCases?.length===16 && meta.consoleCases.every(g=>g.quad?.length===4 && g.irradiance?.length===6) && meta.scope?.feet?.length===3 && meta.artbooks?.extraPanels?.length===3 && meta.artbooks.volumes?.length===19 && meta.artbooks.volumes.every(v=>['spine','front','back'].every(f=>v.panels?.[f]?.length===4)) && ['rearPrint','console','scope','artbooks','musicbox','katoributa','gachapon','planetarium','stormglass','badges','ramune','windchime','plush'].every(k=>meta.quads?.[k]?.length===4) && meta.curtainRig?.rings?.length===2 && meta.quads?.turntable?.length===4 && meta.platter?.length===3 && meta.depthMode==='radial' && meta.sizes?.length &&
@@ -48,7 +48,7 @@ function quad(points){
   g.setAttribute('uv',new T.Float32BufferAttribute([0,1,1,1,1,0,0,0],2))
   g.setIndex([0,3,2,0,2,1]);return g
 }
-const bg=new Image();bg.onload=()=>dirty=true;bg.src=textureURL('art/screen.webp')
+const bg=new Image();bg.onload=()=>dirty=true
 function convexTube(points,sag){
   const [tl,tr,br,bl]=points.map(vec)
   const across=tr.clone().sub(tl),above=tl.clone().sub(bl)
@@ -279,7 +279,7 @@ async function init(){
     resetStudy()
     clear();drag=null;manual=false;mx=my=0
     if(transition==='enter'||transition==='exit')covered=transition==='enter'
-    if(c.id==='gallery')board.load()
+    if(c.id==='gallery')board.load(featured?.userData.item.id)
     const target=aim(c)
     if(covered)target.fov=Math.max(14,target.fov-10)
     target.yaw=yaw+Math.atan2(Math.sin(target.yaw-yaw),Math.cos(target.yaw-yaw))
@@ -335,6 +335,22 @@ async function init(){
     const x=texel(v.dot(vec(frame.right))/z),y=texel(-v.dot(vec(frame.up))/z)
     const i=2*((faces.indexOf(face)*n+y)*n+x),bytes=uniforms.depthMaps.value.image.data
     return (bytes[i]+bytes[i+1]*256)*meta.depthFar/65535
+  }
+  // A fast visitor can click a spine while the catalogue is still arriving.
+  // Cancel that intent on the next gesture, never steal a later inspection.
+  let queuedPrint
+  for(const event of ['wheel','keydown','hashchange','contextmenu'])window.addEventListener(event,()=>{queuedPrint=null})
+  function openPrint(key,source){
+    const take=()=>{
+      if(queuedPrint!==take)return
+      queuedPrint=null
+      if(bridge.api.inspectAPI?.active)return
+      if(key.startsWith('book:'))openArtbook(Number(key.slice(5)))
+      else bridge.api.casesAPI.openGame(key.slice(4),source)
+    }
+    queuedPrint=take
+    if(bridge.api.casesAPI)take()
+    else notify('正在展开收藏目录…')
   }
   let railHit=null,screenUV=null
   function pick(e){
@@ -429,7 +445,7 @@ async function init(){
     take:()=>{resetPointer();flight=preset=null;manual=true},
     backFocus:()=>leaveStudy()||retreat()
   })
-  const installed=bridge.start(install)
+
   camera.position.copy(origin);camera.rotation.set(pitch,-yaw,0,'YXZ')
   camera.fov=fov;camera.updateProjectionMatrix();camera.updateMatrixWorld()
   const seedFov=Math.tan(fov*Math.PI/360)
@@ -440,12 +456,7 @@ async function init(){
   view.dataset.resolution=String(meta.sizes[0])
   view.dataset.depthResolution=String(meta.sizes[0])
   const loading=$('#loading')
-  loading.style.background='linear-gradient(0deg,#20121991,transparent 32%)'
-  loading.style.placeContent='end center'
-  loading.style.paddingBottom='5vh'
-  loading.style.backdropFilter='blur(3px)'
-  $('#load').textContent='房间陈设载入中'
-  await installed
+  $('#load').textContent='装配交互…'
   bindUI(moveTo,()=>{
     if(!bridge.api.crtAPI?.tap('main'))page=(page+1)%site.lines.length
     dirty=true;wake()
@@ -481,6 +492,7 @@ async function init(){
   view.onpointerdown=e=>{
     if(bridge.api.inspectAPI?.active||document.body.dataset.caseCatalog)return
     if(!e.isPrimary||e.button!==0)return
+    queuedPrint=null
     view.setPointerCapture(e.pointerId)
     const room=bridge.api
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,moved:false,started:e.timeStamp,modal:!!room.fxAPI?.modal}
@@ -589,18 +601,18 @@ async function init(){
       else if(!bridge.overridden(key)&&bridge.click(key)){}
       else if(key.startsWith('box:')){
         const source=ray.ray.direction.x>0?'console':'library'
-        bridge.api.casesAPI.openGame(key.slice(4),source)
+        openPrint(key,source)
       }
-      else if(key.startsWith('book:'))openArtbook(Number(key.slice(5)))
+      else if(key.startsWith('book:'))openPrint(key)
       else if(!key&&channel().id==='gallery')retreat()
       else if(key==='windchime'){
-        bridge.api.partAPI.toggle(key)
+        bridge.api.partAPI?.toggle(key)
         if(study?.key!==key&&channel().id!=='gallery')inspect(key)
       }
       else if(study&&(!key||key===study.key&&key!=='gachapon'))leaveStudy()
       else if(key==='gachapon'){
         if(study?.key!=='gachapon')inspect(key)
-        bridge.api.partAPI.toggle(key)
+        bridge.api.partAPI?.toggle(key)
       }
       else if(treasures[key]&&channel().id!=='gallery'){
         inspect(key)
@@ -668,13 +680,14 @@ async function init(){
         yaw=preset.yaw;pitch=preset.pitch;fov=preset.fov;preset=null
       }
     }
+    if(queuedPrint&&bridge.api.casesAPI)queuedPrint()
     const close=channel().id==='gallery'
-    const cinema=bridge.api.cinemaAPI
+    const cinema=bridge.api.cinemaAPI??{frame(){},x:0,y:0,push:0,night:ui.night,lamp:ui.lamp}
     const dt=Math.min(.1,elapsed*.001)
     cinema.frame(now,dt,mx,my,fov,mobile||!!drag||close||covered||!!study||!!flight||!!preset)
     const lean=.42*Math.PI/180
     camera.rotation.set(pitch+lean*cinema.y,-yaw-lean*cinema.x,0,'YXZ')
-    const parallax=close&&!drag&&!bridge.api.inspectAPI.active&&!featured&&!mobile&&!still
+    const parallax=close&&!drag&&!bridge.api.inspectAPI?.active&&!featured&&!mobile&&!still
     const targetShift=parallax?V(mx*.004,my*.003,-.011):V(cinema.x*.008,cinema.y*.005,0)
     shift.lerp(targetShift.applyQuaternion(camera.quaternion),ease)
     camera.position.copy(origin).add(shift)
@@ -688,6 +701,7 @@ async function init(){
       updateSound=now+50
       level=player.sample()
     }
+    if(Math.sin(yaw)>.74&&!featured)board.load()
     const onBoard=hover==='gallery'||hover.startsWith('print-')
     const manualWall=bridge.api.fxAPI?.wallTarget
     const wallLight=manualWall??(covered||onBoard?1:close?(featured ? .96 : .87):channel().id==='vinyl' ? .54:0)
@@ -706,8 +720,8 @@ async function init(){
     updateShelf(yaw,ease,pitch,hover,bridge.api.collectiblesAPI?.current)
     board.update(hover,featured,ease)
     bridge.tick(Math.min(.1,elapsed*.001),{time:now*.001,channel:channel().id,hover,level,paused:audio.paused,study:study?.key||null,yaw,pitch,fov})
-    if(!bridge.api.puzzleAPI?.render()&&!bridge.api.inspectAPI.render())renderer.render(scene,camera)
-    if(bridge.api.photoAPI.pending)bridge.api.photoAPI.capture()
+    if(!bridge.api.puzzleAPI?.render()&&!bridge.api.inspectAPI?.render())renderer.render(scene,camera)
+    if(bridge.api.photoAPI?.pending)bridge.api.photoAPI.capture()
     bridge.api.renderedFrames=(bridge.api.renderedFrames||0)+1
     if(spectrum||travelLight!==null){
       view.dataset.motion=flight?'moving':covered?'resting':'room'
@@ -723,14 +737,21 @@ async function init(){
   // Shader compilation on a cold GPU can take longer than the entire opening.
   tick(performance.now())
   await new Promise(resolve=>requestAnimationFrame(resolve))
-  bridge.api.cinemaAPI.start()
+  // Orbit, zoom, navigation and room lights are live before adding models.
+  loading.style.opacity=0
+  await Promise.all(loading.getAnimations().map(animation=>animation.finished.catch(()=>{})))
   view.dataset.interactive='true'
-  // Do not block the first panorama on the high resolution art.
-  if('requestIdleCallback' in window)requestIdleCallback(board.load,{timeout:1400})
-  else setTimeout(board.load,600)
-  $('#loading').style.opacity=0
-  setTimeout(()=>$('#loading').remove(),800)
-  await stream.start()
+  setTimeout(()=>loading.remove(),600)
+  await new Promise(resolve=>requestAnimationFrame(resolve))
+  window.dispatchEvent(new Event('room-panorama'))
+  const installed=import('./addons/manifest.js').then(({install})=>bridge.start(install)).then(()=>{
+    view.dataset.assembled='true'
+    if(location.hash==='#puzzle')bridge.api.eggsAPI?.route()
+    wake()
+  })
+  bg.src=textureURL('art/screen.webp')
+  await Promise.all([installed,stream.start()])
+
 }
 init().catch(e=>{
   console.error(e)

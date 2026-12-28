@@ -4,3 +4,7 @@
 !/README.md
 !/.github/
 !/web/
+
+!/tools/
+/tools/*
+!/tools/build.cjs
