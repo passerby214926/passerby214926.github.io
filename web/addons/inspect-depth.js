@@ -23,8 +23,8 @@ export function inspectionPass(T,renderer,scene,camera){
   const screen=new T.Mesh(new T.PlaneGeometry(2,2),mat)
   screen.frustumCulled=false
   function release(){buffer?.dispose();buffer=null;u.room.value=null}
-  function draw(roots,amount){
-    if(amount<.001||!roots.length){renderer.render(scene,camera);return}
+  function draw(roots,amount,cleared=true){
+    if(!cleared||amount<.001||!roots.length){renderer.render(scene,camera);return}
     const {width,height}=renderer.domElement
     if(buffer?.image.width!==width||buffer?.image.height!==height){
       release()

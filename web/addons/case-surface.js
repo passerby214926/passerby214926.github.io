@@ -30,8 +30,10 @@ export function measure(T,entry){
   }else{
     wide=box.ratio>1.18&&!box.lid
     const r=wide?1/box.ratio:box.ratio
-    h=rect.h
-    w=row.front?rect.w:h*r
+    // A face-out bay can be wider than the printed carton. Fit a rigid
+    // object inside the bay; the separate hole still covers the entire slot.
+    h=row.front?Math.min(rect.h,rect.w/r):rect.h
+    w=h*r
     d=row.front?h*box.thickness:rect.w
     const across=row.front?x:z.clone().negate()
     axisZ=row.front?z:x
@@ -40,13 +42,14 @@ export function measure(T,entry){
     mid=center.clone().addScaledVector(z,-.5*(row.front?d:w))
     if(wide)[w,h]=[h,w]
   }
+  // Physical artbooks likewise have fixed dimensions.
   const home=new T.Matrix4().makeBasis(axisX,axisY,axisZ).setPosition(mid)
   const run=row.front?d:wide?h:w
   const exit=z.clone().multiplyScalar(run+.022)
   // The two portrait volumes laid flat are bound on the opposite edge
   // relative to their printed front. Read the actual normal, not a row index.
   const spineRight=!!row.panels&&!wide&&axisX.dot(z)>.5
-  return {w,h,d,ratio:box.ratio||w/h,wide,spineRight,spineBelow:!!row.panels&&wide,home,exit}
+  return {w,h,d,ratio:w/h,wide,spineRight,spineBelow:!!row.panels&&wide,home,exit}
 }
 
 // A separate UV island per physical side, with rounded lip normals and
@@ -176,7 +179,28 @@ const fragmentShader=`
   }`
 
 export const jacketProgram={shader:{vertexShader,fragmentShader,toneMapped:false}}
-export function makeCase(ctx,room,entry,shape){
+// Only full front/back scans enter this per-room LRU. It owns their GPU
+// lifetime. A borrowed shelf texture or a cancelled preview is never inserted.
+export function printCache(){
+  const maps=new Map()
+  return {
+    get size(){return maps.size},
+    get(path){
+      const t=maps.get(path)
+      if(t){maps.delete(path);maps.set(path,t)}
+      return t
+    },
+    keep(path,t){
+      maps.set(path,t)
+      if(maps.size>16){
+        const key=maps.keys().next().value
+        maps.get(key).dispose();maps.delete(key)
+      }
+    },
+    dispose(){for(const t of maps.values())t.dispose();maps.clear()}
+  }
+}
+export function makeCase(ctx,room,entry,shape,cache){
   const {THREE:T,lightUniforms:l}=ctx
   const {wide,w,h,d}=shape,{box,record,source,id}=entry
   const book=source==='books'
@@ -202,21 +226,43 @@ export function makeCase(ctx,room,entry,shape){
     proof=new T.CanvasTexture(c);proof.colorSpace=T.SRGBColorSpace
     return proof
   }
-  const cancel=new AbortController()
-  async function print(path,face){
+  const cancel=new AbortController(),previewCancel=new AbortController()
+  const owned=new Set()
+  let disposed=false,full=false,release,resolveFront
+  const printed=new Promise(resolve=>{resolveFront=resolve})
+  const secondary=new Promise(resolve=>{release=resolve})
+  const timer=setTimeout(release,350)
+  function finishFront(ok){
+    full=ok
+    resolveFront(ok)
+    clearTimeout(timer)
+    release()
+    if(ok)previewCancel.abort()
+  }
+  function prepare(t){
+    t.colorSpace=T.SRGBColorSpace
+    t.anisotropy=Math.min(16,ctx.renderer.capabilities.getMaxAnisotropy())
+    return t
+  }
+  async function print(path,key){
+    const primary=key==='front'
+    if(!primary)await secondary
+    if(disposed)return null
     const url=printURL(path)
-    try{return await loadPrint(T,url,'high',undefined,cancel.signal)}
-    catch{
-      if(disposed)return null
-      if(face==='front'&&!book&&/^v\d+$/.test(id)){
-        try{return await loadPrint(T,new URL('art/covers/'+id+'.jpg',document.baseURI),'high',undefined,cancel.signal)}
-        catch{}
-      }
-      if(!disposed)ctx.notify('印刷面暂时未载入，重新取出可重试')
+    try{
+      const priority=primary||full?'high':'low'
+      const t=await loadPrint(T,url,priority,undefined,cancel.signal,primary?undefined:printed)
+      if(disposed){t.dispose();return null}
+      prepare(t)
+      if(primary||key==='back')cache.keep(url,t)
+      else owned.add(t)
+      return t
+    }catch{
+      if(!disposed&&key==='front'&&book)ctx.notify('暂时无法读取封面，再次取出可重试')
       return null
     }
   }
-  let disposed=false
+  if(!box.front)finishFront(false)
   // +X, -X, +Y, -Y, +Z, -Z. For a landscape release the long,
   // printed edge is the upper edge (the lower edge on a flat artbook).
   const sides=wide?(book?['foot','lid','other','spine','front','back']:
@@ -239,32 +285,35 @@ export function makeCase(ctx,room,entry,shape){
     const material=new T.ShaderMaterial({vertexShader,fragmentShader,uniforms,toneMapped:false})
     material.name=face
     if(path){
-      // The shelf keeps its own texture alive while held. Borrow it only
-      // until the independently owned face texture has decoded.
+      const cached=(key==='front'||key==='back')&&cache.get(printURL(path))
       const preview=!entry.alternate&&room.shelfHD?.texture(source,id,key)
-      if(preview){uniforms.ink.value=preview;uniforms.hasInk.value=1}
-      else if(i>=4){uniforms.ink.value=paper();uniforms.hasInk.value=.35}
-      if(!loaded.has(path)){
-        loaded.set(path,(face==="front"?print(path,face):Promise.resolve().then(()=>print(path,face))).then(map=>{
-          if(!map)return null
-          if(disposed){map.dispose();return null}
-          map.colorSpace=T.SRGBColorSpace
-          map.anisotropy=Math.min(16,ctx.renderer.capabilities.getMaxAnisotropy())
-          return map
-        },()=>{if(!disposed)ctx.notify('无法读取印刷面 · '+record.name);return null}))
-      }
-      loaded.get(path).then(map=>{
+      function show(map){
         if(disposed||!map)return
-        uniforms.ink.value=map
-        uniforms.hasInk.value=1
-        if(i===4&&map.image.width>1.11*shape.ratio*map.image.height)
-          uniforms.frontFit.value=map.image.width/(shape.ratio*map.image.height)
-        // A few limited editions supply a narrower back scan than the lid.
-        // Centre it on the jacket without stretching the printing.
-        if(i===5&&shape.ratio*map.image.height>1.16*map.image.width)
-          uniforms.framing.value=shape.ratio*map.image.height/map.image.width
+        uniforms.ink.value=map;uniforms.hasInk.value=1
+        const ratio=map.image.width/(shape.ratio*map.image.height)
+        uniforms.frontFit.value=i===4&&ratio>1.11?ratio:1
+        uniforms.framing.value=i===5&&ratio<1/1.16?1/ratio:1
         ctx.wake()
-      })
+      }
+      if(cached){
+        show(cached)
+        if(key==='front')finishFront(true)
+      }else{
+        if(preview)show(preview)
+        else if(i>=4){uniforms.ink.value=paper();uniforms.hasInk.value=.35}
+        if(key==='front'&&!preview&&!book&&/^v\d+$/.test(id)){
+          const thumb=new URL('art/covers/'+id+'.jpg',document.baseURI)
+          loadPrint(T,thumb,'high',undefined,previewCancel.signal).then(t=>{
+            if(disposed||full){t.dispose();return}
+            owned.add(t);show(prepare(t))
+          },()=>{}) // The independent full scan can still succeed.
+        }
+        if(!loaded.has(path))loaded.set(path,print(path,key))
+        loaded.get(path).then(map=>{
+          show(map)
+          if(key==='front')finishFront(!!map)
+        })
+      }
     }
     return material
   })
@@ -282,16 +331,12 @@ export function makeCase(ctx,room,entry,shape){
   return {mesh,ready:Promise.all([...loaded.values()]),update(t){
     phase.value=performance.now()*.00097
     progress.value=t
-    // At rest use the archived slot width exactly. The straight extraction
-    // finishes before an alternate edition can widen to its true cover ratio.
-    const u=Math.min(1,Math.max(0,(t-.26)/.62))
-    mesh.scale.x=1+(shape.ratio*h/w-1)*u*u*(3-2*u)
   },dispose(){
-    disposed=true;cancel.abort();proof?.dispose()
+    disposed=true;finishFront(false);cancel.abort();previewCancel.abort();proof?.dispose()
     mesh.removeFromParent()
     mesh.geometry.dispose()
     materials.forEach(m=>m.dispose())
-    for(const pending of loaded.values())pending.then(map=>map?.dispose())
+    for(const map of owned)map.dispose()
   }}
 }
 

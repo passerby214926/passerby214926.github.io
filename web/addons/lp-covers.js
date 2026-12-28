@@ -131,11 +131,11 @@ function createJacket(ctx,def,pose){
           #include <colorspace_fragment>
         }`
     }))
-    const grooves=keep(new T.RingGeometry(.0037,radius,160))
+    const grooves=keep(new T.RingGeometry(.0505,radius,160))
     const rim=new T.Mesh(keep(new T.CylinderGeometry(radius,radius,.00156,160,1,true)),
       keep(new T.MeshBasicMaterial({color:0x323039})))
     rim.rotation.x=Math.PI*.5;disk.add(rim)
-    const center=keep(new T.RingGeometry(.0037,.051,112))
+    const center=keep(new T.RingGeometry(.0037,.0505,160))
     for(const side of [1,-1]){
       const vinyl=new T.Mesh(grooves,ink)
       vinyl.position.z=side*.000772
@@ -153,9 +153,12 @@ function createJacket(ctx,def,pose){
       g.font='bold 22px Georgia';g.fillText('S T E R E O',0,91);g.fillText('33',102,8)
       const map=keep(new T.CanvasTexture(c))
       map.colorSpace=T.SRGBColorSpace
-      const label=new T.Mesh(center,keep(new T.MeshBasicMaterial({map,toneMapped:false})))
+      const label=new T.Mesh(center,keep(new T.MeshBasicMaterial({
+        map,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
+      })))
+      label.name='Sakura · paper '+(side>0?'A':'B')
       if(side<0)label.rotation.y=Math.PI
-      label.position.z=side*.00078
+      label.position.z=side*.00083
       disk.add(vinyl,label)
     }
   }

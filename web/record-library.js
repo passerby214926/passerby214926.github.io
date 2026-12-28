@@ -1,6 +1,6 @@
 import {fetchWithRetry} from './network.js'
 // Browser-only catalogue. The optional loopback server exposes track IDs, not disk paths.
-const url=new URL('./record-tracks.json',import.meta.url)
+const url=new URL('./record-tracks.json?v=7b23',import.meta.url)
 const fileKey=name=>name.normalize('NFC').toLowerCase()
 export function recordLibrary(){
   let table={},available=new Set()
@@ -18,9 +18,11 @@ export function recordLibrary(){
   })()
   function list(id){
     return (table[id]||[]).map(t=>{
-      const src=blobs.get(fileKey(t.filename))||(available.has(t.trackId)
+      const manual=blobs.get(fileKey(t.filename))
+      const published=t.src?new URL(t.src,url).href:null
+      const src=manual||published||(available.has(t.trackId)
         ?new URL('./__local/audio/'+encodeURIComponent(t.trackId)+'.mp3',url).href:null)
-      return {...t,src}
+      return {...t,src,local:!!manual||!published&&!!src}
     })
   }
   function attach(files){
@@ -71,8 +73,9 @@ export function recordControls(player,notify){
       const slot=panel.querySelector('img')
       if(r.thumb){slot.src=r.thumb;slot.hidden=false}else{slot.hidden=true;slot.removeAttribute('src')}
       info.textContent=missing?'没有关联录音 · 内置试听':count===0?'选择对应 MP3 即可播放 · 当前为内置试听':
-        (need?count+' / '+r.songs.length:'本地 · '+count)+' 首 · 循环播放'
-      attach.hidden=!need
+        (need?count+' / '+r.songs.length:(r.songs.some(s=>s.local)?'含本地 · ':'在线 · ')+count)+' 首 · 循环播放'
+      attach.hidden=missing
+      attach.textContent=need?'关联本地 MP3':'用本地 MP3 替换'
       list.hidden=missing
       prev.hidden=next.hidden=count<2
       list.replaceChildren()

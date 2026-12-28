@@ -1,5 +1,5 @@
 import {loadCatalog} from './case-catalog.js?v=8.7b4'
-import {measure,makeCase,jacketProgram} from './case-surface.js?v=8.7b4'
+import {measure,makeCase,jacketProgram,printCache} from './case-surface.js?v=8.7b4'
 import {caseDirectory} from './case-directory.js?v=8.7b2'
 
 // Physical copies share print files, never their source slot.
@@ -72,7 +72,7 @@ function makeHole(ctx){
 export function install(room){
   const shelves={library:[],console:[],books:[]}
   let active=null,inspect,ctx,hole,directory,disposed=false,last=-1
-  const entries=new Map(),off=[]
+  const entries=new Map(),off=[],prints=printCache()
   function take(entry){
     if(!entry||disposed)return false
     if(active===entry)return true
@@ -112,6 +112,7 @@ export function install(room){
       const {id,source,quad,alternate,key}=active
       return {id,source,quad,alternate,key}
     },
+    get cachedFaces(){return prints.size},
     get mesh(){return active?.surface?.mesh||null},
     get ready(){return active?.surface?.ready||Promise.resolve([])},
     get consoleIds(){return shelves.console.map(e=>e.id)},
@@ -132,19 +133,21 @@ export function install(room){
     entries.set(key,e)
     if(!alternate)shelves[source].push(e)
     off.push(inspect.register(key,{
-      root,case3d:true,pick:false,label:record.name,subheading:e.subheading,
+      root,case3d:true,printedCase:true,wideSpine:shape.wide&&!row.front&&!row.panels,pick:false,label:record.name,subheading:e.subheading,
       homeMatrix:shape.home.toArray(),exit:shape.exit.toArray(),
       tilt:[-.058,.246],size:shape.h,fitRatio:shape.ratio,
       fitHeight:Math.min(.675,.87/shape.ratio),
       onOpen(){
         active=e
         if(!alternate)last=shelves[source].indexOf(e)
-        e.surface=makeCase(ctx,room,e,shape)
+        e.surface=makeCase(ctx,room,e,shape,prints)
         hole.show(e)
       },
       onProgress(t){
         if(active!==e)return
-        hole.update(t);e.surface.update(t)
+        // Face-out slots can be wider than the actual carton. Mask the old
+        // print from frame zero so no strip of duplicate artwork peeks out.
+        hole.update(row.front?1:t);e.surface.update(t)
       },
       onClose(){
         e.surface?.dispose();e.surface=null
@@ -178,7 +181,7 @@ export function install(room){
       disposed=true;directory?.dispose()
       for(const remove of off)remove()
       for(const e of entries.values()){e.surface?.dispose();e.root.removeFromParent()}
-      entries.clear();hole?.dispose()
+      entries.clear();prints.dispose();hole?.dispose()
       if(room.casesAPI===api)delete room.casesAPI
     }
   })

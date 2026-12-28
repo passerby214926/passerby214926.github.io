@@ -5,8 +5,9 @@ import {inspectionPass} from './inspect-depth.js?v=8.7b2'
 
 const clamp=(t,min=0,max=1)=>Math.min(max,Math.max(min,t))
 const smooth=t=>(t=clamp(t),t*t*(3-2*t))
-// One reversible path, with overlapping clearance and presentation phases.
-const carryMs={pickup:540,putBack:440}
+// Printed cases slide out before turning. Preserve other props' timing.
+const carryMs={pickup:720,putBack:560}
+const smallMs={pickup:540,putBack:440}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const homeTilt={nds:[-.085,-.085],pocketRadio:[.108,-.176],notebook:[-.056,.11],cassette:[.087,.104]}
 const extent={nds:.19,pocketRadio:.151,notebook:.185,cassette:.16}
@@ -59,7 +60,6 @@ export function install(room){
     const {root}=item,parent=root.parent
     if(!parent||!root.visible||room.interaction?.blocked)return false
     room.interaction?.take()
-    const start=performance.now()
     root.updateWorldMatrix(true,true)
     const frame=new T.Matrix4()
     let radius
@@ -67,7 +67,7 @@ export function install(room){
     if(item.homeMatrix)frame.fromArray(item.homeMatrix)
     else frame.extractRotation(root.matrixWorld).setPosition(radius.getCenter(temp))
     const angles=item.tilt||[.04,-.08]
-    held={bonus:Math.round(90*clamp((temp.setFromMatrixPosition(frame).distanceTo(ctx.camera.position)-.86)/2)),item,root,parent,phase:'lifting',start,original:root.matrix.clone(),auto:root.matrixAutoUpdate,
+    held={bonus:Math.round(90*clamp((temp.setFromMatrixPosition(frame).distanceTo(ctx.camera.position)-.86)/2)),item,root,parent,phase:'lifting',start:null,original:root.matrix.clone(),auto:root.matrixAutoUpdate,
       local:parent.matrixWorld.clone().invert().multiply(frame),grip:frame.clone().invert().multiply(root.matrixWorld),
       size:item.size||Math.max(.01,...radius.getSize(temp).toArray()),exit:new T.Vector3().fromArray(item.exit||[0,.09,0]),
       angles,spin:new T.Quaternion().setFromEuler(new T.Euler(...angles,0,'XYZ')),velocity:new T.Vector2(),path:0,
@@ -100,7 +100,7 @@ export function install(room){
     // Reverse from the actual displayed fractions. Interruptions need no
     // synthetic trip to the hand, even before the first texture upload.
     h.phase='returning';h.repacking=false;h.start=performance.now()
-    h.reverse=h.path
+    h.last=h.start;h.reverse=h.path
     h.velocity.set(0,0);h.fold=false;h.recenter=false
   }
   function close(){
@@ -162,7 +162,9 @@ export function install(room){
   }
   function render(){
     if(!held)return false
-    pass.draw(roots(),smooth((held.blend-.02)/.85))
+    const clear=!held.item.printedCase||(held.run>=.92&&held.blend>=.14)
+    const fadeFrom=held.item.printedCase ? .14 : .02
+    pass.draw(roots(),smooth((held.blend-fadeFrom)/.85),clear)
     return true
   }
   function update(dt){
@@ -171,9 +173,16 @@ export function install(room){
     const h=held,{item,root,parent}=h,cam=ctx.camera
     if(h.repacking&&item.packUntilReady())beginReturn(h)
     const returning=h.phase==='returning'
-    const duration=reduced.matches?1:returning?
-      (item.returnMs??carryMs.putBack+h.bonus)*Math.max(.18,h.reverse):(item.pickupMs??carryMs.pickup+h.bonus)
-    const t=clamp((performance.now()-h.start)/duration)
+    // onOpen, GPU warm-up and the first matrix upload do not consume the slide.
+    const now=performance.now()
+    if(h.start==null)h.start=h.last=now
+    const paper=item.printedCase
+    if(paper&&!reduced.matches&&now-h.last>42)h.start+=now-h.last-42
+    h.last=now
+    const pickup=item.pickupMs??(paper?carryMs.pickup:smallMs.pickup+h.bonus)
+    const putBack=item.returnMs??(paper?carryMs.putBack:smallMs.putBack+h.bonus)
+    const duration=reduced.matches?1:returning?putBack*Math.max(.18,h.reverse):pickup
+    const t=clamp((now-h.start)/duration)
     if(returning&&t===1){
       const next=h.next
       restore(!!next)
@@ -183,9 +192,10 @@ export function install(room){
     // A partial reversal brakes at the actual rendered point. A full return
     // visits the same positions in reverse, including the last shelf slide.
     h.path=returning?h.reverse*(1-(h.reverse<.995?t*t*(2-t):t)):t
-    h.run=smooth(h.path/.345)
-    const cleared=item.clearAt??.19
-    h.blend=smooth((h.path-cleared)/(1-cleared))
+    const cleared=paper ? .34 : (item.clearAt??.19)
+    h.run=smooth(h.path/(paper ? cleared : .345))
+    const u=clamp((h.path-cleared)/(1-cleared))
+    h.blend=smooth(paper?u+.28*u*(1-u):u)
     if(!returning&&t===1)h.phase='held'
     h.lift=h.run*.24+h.blend*.76
     input.update(h,dt)
@@ -205,14 +215,17 @@ export function install(room){
     goal.set(0,distance*cone*cY,-distance).applyQuaternion(cam.quaternion).add(cam.position)
     at.copy(origin).addScaledVector(h.exit,h.run)
     if(item.id==='pocketRadio'||item.id==='cassette')at.y+=.0026*h.run
-    // Interpolate reciprocal depth. A linear world-space flight compresses
-    // most of the visible size change into the last few frames near the eye.
-    const startZ=Math.max(distance,-temp.copy(at).applyMatrix4(cam.matrixWorldInverse).z)
-    const travel=h.blend*startZ/(distance+(startZ-distance)*h.blend)
+    // The printed carton uses the same easing for position, scale and turn.
+    // Keep the reciprocal-depth path for appliances and other props.
+    let travel=h.blend
+    if(!paper){
+      const startZ=Math.max(distance,-temp.copy(at).applyMatrix4(cam.matrixWorldInverse).z)
+      travel=h.blend*startZ/(distance+(startZ-distance)*h.blend)
+    }
     at.lerp(goal,travel)
     // At 10–12° a fixed world-space lift can throw the upper half of a
     // jacket out of frame. Bound the arc by the angular size of the lens.
-    const arc=Math.min(item.case3d ? .074 : .042,cone*distance*.18)
+    const arc=Math.min(paper ? .028 : item.case3d ? .074 : .042,cone*distance*.18)
     at.y+=arc*Math.sin(Math.PI*h.blend)
     scale.lerp(temp.setScalar(mag),travel)
     rot.copy(cam.quaternion)
@@ -227,7 +240,13 @@ export function install(room){
       const tiltX=(hinge.rest-Math.min(angle,1.18))*.5+smooth((angle-1.)/1.91)*hinge.rest*.5
       rot.multiply(tilt.setFromAxisAngle(axis.fromArray(xAxis),tiltX))
     }
-    restQ.slerp(rot,h.blend)
+    if(item.wideSpine){
+      // The long axis starts vertical. Turn the cover toward the eye
+      // with this axis upright, then roll it about the screen normal.
+      tilt.setFromAxisAngle(axis.set(0,0,1),Math.PI/2).premultiply(cam.quaternion)
+      restQ.slerp(tilt,smooth(h.blend/.62))
+      restQ.slerp(rot,smooth((h.blend-.46)/.54))
+    }else restQ.slerp(rot,h.blend)
     mx.compose(at,restQ,scale)
     root.matrix.copy(inv).multiply(mx).multiply(h.grip)
     root.matrix.decompose(root.position,root.quaternion,root.scale)
@@ -252,6 +271,7 @@ export function install(room){
       get phase(){return held?.repacking?'packing':held?.phase||'idle'},
       get tuner(){return rows.get('pocketRadio')?.finish.tune?.status},
       get folded(){return held?.fold||false},get ids(){return [...rows.keys()]},
+      get motion(){return held&&{path:held.path,run:held.run,blend:held.blend}},
       get rotation(){return held?.spin.clone()||null},get zoom(){return held?.zoom||1},
       get objects(){return roots()},get progress(){return held?.lift||0},
       restoreNow(){if(held)restore()}

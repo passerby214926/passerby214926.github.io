@@ -11,7 +11,7 @@ const desk=/\/(window_sashes|keyboard|tea_glass|dvd_drive|desk_game_[^/]+|ost_st
 const queues=[[],[],[]]
 let reads=0,visible=false,records=false
 function pump(){
-  const limit=matchMedia('(pointer:coarse)').matches?3:5
+  const limit=matchMedia('(pointer:coarse)').matches?1:2
   while(reads<limit){
     const job=queues[0].shift()||(visible&&queues[1].shift())||(records&&queues[2].shift())
     if(!job)return
