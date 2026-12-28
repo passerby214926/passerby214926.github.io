@@ -172,7 +172,7 @@ export function install(room){
     }
   }
   // Both a short tap and a deliberate opening play the four-note motif.
-  function bottle(n){
+  function bottle(n,finishing=false){
     if(!Number.isInteger(n)||n<0||n>3)return
     if(room.keepsakesAPI.active)room.keepsakesAPI.close(false)
     const now=performance.now()
@@ -181,14 +181,17 @@ export function install(room){
     bottleAt=now
     play('marble'+(n+1),.81,-.55+n*.26)
     if(sequence===4){
-      sequence=0;emit('ramune');bubbleUntil=clock+1.6;room.ramuneAPI?.cheers()
+      sequence=0;emit('ramune');bubbleUntil=clock+1.6
+      // The last plunger has its own toast and a burst on landing.
+      if(finishing)return
+      room.ramuneAPI?.cheers()
       note('八月二十日到二十三日，四颗玻璃弹珠一起响了起来。')
     }
     ctx.wake()
   }
   function cancel(){
     const s=sky.status
-    const hide=activeWord||s.rainbow>=0||s.festival>=0||s.fireflies>=0||melody>0||timer||clock<bubbleUntil||clock<messageUntil||returnView
+    const hide=room.ramuneAPI?.cancelShow()||activeWord||s.rainbow>=0||s.festival>=0||s.fireflies>=0||melody>0||timer||clock<bubbleUntil||clock<messageUntil||returnView
     if(!hide)return false
     sipUntil=0
     clearTimeout(timer);timer=null;sequence=0;stamps.length=0
@@ -239,8 +242,9 @@ export function install(room){
     listen(window,'keydown',typed)
     for(const event of ['blur','pointerdown','compositionstart','hashchange'])listen(window,event,resetTyping)
     room.eggsAPI={openPuzzle,closePuzzle,route,plush,calendar,cancel,bottle,
+      lamunation(){emit('lamunation');bubbleUntil=clock+1.6;messageUntil=0},
       reserved:event=>suppressed.has(event),
-      get status(){return {counts:{...counts},sky:sky.status,activeWord,sequence,wiped,opened,
+      get status(){return {lamunation:room.ramuneAPI?.lamunation,counts:{...counts},sky:sky.status,activeWord,sequence,wiped,opened,
         melody:Math.max(0,melody),teaRounds,darkFor,showGate,bubbles:clock<bubbleUntil}}}
   }
   function dispose(){

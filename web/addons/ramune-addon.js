@@ -1,3 +1,4 @@
+import {createRamuneProjection} from './ramune-projection.js'
 import {makeSoda} from './ramune-physics.js?v=8.7b17'
 
 const brands=[
@@ -8,6 +9,7 @@ const brands=[
 const unit=35/36
 const seat=j=>[-1.489*unit,.482*unit,-(.37+.12*(j-1.5))*unit]
 const id=j=>'soda'+j
+const toast='四颗弹珠全部落底 · LAMUNATION! 干杯'
 
 function contact(T,base){
   const m=new T.Mesh(new T.PlaneGeometry(.082,.082),new T.ShaderMaterial({
@@ -25,7 +27,14 @@ function contact(T,base){
 
 export function install(room){
   const rack=[],keys=new AbortController()
-  let ctx,hand,disposed=false,now=0
+  let ctx,hand,disposed=false,now=0,projection,pending=null
+  const complete=()=>rack.length===4&&rack.every(b=>b.soda.opened)
+  function cancelShow(){
+    const waiting=!!pending
+    pending=null
+    return projection.cancel()||waiting
+  }
+  function cheers(){for(const b of rack)b.soda.cheers()}
   function title(b){
     if(hand.activeId!==id(b.j))return
     hand.setTitle(brands[b.j],b.soda.opened?'轻摇瓶身　/　R 换一瓶':'轻按瓶口　/　Space')
@@ -34,11 +43,14 @@ export function install(room){
     if(!b||hand.phase!=='held'||hand.activeId!==id(b.j))return false
     if(b.soda.opened)return b.soda.shake()
     if(!b.soda.pop())return false
-    room.eggsAPI.bottle(b.j)
+    const last=rack.every(other=>other===b||other.soda.opened)
+    if(last)projection.prepare()
+    room.eggsAPI.bottle(b.j,last)
     return true
   }
   function reset(b){
     if(!b)return false
+    cancelShow()
     b.soda.reset()
     title(b);ctx.wake()
     return true
@@ -60,7 +72,10 @@ export function install(room){
       root,homeMatrix:grip.toArray(),label:brands[j],size:.20,
       fitHeight:.736,fitRatio:.34,tilt:[.056,-.04],exit:[0,.074,0],
       clearAt:.30,pickupMs:555,returnMs:433,
-      onOpen(){b.lastYaw=-.04;b.stroke=0;title(b)},
+      onOpen(){
+        b.lastYaw=-.04;b.stroke=0;title(b)
+        if(!soda.opened&&rack.every(o=>o===b||o.soda.opened))projection.prepare()
+      },
       onProgress(t){b.lift=t;shade.material.uniforms.strength.value=Math.max(0,1-t*9)},
       onFrame(dt,h,ui){
         const dx=h.yaw-b.lastYaw
@@ -80,7 +95,7 @@ export function install(room){
         if(e.code==='KeyR')return e.repeat||reset(b)
         return false
       },
-      onStep:delta=>hand.cycle(id((j+delta+4)%4)),
+      onStep:delta=>!pending&&hand.cycle(id((j+delta+4)%4)),
       onClose(){b.lift=0;shade.material.uniforms.strength.value=1}
     })
   }
@@ -98,6 +113,7 @@ export function install(room){
     const [grip,model]=await Promise.all([c.inspectReady,c.loadModel('models/parts/ramune_bottles.glb')])
     if(disposed){ctx.disposeModel(model);return}
     hand=grip
+    projection=createRamuneProjection(ctx,room,seat,keys.signal)
     for(let j=0;j<4;j++)attach(c.THREE,model,j)
     // Tap the slat below a bottle to play its date. The mesh itself always lifts.
     for(let j=0;j<4;j++){
@@ -115,7 +131,8 @@ export function install(room){
       if(Math.max(Math.abs(p.x),Math.abs(p.y),Math.abs(p.z))<=1)tap(Number(e.code.at(-1))-1)
     },{signal:keys.signal})
     room.ramuneAPI={open,tap,reset:j=>reset(rack[j]),pop:()=>play(rack.find(b=>id(b.j)===hand.activeId)),
-      cheers(){for(const b of rack)b.soda.cheers()},
+      cheers,cancelShow,
+      get lamunation(){return {...projection.status,pending:pending?.j??null}},
       get roots(){return rack.map(b=>b.root)},
       get status(){return rack.map(b=>({id:id(b.j),brand:brands[b.j],seat:seat(b.j),lift:b.lift,...b.soda.status}))}}
   }
@@ -124,11 +141,33 @@ export function install(room){
     for(const b of rack){
       const was=b.soda.opened
       b.soda.update(dt,state,b.lift)
-      if(was!==b.soda.opened)title(b)
+      if(was!==b.soda.opened){
+        title(b)
+        // Only a live seal transition arms the show. Restoring four opened
+        // bottles from localStorage must never start it on page load.
+        if(complete()){
+          pending={j:b.j,at:now+.74}
+          ctx.notify(toast)
+        }
+      }
     }
+    if(pending){
+      if(!hand.active){
+        pending=null
+        if(complete()){
+          cheers()
+          const tip=document.getElementById('status')
+          if(tip?.textContent===toast)tip.hidden=true
+          projection.start()
+          room.eggsAPI.lamunation()
+        }
+      }else if(hand.activeId!==id(pending.j))pending=null
+      else if(now>=pending.at&&hand.phase==='held')hand.close()
+    }
+    projection.update(dt)
   }
   function dispose(){
-    disposed=true;keys.abort()
+    disposed=true;keys.abort();projection?.dispose()
     for(const b of rack){b.release();b.soda.dispose();ctx.disposeModel(b.root);ctx.disposeModel(b.shade)}
     rack.length=0;delete room.ramuneAPI
   }

@@ -24,6 +24,8 @@ export function bindInteraction(room,controls){
   }
   function back(){
     const active=mode()
+    if(room.ramuneAPI?.lamunation.active&&['roam','focus','drawer','vinyl'].includes(active))
+      return room.ramuneAPI.cancelShow()
     if(room.cinemaAPI?.zen&&['roam','focus','drawer','menu'].includes(active)){
       room.cinemaAPI.setZen(false);return true
     }

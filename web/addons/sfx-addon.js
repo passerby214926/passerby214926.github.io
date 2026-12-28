@@ -178,6 +178,24 @@ function synth(ac,key){
         if(i%3===0)brush(t,.015,v*2.36,2760,10500,.00065)
       }
       break
+    case 'lamunation':{
+      // Four glass attacks, then the spray opens into a quiet major sixth.
+      for(const [i,f] of [659.26,783.99,987.77,1174.66].entries()){
+        const t=i*.045
+        tick(t,1880+i*117,.69)
+        ring(t+.006,f*1.98,.114,.53,1.003)
+        ring(t+.021,f*3.12,.037,.27)
+        ring(.32+t,f,.096,2.46,1,.012)
+        ring(.32+t,f*2.005,.024,1.58)
+      }
+      brush(.012,.57,.42,410,4490,.045,2.96)
+      brush(.055,2.13,.27,1680,9870,.106,3.94)
+      for(let i=0;i<58;i++){
+        const t=.035+Math.random()**1.6*1.36
+        ring(t,rand(720,3380),rand(.016,.068),rand(.024,.11),rand(1.16,1.88))
+      }
+      break
+    }
     case 'marble1':case 'marble2':case 'marble3':case 'marble4':{
       const f=[523.251,587.33,659.255,783.991][+key.at(-1)-1]
       tick(0,1821,.54)
