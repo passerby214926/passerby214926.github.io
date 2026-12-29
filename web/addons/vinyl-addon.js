@@ -1,3 +1,4 @@
+import {albumPrint,createAlbumProjection} from './vinyl-glass.js'
 import {fetchWithRetry} from '../network.js'
 import {createVinylPicker} from './vinyl-picker.js?v=8.7b5'
 import {tracks} from '../config.js?v=7.4'
@@ -14,6 +15,7 @@ const field={base:[.013,.016,.025],sunset:[.83,.554,.376],night:[.065,.132,.29],
 
 export function install(room){
   let ctx,T,deck,slots,picker,center,top,show,face,flat,Y,negZ,armLift,homeSpin,stage
+  let projection
   let current=null, job=null, active=false, disposed=false, spin=0, speed=0, cue=0
   let rimDepth,manualDisc=false, manualArm=false, ticket=0
   const rows=new Map(),reserved=new Set()
@@ -178,6 +180,7 @@ export function install(room){
         if(node.material.userData.surface==='antistatic')node.material.depthWrite=false
         if(map)map.anisotropy=Math.min(8,ctx.renderer.capabilities.getMaxAnisotropy())
       })
+      record.print=albumPrint(record)
       ctx.applyRoomLighting(root,field)
       sleeve.position.copy(record.base);sleeve.quaternion.copy(record.q)
       copy(disc,sleeve)
@@ -262,7 +265,7 @@ export function install(room){
     if(job)return job.next===next?job.done:Promise.resolve(false)
     if(manualDisc||manualArm)return Promise.reject(Error('请先归还由插件接管的唱片或唱臂'))
     if(current===next){
-      if(ctx.player.state.paused||(!ctx.player.state.song&&ctx.player.recordSongs(id).some(t=>t.src)))return ctx.player.playRecord().then(()=>!ctx.player.state.paused)
+      if(ctx.player.state.paused||ctx.player.state.recordId!==id)return ctx.player.playRecord().then(()=>!ctx.player.state.paused)
       return Promise.resolve(true)
     }
     picker?.close()
@@ -447,6 +450,7 @@ export function install(room){
     disposed=true;active=false;ticket++
     if(job)job.resolve(false)
     job=null
+    projection?.dispose()
     picker?.dispose()
     if(rimDepth)ctx.disposeModel(rimDepth)
     if(current&&manualDisc)current.root.add(current.disc)
@@ -484,6 +488,7 @@ export function install(room){
     ctx=c;T=c.THREE
     hand=await c.inspectReady
     const meta=c.meta
+    projection=createAlbumProjection(c,room)
     deck=meta.vinylTurntable;slots=meta.vinylCrateSlots
     Y=point(0,1,0);negZ=point(0,0,-1)
     center=at(deck.discCenter)
@@ -512,6 +517,7 @@ export function install(room){
     const bottom=pt=>[pt[0],slots[0].floorY-.01,pt[2]]
     c.registerHotspot('vinylcrate',{quad:[left,rightLip,bottom(rightLip),bottom(left)],label:'黑胶唱片箱 · 选唱片',onClick:()=>picker.open()})
     c.setVinylAPI({
+      get projection(){return projection.status},
       getTracks:(id=current?.data.id)=>ctx.player.recordSongs(id).map(({src,...t})=>({...t,available:!!src})),
       playTrack:key=>!job&&current?ctx.player.playTrack(ctx.player.state.album.songs.findIndex(t=>t.trackId===key)):Promise.resolve(false),
       list:()=>status.items.map(r=>({...r})),getState,select,register,unregister,part,drive,
@@ -526,10 +532,13 @@ export function install(room){
     active=true
     refreshLibrary()
   }
-  function update(dt){
+  function update(dt,state){
     if(!active)return
     if(job){advance(dt);ctx.wake()}
     else for(const r of rows.values())idle(r,dt)
+    const onPlatter=current?.disc.visible&&!manualDisc&&inspection!==current&&
+      (!job||status.phase==='start'&&job.played)
+    projection.update(dt,onPlatter?current:null,state.level)
     refresh()
   }
   room.registerAddon('vinyl',{init,update,dispose})

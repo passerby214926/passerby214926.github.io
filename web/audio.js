@@ -142,7 +142,7 @@ export function makePlayer(update,notify){
     follow(aperture,true)
     return {outside,filter,transmission,inside,master,rawAmbience,ambienceDuckGain,media,follow,duck,metering,spatial}
   }
-  const state={album:null,track:-1,index:0,paused:true,loading:false,muted:false,volume:.52,rain:false,wind:false,bins:new Uint8Array(1024),
+  const state={album:null,recordId:null,track:-1,index:0,paused:true,loading:false,muted:false,volume:.52,rain:false,wind:false,bins:new Uint8Array(1024),
     // Keep audio.paused specific to the deck. A film should light the CRT
     // without spinning the record or moving its tonearm.
     get videoPlaying(){return !!videoOwner&&!videoOwner.paused&&!videoOwner.ended&&videoOwner.readyState>=2},
@@ -228,7 +228,10 @@ export function makePlayer(update,notify){
   }
   if('requestIdleCallback' in window)requestIdleCallback(prime,{timeout:2200})
   else setTimeout(prime,1200)
-  async function play(index=state.index,restart=false){
+  // A built-in loop can be either a selection in the mixer or the preview
+  // for an unbound LP. Only the latter carries the physical sleeve identity.
+  async function play(index,restart=false,recordId=null){
+    if(index===undefined){index=state.index;recordId=state.recordId}
     claimProgram()
     if(videoActive)unloadVideo?.()
     stop()
@@ -238,6 +241,7 @@ export function makePlayer(update,notify){
       if(audio.src!==t.src){releaseFile();audio.src=t.src}
     }
     if(state.index!==index||restart){offset=0;if(index<0&&audio.currentTime)audio.currentTime=0}
+    state.recordId=index===-2?state.album.id:recordId
     state.index=index;state.loading=true;update()
     const ticket=token
     try{
@@ -278,7 +282,8 @@ export function makePlayer(update,notify){
     state.track=first
     state.index=first<0?fallback:-2
     offset=0
-    if(playNow)return play(state.index,true)
+    state.recordId=record.id
+    if(playNow)return play(state.index,true,record.id)
     update()
   }
   function playTrack(i){
@@ -298,7 +303,7 @@ export function makePlayer(update,notify){
     if(!state.album)return play()
     if(state.index===-2)return play(-2)
     const i=state.album.songs.findIndex(t=>t.src)
-    return i>=0?playTrack(i):play(state.album.fallback)
+    return i>=0?playTrack(i):play(state.album.fallback,false,state.album.id)
   }
   function toggleRecord(){
     if(!state.paused||state.loading)return toggle()
@@ -311,7 +316,7 @@ export function makePlayer(update,notify){
       const songs=library.list(a.id)
       state.album={...a,songs}
       if(state.index>=0&&state.paused&&!state.loading&&songs.some(t=>t.src)){
-        state.index=-2;state.track=songs.findIndex(t=>t.src)
+        state.index=-2;state.recordId=a.id;state.track=songs.findIndex(t=>t.src)
       }
       update()
     }

@@ -161,12 +161,13 @@ function motes(T,shader,uniforms){
   return o
 }
 
-export function createProjection(ctx,room){
+// Each mechanism owns its own resources and envelope. Only the lamp optics,
+// material setup and dust simulation are shared.
+export function createGlassRig(ctx,anchor,prefix){
   const T=ctx.THREE
-  const anchor=ctx.meta.animatedParts.musicbox.glassLidPivot
   const origin=new T.Group()
   origin.position.fromArray(anchor)
-  origin.name='Orgel · glass lantern';origin.visible=false
+  origin.name=prefix+' · lantern';origin.visible=false
   const [ex,,ez]=ctx.meta.origin
   origin.rotation.y=Math.atan2(ex-anchor[0],ez-anchor[2])
   ctx.scene.add(origin)
@@ -177,7 +178,7 @@ export function createProjection(ctx,room){
     uniforms,transparent:true,side:T.DoubleSide,forceSinglePass:true,depthTest:true,depthWrite:false,toneMapped:false,
     blending:plus?T.AdditiveBlending:T.NormalBlending,vertexShader:v,fragmentShader:shared+fragment})
   const add=(name,o,order)=>{
-    o.name='Orgel · '+name;o.raycast=()=>{};o.renderOrder=order
+    o.name=prefix+' · '+name;o.raycast=()=>{};o.renderOrder=order
     origin.add(o);return o
   }
   const sheet=(name,w,h,y,m,z=0,order=16)=>{
@@ -191,6 +192,19 @@ export function createProjection(ctx,room){
     images.push(map)
     return map
   }
+  function dispose(){
+    origin.removeFromParent()
+    for(const o of origin.children){o.geometry.dispose();o.material.dispose()}
+    for(const map of images)map.dispose()
+  }
+  const dust=()=>add('rising dust',motes(T,shader,u),19)
+  return {origin,u,shader,add,sheet,tex,dust,dispose,lampGlass,beam,penumbra,ring}
+}
+
+export function createProjection(ctx,room){
+  const T=ctx.THREE
+  const {origin,u,shader,add,sheet,tex,dust,dispose:releaseRig}=createGlassRig(ctx,ctx.meta.animatedParts.musicbox.glassLidPivot,'Orgel')
+  origin.name='Orgel · glass lantern'
   const fire=sheet('filament',.156,.121,-.015,shader(lampGlass,u,true),0,12)
   fire.rotation.x=-.58
   const cone=sheet('taper',.367,.284,.123,shader(beam,u,true),-.024,13)
@@ -215,7 +229,7 @@ export function createProjection(ctx,room){
   g.setAttribute('seed',new T.InstancedBufferAttribute(seed,4))
   const petals=add('falling blossom',new T.Mesh(g,shader(petalFragment,u,false,petalVertex)),18)
   petals.frustumCulled=false
-  add('rising dust',motes(T,shader,u),19)
+  dust()
   let loaded=false,dead=false,requested=false,fade=0,track=0
   function ready(){
     if(requested)return
@@ -257,11 +271,6 @@ export function createProjection(ctx,room){
     aura.scale.setScalar(.958+.043*Math.sin(.98*t)+.019*level)
   }
   const inverse=origin.quaternion.clone().invert()
-  function dispose(){
-    dead=true;origin.removeFromParent()
-    for(const o of origin.children){o.geometry.dispose();o.material.dispose()}
-    for(const map of images)map.dispose()
-  }
-  return {update,dispose,get status(){return {active:origin.visible,track,loaded,opacity:u.burn.value,mix:u.mood.value,
+  return {update,dispose(){dead=true;releaseRig()},get status(){return {active:origin.visible,track,loaded,opacity:u.burn.value,mix:u.mood.value,
     petals:petals.visible&&origin.visible?g.instanceCount:0,time:u.clock.value,angle:cuts[track]?.rotation.y}}}
 }
