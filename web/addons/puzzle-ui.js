@@ -18,7 +18,7 @@ function button(id,label,extra=''){
 }
 export function createHUD(onAction){
   const sheet=document.createElement('link')
-  sheet.rel='stylesheet';sheet.href=new URL('./puzzle.css?v=8.7b13',import.meta.url).href
+  sheet.rel='stylesheet';sheet.href=new URL('./puzzle.css?v=8.7b25',import.meta.url).href
   document.head.append(sheet)
   const root=document.createElement('section')
   root.id='summerPuzzle';root.hidden=true
@@ -26,11 +26,11 @@ export function createHUD(onAction){
   root.innerHTML='<div class="pz-label"><span></span><small></small><time></time></div>'+
     '<button type="button" class="pz-peek" aria-label="拼图选项" aria-controls="pz-tools" aria-expanded="false"><i></i></button>'+
     '<div class="pz-tools" id="pz-tools" role="group" aria-label="拼图选项">'+
-      button('prev','上一幅')+'<span class="pz-name"></span>'+button('next','下一幅')+
+      button('prev','上一幅')+'<span class="pz-name"></span>'+button('next','下一幅','<span>换一幅</span>')+
       '<div class="pz-levels" role="group" aria-label="拼图片数">'+[12,24,48].map((n,i)=>
         '<button type="button" data-level="'+i+'" data-do="level" aria-label="'+n+'片">'+n+'</button>').join('')+'</div>'+
       '<div class="pz-mode">'+button('guide','参考底图')+button('edge','仅看边缘')+button('tidy','整理散片')+'</div>'+
-      '<div class="pz-end" hidden>'+button('full','高清赏图')+button('replay','打散重拼','<span>重拼</span>')+'</div>'+
+      '<div class="pz-end" hidden>'+button('full','高清赏图','<span>高清赏图</span>')+button('replay','打散重拼','<span>打散重拼</span>')+'</div>'+
       button('upload','自选图片（可多选）')+button('back','放回抽屉')+
       '<input type="file" accept="image/png,image/jpeg,image/webp,image/avif" multiple hidden></div>'
   document.body.append(root)
@@ -42,7 +42,7 @@ export function createHUD(onAction){
   const actions=Object.fromEntries([...tools.querySelectorAll('[data-do]')].map(b=>[b.dataset.do,b]))
   const events=new AbortController()
   const listen=(target,type,callback,capture=false)=>target.addEventListener(type,callback,{capture,signal:events.signal})
-  let timer=0,previous='',pending=false
+  let timer=0,previous='',pending=false,pinnedOpen=false
   const mouse=matchMedia('(hover:hover)')
   function expand(open){
     root.classList.toggle('pz-shown',open)
@@ -53,6 +53,7 @@ export function createHUD(onAction){
     if(root.hidden)return
     clearTimeout(timer)
     expand(true)
+    if(pinnedOpen)return
     timer=setTimeout(()=>{
       if(tools.querySelector(':focus-visible')||mouse.matches&&tools.matches(':hover'))return
       expand(false)
@@ -114,11 +115,11 @@ export function createHUD(onAction){
   function show(open){
     if(root.hidden===!open)return
     clearTimeout(timer)
-    root.hidden=!open
+    root.hidden=!open;previous='';pinnedOpen=false
     expand(false)
   }
-  function update({title='',level=0,count=12,pinned=0,won=false,guide=false,edges=false,best,ms=0,reading=false,local=false,busy=false}){
-    const state=[title,level,count,pinned,won,guide,edges,best,won?ms:0,reading,local,busy].join('|')
+  function update({title='',level=0,count=12,pinned=0,won=false,guide=false,edges=false,best,ms=0,reading=false,local=false,busy=false,held=false}){
+    const state=[title,level,count,pinned,won,guide,edges,best,won?ms:0,reading,local,busy,held].join('|')
     if(previous===state)return
     previous=state;pending=busy
     caption.textContent='夏日拼图 · '+(title.startsWith('祈莉')?'祈莉':title||'祈莉')
@@ -128,11 +129,20 @@ export function createHUD(onAction){
     record.hidden=!won||!ms
     record.textContent=won?elapsed(ms)+(best?'  ·  最佳 '+elapsed(best):''):''
     mode.hidden=won;end.hidden=!won
+    root.classList.toggle('pz-finished',won)
+    const pin=won&&held&&!busy
+    if(pin!==pinnedOpen){
+      pinnedOpen=pin
+      clearTimeout(timer)
+      expand(pin)
+    }
     levels.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===level)))
     actions.guide.setAttribute('aria-pressed',String(guide))
     actions.edge.setAttribute('aria-pressed',String(edges))
     actions.full.setAttribute('aria-pressed',String(reading))
     const label=reading?'恢复原尺寸':'高清赏图'
+    actions.full.querySelector('span').textContent=label
+    actions.next.setAttribute('aria-label',won?'换一幅':'下一幅')
     actions.full.title=label;actions.full.setAttribute('aria-label',label)
   }
   function dispose(){

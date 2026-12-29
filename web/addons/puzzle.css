@@ -78,3 +78,22 @@ body[data-puzzle=open] :is(.tools,#mixer,#status,#room>:not(#view)){
 @media (prefers-reduced-motion:reduce){
   #summerPuzzle :is(.pz-tools,.pz-peek){transition:none}
 }
+
+#summerPuzzle [data-do=next] span{display:none}
+#summerPuzzle.pz-finished .pz-tools button:is([data-do=full],[data-do=replay],[data-do=next]){
+  width:auto;min-height:38px;gap:5px;padding:0 11px;border-radius:24px
+}
+#summerPuzzle.pz-finished .pz-tools button span{display:inline;font:500 13px/1.15 var(--serif)}
+#summerPuzzle.pz-finished [data-do=replay]{background:#ffcf8826;color:#ffdda7}
+@media(max-width:640px){
+  #summerPuzzle.pz-finished .pz-tools{width:min(380px,calc(100vw - 16px));padding:4px;justify-content:center;flex-wrap:wrap;border-radius:22px}
+  #summerPuzzle.pz-finished .pz-tools .pz-end{order:1;flex-basis:100%;justify-content:center;gap:12px}
+  #summerPuzzle.pz-finished .pz-end::before{display:none}
+  #summerPuzzle.pz-finished .pz-name{max-width:3em}
+  #summerPuzzle.pz-finished .pz-tools button:is([data-do=full],[data-do=replay],[data-do=next]){padding:0 8px;min-height:42px}
+  #summerPuzzle.pz-finished .pz-tools button{min-width:30px}
+  #summerPuzzle.pz-finished [data-do=next] svg{order:1}
+}
+@media(max-width:370px){
+  #summerPuzzle.pz-finished .pz-name{display:none}
+}

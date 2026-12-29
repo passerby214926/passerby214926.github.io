@@ -58,7 +58,7 @@ export function createControls(ctx,room,hand,actions,signal){
     h.spin.setFromEuler(angles.set(h.pitch,h.yaw,0,'XYZ'))
   }
   listen(window,'pointerdown',e=>{
-    if(paused()||e.target.closest?.('.inspectEdge')||e.button!==0)return
+    if(paused()||e.target.closest?.('.inspectEdge,#newSoda')||e.button!==0)return
     if(!e.isPrimary){
       if(drag&&e.pointerType==='touch'&&!pair){
         const x=drag.lastX,y=drag.lastY
@@ -122,7 +122,7 @@ export function createControls(ctx,room,hand,actions,signal){
     }
   })
   listen(window,'pointerup',e=>{
-    if(paused()||e.button!==0||e.target.closest?.('.inspectEdge'))return
+    if(paused()||e.button!==0||e.target.closest?.('.inspectEdge,#newSoda'))return
     if(pair&&(e.pointerId===pair.id||e.pointerId===drag?.id)){
       stop(e)
       const direction=pair.step
@@ -172,6 +172,7 @@ export function createControls(ctx,room,hand,actions,signal){
     ctx.wake()
   })
   listen(window,'keydown',e=>{
+    if(e.target.id==='newSoda'&&(e.key==='Enter'||e.code==='Space'))return
     if(paused()||e.altKey||e.ctrlKey||e.metaKey)return
     const h=hand()
     if(e.key==='Escape'){if(!e.repeat)actions.close()}

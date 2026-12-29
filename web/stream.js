@@ -120,7 +120,7 @@ export async function firstFrame(meta,progress,mobile){
     }
   }catch{/* Mixed CDN versions can fall back to the original loose files. */}
   delete window.openingRead
-  if(!packed){progress.max=42;progress.value=0}
+  let decoded=0
   faces.forEach((face,f)=>{
     tasks.push(async()=>depth.set(packed?packed[f*7]:await radial(meta,n,n,face),f*pixels*2))
     meta.layers.forEach((group,i)=>tasks.push(async()=>{
@@ -132,7 +132,7 @@ export async function firstFrame(meta,progress,mobile){
       }finally{img.close()}
     }))
   })
-  await parallel(tasks,mobile?6:12,async f=>{await f();if(!packed)progress.value++})
+  await parallel(tasks,mobile?6:12,async f=>{await f();if(!packed)progress(18*++decoded/42)})
   canvas.width=canvas.height=1
   return {light:array(n,36,light),depth:array(n,6,depth,true)}
 }
@@ -198,7 +198,7 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
   }
   // Decode only a few independent layers at once, not a 576 MiB CPU mirror
   // for a set of 36 full-resolution RGBA layers.
-  async function mainTier(n,token){
+  async function mainTier(n,token,onLayer){
     const split=n>1024
     const currentDepth=u.depthMaps.value
     const z=Math.min(n,depthSize)
@@ -242,7 +242,7 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
     try{
       await parallel(tasks,mobile?6:12,async task=>{
         while(!stale()){
-          try{await task();return}
+          try{await task();onLayer?.(tasks.length);return}
           catch(err){
             if(stale())return
             label('streamError',err.message)
@@ -287,7 +287,7 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
       if(!attached){head.dispose();if(split)tail.dispose()}
     }
   }
-  async function start(){
+  async function start(onLayer,beforeFull){
     const token=++generation
     setTier(meta.sizes[0])
     label('detailResolution',0);label('detailDepthResolution',0)
@@ -299,7 +299,8 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
     try{
       for(const n of tiers){
         if(token!==generation)return
-        await mainTier(n,token)
+        if(n>1024)await beforeFull?.()
+        await mainTier(n,token,n<=1024?onLayer:null)
       }
     }catch(e){
       if(token===generation){
@@ -433,4 +434,3 @@ export function createStream({renderer,view,meta,camera,uniforms:u,opening,mobil
   }
   return {slots,clips,start,update,get loading(){return switching||upgrading||!!busy}}
 }
-

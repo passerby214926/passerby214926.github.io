@@ -28,6 +28,8 @@ function contact(T,base){
 export function install(room){
   const rack=[],keys=new AbortController()
   let ctx,hand,disposed=false,now=0,projection,pending=null
+  let fresh,tray,offRail,railPoint,railLabel
+  const heldBottle=()=>rack.find(b=>hand.activeId===id(b.j))
   const complete=()=>rack.length===4&&rack.every(b=>b.soda.opened)
   function cancelShow(){
     const waiting=!!pending
@@ -38,6 +40,7 @@ export function install(room){
   function title(b){
     if(hand.activeId!==id(b.j))return
     hand.setTitle(brands[b.j],b.soda.opened?'轻摇瓶身　/　R 换一瓶':'轻按瓶口　/　Space')
+    fresh.textContent=complete()?'换四瓶新汽水':'换新瓶'
   }
   function play(b){
     if(!b||hand.phase!=='held'||hand.activeId!==id(b.j))return false
@@ -48,12 +51,70 @@ export function install(room){
     room.eggsAPI.bottle(b.j,last)
     return true
   }
-  function reset(b){
-    if(!b)return false
-    cancelShow()
-    b.soda.reset()
-    title(b);ctx.wake()
+  function replay(){
+    if(!complete()||pending||projection.status.active||hand.active||room.interaction?.blocked)return false
+    cheers()
+    const tip=document.getElementById('status')
+    if(tip?.textContent===toast)tip.hidden=true
+    projection.start()
+    room.eggsAPI.lamunation()
     return true
+  }
+  function reset(b,all=false){
+    if(!all&&!b)return false
+    if(projection.status.active)return false
+    cancelShow()
+    room.eggsAPI?.resetBottles()
+    for(const item of all?rack:[b])item.soda.reset()
+    room.sfxAPI?.play('sodaStrike',.53,-.08)
+    const current=heldBottle()
+    if(current)title(current)
+    if(!current&&all)ctx.notify('换好了，四瓶冰凉的新汽水。')
+    ctx.wake()
+    return true
+  }
+  const resetAll=()=>reset(null,true)
+  function actions(){
+    const make=(name,parent,click)=>{
+      const button=document.createElement('button')
+      button.type='button';button.id=name;button.hidden=true
+      button.addEventListener('click',click,{signal:keys.signal})
+      parent.append(button)
+      return button
+    }
+    fresh=make('newSoda',document.getElementById('roomInspect'),()=>{
+      const current=heldBottle()
+      if(!current||hand.phase!=='held')return
+      reset(current,complete())
+      ctx.renderer.domElement.focus({preventScroll:true})
+    })
+    tray=make('newCrate',document.body,resetAll)
+    tray.textContent='四瓶已开 · 换四瓶新汽水'
+    const [x,y,z]=seat(0),front=x+.068*unit,mid=(z+seat(3)[2])/2
+    railPoint=new ctx.THREE.Vector3(front,y+.009*unit,mid)
+    railLabel=railPoint.clone()
+  }
+  function updateActions(){
+    const full=complete()
+    const current=heldBottle()
+    const hide=!current?.soda.opened||hand.phase!=='held'||!!pending
+    if(fresh.hidden!==hide)fresh.hidden=hide
+    const ready=full&&!pending&&!hand.active&&!projection.status.active&&!room.interaction?.blocked
+    if(ready&&!offRail){
+      // Only the lower rail resets. The upper one keeps all four notes.
+      const {x,y,z}=railPoint
+      offRail=ctx.registerHotspot('newRamune',{label:'换四瓶新汽水',onClick:resetAll,
+        quad:[[x,y+.008,z+.229],[x,y+.008,z-.229],[x,y-.008,z-.229],[x,y-.008,z+.229]]})
+    }else if(!ready&&offRail){offRail();offRail=null}
+    if(!ready||document.body.hasAttribute('data-zen')||ctx.camera.fov>(innerHeight>innerWidth?52:25)){
+      if(!tray.hidden)tray.hidden=true
+      return
+    }
+    const p=railLabel.copy(railPoint).project(ctx.camera)
+    const x=Math.round((p.x+1)*innerWidth/2),y=Math.round((1-p.y)*innerHeight/2)+12
+    const outside=Math.abs(p.z)>1||x<110||x>innerWidth-110||y<80||y>innerHeight-88
+    if(tray.hidden!==outside)tray.hidden=outside
+    if(!tray.hidden)tray.style.transform='translate3d('+x+'px,'+y+'px,0) translateX(-50%)'
   }
   function attach(T,model,j){
     const root=model.getObjectByName('bottle'+(j+1))
@@ -92,7 +153,7 @@ export function install(room){
       onKey(key,e){
         if(hand.phase!=='held')return false
         if(key==='Enter'||e.code==='Space')return e.repeat||play(b)
-        if(e.code==='KeyR')return e.repeat||reset(b)
+        if(e.code==='KeyR')return e.repeat||reset(b,e.shiftKey)
         return false
       },
       onStep:delta=>!pending&&hand.cycle(id((j+delta+4)%4)),
@@ -100,7 +161,7 @@ export function install(room){
     })
   }
   function tap(j){
-    if(!rack[j]||room.interaction?.blocked||hand.active)return false
+    if(!rack[j]||room.interaction?.blocked||hand.active||projection.status.active||pending)return false
     room.eggsAPI.bottle(j)
     return true
   }
@@ -115,6 +176,7 @@ export function install(room){
     hand=grip
     projection=createRamuneProjection(ctx,room,seat,keys.signal)
     for(let j=0;j<4;j++)attach(c.THREE,model,j)
+    actions()
     // Tap the slat below a bottle to play its date. The mesh itself always lifts.
     for(let j=0;j<4;j++){
       const [x,y,z]=seat(j),x0=x+.0675*unit,cy=y+.037*unit
@@ -131,7 +193,7 @@ export function install(room){
       if(Math.max(Math.abs(p.x),Math.abs(p.y),Math.abs(p.z))<=1)tap(Number(e.code.at(-1))-1)
     },{signal:keys.signal})
     room.ramuneAPI={open,tap,reset:j=>reset(rack[j]),pop:()=>play(rack.find(b=>id(b.j)===hand.activeId)),
-      cheers,cancelShow,
+      cheers,cancelShow,replay,resetAll,get complete(){return complete()},
       get lamunation(){return {...projection.status,pending:pending?.j??null}},
       get roots(){return rack.map(b=>b.root)},
       get status(){return rack.map(b=>({id:id(b.j),brand:brands[b.j],seat:seat(b.j),lift:b.lift,...b.soda.status}))}}
@@ -154,20 +216,15 @@ export function install(room){
     if(pending){
       if(!hand.active){
         pending=null
-        if(complete()){
-          cheers()
-          const tip=document.getElementById('status')
-          if(tip?.textContent===toast)tip.hidden=true
-          projection.start()
-          room.eggsAPI.lamunation()
-        }
+        replay()
       }else if(hand.activeId!==id(pending.j))pending=null
       else if(now>=pending.at&&hand.phase==='held')hand.close()
     }
     projection.update(dt)
+    updateActions()
   }
   function dispose(){
-    disposed=true;keys.abort();projection?.dispose()
+    disposed=true;keys.abort();projection?.dispose();fresh?.remove();tray?.remove();offRail?.()
     for(const b of rack){b.release();b.soda.dispose();ctx.disposeModel(b.root);ctx.disposeModel(b.shade)}
     rack.length=0;delete room.ramuneAPI
   }

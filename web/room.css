@@ -80,9 +80,6 @@ dialog:where(:not(#viewer))::backdrop{background:#120a14a6;backdrop-filter:blur(
 #links a:hover img{transform:scale(1.07)}
 #links b{font-size:20px}
 #signature{display:block;text-align:right;color:#dfcbd3}
-#loading{position:fixed;z-index:10;inset:0;background:radial-gradient(at 40% 26%,#725044,#221826);display:grid;place-content:center;letter-spacing:4px;text-align:center;transition:opacity .55s;pointer-events:none}
-#loading h2{font-size:48px}
-progress{width:12rem;height:3px;accent-color:var(--honey);margin:22px auto}
 @media(max-width:970px){
 #quick button{padding:8px 10px}
 #quick svg{display:none}

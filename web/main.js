@@ -5,7 +5,7 @@ import * as T from './vendor/three.module.min.js'
 import {vertexShader,fragmentShader,filmPlate} from './shader.js?v=8.7b18'
 import {fxUniforms} from './addons/room-fx-addon.js?v=8.7b19'
 import {faces,firstFrame,createStream} from './stream.js?v=8.7b17'
-const $=s=>document.querySelector(s), view=$('#view'), progress=$('progress')
+const $=s=>document.querySelector(s), view=$('#view'), progress=window.roomProgress
 const V=(...a)=>new T.Vector3(...a),vec=a=>V(...a)
 const mobile=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion: reduce)').matches
 import {site,channels} from './config.js?v=8.7b12'
@@ -358,7 +358,7 @@ async function init(){
     screenUV=railHit=null
     const runtime=bridge.pick(ray,distance)
     // These small physical contacts are depth checked by the room picker.
-    if(runtime&&/^(rightLamp|rightWashi|snooze[0-3]|musicbox)$/.test(runtime.id))return runtime.id
+    if(runtime&&/^(rightLamp|rightWashi|snooze[0-3]|musicbox|newRamune)$/.test(runtime.id))return runtime.id
     const veil=bridge.api.curtainAPI?.hit(ray,distance)
     const intersections=ray.intersectObjects(hits,false).filter(h=>{
       const id=h.object.name
@@ -432,8 +432,7 @@ async function init(){
   const bridge=createRoom({scene,camera,renderer,meta,lightUniforms:uniforms,player,notify,focusView,wake})
   bridge.api.crtSurface=drawMain.screen.material.uniforms
   function clear(){bridge.hover('');tip.hidden=true;hover='';view.style.cursor='grab';wake()}
-  // Draw the 256 panorama while the separate GLBs and their extensions load.
-  // Keep a small progress cue until their original interaction barrier resolves.
+  // Start rendering behind the opaque loading screen to warm the GPU.
   function resetPointer(){
     if(drag?.wipe)bridge.api.sceneryAPI?.endWipe()
     if(drag?.panel?.i!=null)bridge.api.curtainAPI.release(drag.panel.i)
@@ -456,7 +455,7 @@ async function init(){
   view.dataset.resolution=String(meta.sizes[0])
   view.dataset.depthResolution=String(meta.sizes[0])
   const loading=$('#loading')
-  $('#load').textContent='装配交互…'
+  progress(20,'准备阁楼…')
   bindUI(moveTo,()=>{
     if(!bridge.api.crtAPI?.tap('main'))page=(page+1)%site.lines.length
     dirty=true;wake()
@@ -737,25 +736,76 @@ async function init(){
   // Shader compilation on a cold GPU can take longer than the entire opening.
   tick(performance.now())
   await new Promise(resolve=>requestAnimationFrame(resolve))
-  // Orbit, zoom, navigation and room lights are live before adding models.
-  loading.style.opacity=0
-  await Promise.all(loading.getAnimations().map(animation=>animation.finished.catch(()=>{})))
-  view.dataset.interactive='true'
-  setTimeout(()=>loading.remove(),600)
-  await new Promise(resolve=>requestAnimationFrame(resolve))
+  // The catalogue listens for the panorama, not for the later public reveal.
+  // Waiting for it after the reveal would deadlock the record player.
   window.dispatchEvent(new Event('room-panorama'))
+  const enter=$('#enterEarly')
+  let skipped=false,assembled=false,light=0,done=false
+  const stageKeys=new AbortController()
+  function block(e){
+    if(e.target===enter&&['Tab','Enter',' '].includes(e.key))return
+    if(e.key==='Tab'&&!enter.hidden)enter.focus()
+    if(!e.ctrlKey&&!e.metaKey&&!e.altKey)e.stopImmediatePropagation()
+  }
+  window.addEventListener('keydown',block,{capture:true,signal:stageKeys.signal})
+  const shortcut=new Promise(resolve=>{
+    enter.onclick=()=>{skipped=true;resolve()}
+  })
+  const patience=setTimeout(()=>{enter.hidden=false},8000)
+  function meter(){
+    if(done)return
+    const {loaded,requested,live,total}=bridge.assembly
+    const models=requested?loaded/requested:0
+    const stage=!total?'准备阁楼…':assembled?'调整窗边光影…':
+      models<.4?'安放桌前物件…':models<.85?'布置书架与唱片…':'检查房间互动…'
+    progress(20+light*22+models*38+18*live/(total||1),stage)
+  }
+  const meterId=setInterval(meter,125)
   const installed=import('./addons/manifest.js').then(({install})=>bridge.start(install)).then(()=>{
-    view.dataset.assembled='true'
-    if(location.hash==='#puzzle')bridge.api.eggsAPI?.route()
+    assembled=true;view.dataset.assembled='true'
     wake()
   })
   bg.src=textureURL('art/screen.webp')
-  await Promise.all([installed,stream.start()])
+  // Keep 2048 out of the way of the physical objects. A network stall
+  // cannot indefinitely hold an already furnished room behind the curtain.
+  const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve))
+  const released=Promise.race([installed,shortcut])
+  const streaming=stream.start(n=>{light=Math.min(1,light+1/(n*(mobile?2:1)))},()=>released)
+  const furnished=installed.then(async()=>{
+    const deadline=performance.now()+4500
+    while(+view.dataset.resolution<Math.min(1024,+view.dataset.targetResolution)&&
+          !view.dataset.streamError&&performance.now()<deadline)await nextFrame()
+  })
+  try{
+    await Promise.race([furnished,shortcut])
+  }finally{
+    done=true;clearTimeout(patience);clearInterval(meterId)
+    enter.hidden=true
+  }
+  if(!skipped)progress(100,'欢迎回来')
+  else $('#load').textContent='正在进入…'
+  // Let newly mounted meshes, textures and the first shader variants draw
+  // before exposing the canvas. The opening move only starts at this point.
+  wake()
+  await nextFrame()
+  await nextFrame()
+  loading.style.opacity=0
+  await Promise.all(loading.getAnimations().map(a=>a.finished.catch(()=>{})))
+  stageKeys.abort();loading.remove()
+  view.dataset.interactive='true'
+  view.dataset.entry=skipped?'early':'furnished'
+  bridge.api.cinemaAPI?.start()
+  await installed
+  if(location.hash==='#puzzle'&&!bridge.api.puzzleAPI?.active)bridge.api.eggsAPI?.route()
+  await streaming
 
 }
 init().catch(e=>{
   console.error(e)
-  if($('#load'))$('#load').textContent='载入失败 · '+e.message
+  if($('#load')){
+    $('#load').textContent='连接中断，请重试'
+    const retry=$('#enterEarly')
+    retry.hidden=false;retry.textContent='重新加载';retry.onclick=()=>location.reload()
+  }
   else notify('已保留预览清晰度')
 })
-

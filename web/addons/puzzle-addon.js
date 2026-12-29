@@ -39,7 +39,7 @@ export function install(room){
     if(!active)return
     hud.update({title:list[art]?.title??'祈莉',level,count:kit?.pieces.length??12,pinned:S?.pinned??0,
       won:S?.game.won??false,guide,edges,best:S?.game.best||0,ms:S?.game.ms||0,reading,
-      local:!!list[art]?.local,busy:busy||!S})
+      local:!!list[art]?.local,busy:busy||!S,held:phase==='held'})
   }
   function releaseKit(){
     kit?.dispose();kit=null;texture?.dispose();texture=null
@@ -60,7 +60,8 @@ export function install(room){
     cancel();persist();busy=true;refresh()
     let tex
     try{
-      tex=await loadPrint(T,item.url||new URL(item.file,gallery),active?'high':'low')
+      // Reuse the decoded image when reshuffling, even on a lost connection.
+      tex=restart&&texture?texture.clone():await loadPrint(T,item.url||new URL(item.file,gallery),active?'high':'low')
       if(disposed||rev!==revision){tex.dispose();return false}
       const aspect=tex.image.width/tex.image.height
       if(!(aspect>=.55&&aspect<=2.6))throw Error('图像比例超出范围')
@@ -71,6 +72,11 @@ export function install(room){
         lighting:ctx.meta.drawers.find(d=>d.id===drawer).lighting}
       const next=buildKit(T,tex,shape),sessionData=session(shape,next,snapshot)
       sessionData.fit(canvas.clientWidth||innerWidth,canvas.clientHeight||innerHeight)
+      if(restart)sessionData.game.best=S?.game.best||0
+      if(!item.local)try{
+        const record=Number(localStorage.getItem('natsukage.puzzle.best.v1/'+id))
+        if(record>0)sessionData.game.best=record
+      }catch{}
       const rest=scatter(next,shape)
       releaseKit()
       texture=tex;spec=shape;kit=next;S=sessionData;rests=rest;art=index;level=difficulty
@@ -134,7 +140,7 @@ export function install(room){
   function close(){
     if(!active||phase==='returning')return
     cancel();persist()
-    phase='returning';ctx.wake()
+    phase='returning';refresh();ctx.wake()
     if(!flight)finishReturn()
   }
   function dismiss(){
@@ -146,9 +152,10 @@ export function install(room){
   function afterWin(){
     const g=S.game
     g.ms=Math.max(1,Math.round(g.ms))
+    g.best=g.best>0?Math.min(g.best,g.ms):g.ms
     if(!list[art].local)try{
       const best='natsukage.puzzle.best.v1/'+key(),old=Number(localStorage.getItem(best))
-      g.best=old>0?Math.min(old,g.ms):g.ms
+      g.best=old>0?Math.min(old,g.best):g.best
       localStorage.setItem(best,String(g.best))
     }catch{}
     room.visits?.note('item:finish')
@@ -185,7 +192,7 @@ export function install(room){
     const rate=still()?30:phase==='returning'?1/.44:1/.54
     if(phase==='lifting')flight=clamp(flight+dt*rate)
     if(phase==='returning')flight=clamp(flight-dt*rate)
-    if(flight===1&&phase==='lifting'){phase='held'}
+    if(flight===1&&phase==='lifting'){phase='held';refresh()}
     if(!flight&&phase==='returning')finishReturn()
     travel=smooth((flight-.12)/.88)
     blend=smooth((flight-.18)/.82)

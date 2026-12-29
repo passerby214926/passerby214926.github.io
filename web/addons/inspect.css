@@ -27,3 +27,14 @@ body[data-inspecting] :is(.tools,#mixer,#status,#room>:not(#view)){visibility:hi
 }
 @media (max-width:600px){#roomInspect .inspectHeading{gap:9px;max-width:89vw}}
 @media (prefers-reduced-motion:reduce){#roomInspect *{transition:none!important}}
+
+#newSoda,#newCrate{
+  position:fixed;pointer-events:auto;touch-action:manipulation;white-space:nowrap;
+  padding:0 18px;min-height:44px;border-radius:24px;color:#fff3dc;
+  font:500 14px/1.2 var(--serif);letter-spacing:.06em;
+  background:#301c19ac;border:1px solid #ffdeaf59;box-shadow:0 3px 16px #2c131533;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)
+}
+#newSoda{bottom:max(3vh,env(safe-area-inset-bottom),14px);left:50%;transform:translateX(-50%)}
+#newCrate{top:0;left:0;z-index:5;font-size:13px}
+#newSoda:hover,#newCrate:hover{color:#ffdb99;background:#301c19d4}

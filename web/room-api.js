@@ -163,7 +163,13 @@ export function createRoom({scene,camera,renderer,meta,lightUniforms,player,noti
     },
     get inspectAPI(){return inspectAPI},setInspectAPI(api){inspectAPI=api},
     setDrawerAPI(v){drawerAPI=v},setPartAPI(v){partAPI=v},
-    loadModel}
+    async loadModel(...args){
+      requested++
+      const model=await loadModel(...args)
+      loaded++
+      return model
+    }}
+  let requested=0,loaded=0
   function unregisterAddon(id){
     const entry=plugins.get(id)
     if(!entry)return
@@ -229,16 +235,21 @@ export function createRoom({scene,camera,renderer,meta,lightUniforms,player,noti
   window.NatsukageRoom=api
   window.addEventListener('pagehide',e=>{if(!e.persisted)dispose()})
   return {api,click,hover,pick,name,tick,overridden:id=>hooks.has(id),replaced:id=>!!hooks.get(id)?.plane,
+    get assembly(){
+      let live=0
+      for(const plugin of plugins.values())if(plugin.live)live++
+      return {loaded,requested,live,total:plugins.size}
+    },
     async start(install){
       try{
         const config=reloadInteractions()
         install(api)
-        await plugins.get('cinema').ready
-        api.cinemaAPI.start()
+        // Queue side and crate assets behind desk models even when the
+        // 2048 pass is deferred. Closed drawer contents still wait for a tap.
+        allowModels(true,true)
         await config
         await Promise.all(Array.from(plugins.values(),r=>r.ready))
         complete(api)
       }catch(e){failed(e);throw e}
     }}
 }
-

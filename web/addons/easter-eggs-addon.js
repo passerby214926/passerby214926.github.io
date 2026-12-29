@@ -40,7 +40,7 @@ export function install(room){
   let lastSips=null,sipUntil=0,napAt=-Infinity,stopCoda=null,melody=0
   let sequence=0,bottleAt=-Infinity,bubbleUntil=0,priorTitle='',lastHash='#home',routeBack=false
   let teaRounds=0,returnView=null,clock=0,lastMessage='',messageUntil=0
-  try{teaRounds=clamp(parseInt(sessionStorage.getItem('natsu.teaRounds')||0,10)||0,0,3)}catch{}
+  try{teaRounds=clamp(parseInt(sessionStorage.getItem('natsu.teaRounds')||0,10)||0,0,3)%3}catch{}
   const emit=(k)=>{counts[k]=(counts[k]||0)+1;room.visits?.note('egg:'+k)}
   const note=text=>{lastMessage=text;messageUntil=clock+2.4;ctx.notify(text)}
   const play=(name,volume=.65,pan=0)=>room.sfxAPI?.play(name,volume,pan)
@@ -154,13 +154,11 @@ export function install(room){
     if(!tea)return
     if(lastSips!=null&&lastSips!==tea.sips){
       if(lastSips===3&&tea.sips===0&&tea.level>.999){
-        if(teaRounds<3){
-          teaRounds++
-          try{sessionStorage.setItem('natsu.teaRounds',String(teaRounds))}catch{}
-          if(teaRounds===3){
-            emit('refill');play('thirdPitcher',.78,.3)
-            note('今天海风好咸，冰麦茶已经续到第三杯啦。')
-          }
+        teaRounds=(teaRounds+1)%3
+        try{sessionStorage.setItem('natsu.teaRounds',String(teaRounds))}catch{}
+        if(teaRounds===0){
+          emit('refill');play('thirdPitcher',.78,.3)
+          note('今天海风好咸，冰麦茶又续了三杯啦。')
         }
       }else if(tea.sips>lastSips)sipUntil=clock+4
     }
@@ -173,7 +171,7 @@ export function install(room){
   }
   // Both a short tap and a deliberate opening play the four-note motif.
   function bottle(n,finishing=false){
-    if(!Number.isInteger(n)||n<0||n>3)return
+    if(!Number.isInteger(n)||n<0||n>3||room.ramuneAPI?.lamunation.active)return
     if(room.keepsakesAPI.active)room.keepsakesAPI.close(false)
     const now=performance.now()
     if(now-bottleAt>=3500||n!==sequence)sequence=0
@@ -183,7 +181,7 @@ export function install(room){
     if(sequence===4){
       sequence=0;emit('ramune');bubbleUntil=clock+1.6
       // The last plunger has its own toast and a burst on landing.
-      if(finishing)return
+      if(finishing||room.ramuneAPI?.replay())return
       room.ramuneAPI?.cheers()
       note('八月二十日到二十三日，四颗玻璃弹珠一起响了起来。')
     }
@@ -242,7 +240,8 @@ export function install(room){
     listen(window,'keydown',typed)
     for(const event of ['blur','pointerdown','compositionstart','hashchange'])listen(window,event,resetTyping)
     room.eggsAPI={openPuzzle,closePuzzle,route,plush,calendar,cancel,bottle,
-      lamunation(){emit('lamunation');bubbleUntil=clock+1.6;messageUntil=0},
+      resetBottles(){sequence=0;bottleAt=-Infinity;bubbleUntil=0},
+      lamunation(){sequence=0;emit('lamunation');bubbleUntil=clock+1.6;messageUntil=0},
       reserved:event=>suppressed.has(event),
       get status(){return {lamunation:room.ramuneAPI?.lamunation,counts:{...counts},sky:sky.status,activeWord,sequence,wiped,opened,
         melody:Math.max(0,melody),teaRounds,darkFor,showGate,bubbles:clock<bubbleUntil}}}
